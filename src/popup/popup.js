@@ -257,4 +257,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       activityLog.appendChild(el);
     });
   }
+
+  const whatsNewBtn = document.getElementById('whats-new-link');
+  if (whatsNewBtn) {
+    whatsNewBtn.addEventListener('click', () => {
+      chrome.tabs.create({ url: chrome.runtime.getURL('src/onboarding/onboarding.html') });
+      window.close();
+    });
+  }
 });

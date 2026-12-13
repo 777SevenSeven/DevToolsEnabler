@@ -1,0 +1,165 @@
+// Lifecycle page — onboarding (first install) / what's-new (update).
+// Mode is decided from storage state; the page itself marks itself seen.
+
+const STORE_REVIEW_URLS = {
+  chrome: 'https://chromewebstore.google.com/detail/devtools-enabler/pbnlbadpeblgajhidiopfbfpmkegamfh',
+  edge: 'https://microsoftedge.microsoft.com/addons/detail/jjfdmnfhlchaonocgedoalbppkankcca',
+  firefox: 'https://addons.mozilla.org/firefox/addon/devtools-enabler/'
+};
+
+const $ = (id) => document.getElementById(id);
+const t = (key, subs) => chrome.i18n.getMessage(key, subs || []);
+
+function detectStore() {
+  const ua = navigator.userAgent;
+  if (/Firefox\//.test(ua)) return 'firefox';
+  if (/Edg\//.test(ua)) return 'edge';
+  return 'chrome';
+}
+
+async function fetchJson(name) {
+  try {
+    const res = await fetch(chrome.runtime.getURL(name));
+    return res.ok ? await res.json() : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function renderReleaseNotes(notes, lang, version) {
+  const container = $('release-notes');
+  container.innerHTML = '';
+  const versions = Object.keys(notes || {});
+  const target = versions.includes(version) ? version : versions.sort().reverse()[0];
+  if (!target) { $('wn-empty').hidden = false; return; }
+  const entry = notes[target];
+  const localized = entry[lang] || entry['en'] || entry[Object.keys(entry)[0]] || '';
+  const groups = {};
+  for (const line of localized.split('\n')) {
+    const m = line.match(/^\s*[-*]?\s*\[(\w+)\]\s*(.+)$/);
+    if (m) {
+      const g = m[1].toLowerCase();
+      (groups[g] = groups[g] || []).push(m[2].trim());
+    } else if (line.trim()) {
+      (groups['other'] = groups['other'] || []).push(line.trim().replace(/^[-*]\s*/, ''));
+    }
+  }
+  const order = ['added', 'fixed', 'changed', 'other'];
+  const box = document.createElement('div');
+  box.className = 'release-entry';
+  const ver = document.createElement('div');
+  ver.className = 'ver';
+  ver.textContent = 'v' + target;
+  box.appendChild(ver);
+  for (const g of order) {
+    if (!groups[g]) continue;
+    const ul = document.createElement('ul');
+    for (const item of groups[g]) {
+      const li = document.createElement('li');
+      li.textContent = item;
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+  }
+  container.appendChild(box);
+}
+
+function renderYourStats(blockStats) {
+  const grid = $('your-stats');
+  grid.innerHTML = '';
+  let total = 0, sites = 0;
+  for (const host of Object.keys(blockStats || {})) {
+    const s = blockStats[host];
+    total += s.total || 0;
+    if (s.total > 0) sites++;
+  }
+  if (total === 0) { $('stats-section').hidden = true; return; }
+  const mk = (num, lbl) => {
+    const c = document.createElement('div');
+    c.className = 'stat-card';
+    c.innerHTML = `<div class="num">${num}</div><div class="lbl">${lbl}</div>`;
+    grid.appendChild(c);
+  };
+  mk(total, t('statsRestored'));
+  mk(sites, t('statsSites'));
+}
+
+function renderGlobalStats(metrics) {
+  if (!metrics) return;
+  const grid = $('global-stats');
+  grid.innerHTML = '';
+  let rendered = 0;
+  const mk = (num, lbl) => {
+    const c = document.createElement('div');
+    c.className = 'stat-card';
+    c.innerHTML = `<div class="num">${num}</div><div class="lbl">${lbl}</div>`;
+    grid.appendChild(c);
+    rendered++;
+  };
+  if (typeof metrics.weeklyUsers === 'number') mk(metrics.weeklyUsers.toLocaleString(), t('statsWeeklyUsers'));
+  if (typeof metrics.valueDelivered30d === 'number') mk(metrics.valueDelivered30d.toLocaleString(), t('statsValue30d'));
+  if (rendered > 0) {
+    grid.hidden = false;
+    if (metrics.asOf) {
+      $('metrics-asof').textContent = t('metricsAsOf', [metrics.asOf]);
+      $('metrics-asof').hidden = false;
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  const uiLang = (chrome.i18n.getUILanguage() || 'en').toLowerCase();
+  document.documentElement.lang = uiLang;
+  document.documentElement.dir = uiLang.startsWith('ar') ? 'rtl' : 'ltr';
+
+  const manifest = chrome.runtime.getManifest();
+  $('hero-icon').src = chrome.runtime.getURL('src/icons/IconeON-128.png');
+  $('version-label').textContent = 'v' + manifest.version;
+
+  const data = await chrome.storage.local.get(['onboardingCompleted', 'lastSeenVersion', 'blockStats', 'reviewCtaDismissed']);
+  const firstRun = !data.onboardingCompleted;
+  const hasUpdate = data.lastSeenVersion !== manifest.version;
+  const mode = firstRun ? 'onboarding' : 'whatsnew';
+
+  if (mode === 'onboarding') {
+    $('page-title').textContent = t('obWelcomeTitle');
+    $('page-subtitle').textContent = t('obWelcomeSub');
+    $('onboarding-section').hidden = false;
+  } else {
+    $('page-title').textContent = t('wnTitle', [manifest.version]);
+    $('page-subtitle').textContent = hasUpdate ? t('wnSubtitleUpdate') : t('wnSubtitleManual');
+    $('whatsnew-section').hidden = false;
+    const notes = await fetchJson('release-notes.json');
+    renderReleaseNotes(notes, uiLang === 'pt-br' ? 'pt_BR' : uiLang.split('-')[0], manifest.version);
+  }
+
+  renderYourStats(data.blockStats);
+  renderGlobalStats(await fetchJson('metrics.json'));
+
+  // Review CTA: hidden if dismissed; secondary on first run (no value yet)
+  if (!data.reviewCtaDismissed && $('stats-section').hidden === false) {
+    $('review-section').hidden = false;
+  } else if (!data.reviewCtaDismissed && mode === 'whatsnew' && hasUpdate) {
+    $('review-section').hidden = false;
+  }
+  $('review-link').href = STORE_REVIEW_URLS[detectStore()];
+  $('review-link').addEventListener('click', () => {
+    chrome.runtime.sendMessage({ action: 'TRACK_EVENT', event: 'review_cta_clicked' }).catch(() => {});
+    chrome.storage.local.set({ reviewCtaDismissed: true });
+  });
+  $('review-later').addEventListener('click', () => {
+    $('review-section').hidden = true;
+    chrome.storage.local.set({ reviewCtaDismissed: true });
+    chrome.runtime.sendMessage({ action: 'TRACK_EVENT', event: 'page_dismissed' }).catch(() => {});
+  });
+
+  // Mark seen + telemetry
+  await chrome.storage.local.set({ onboardingCompleted: true, lastSeenVersion: manifest.version });
+  chrome.runtime.sendMessage({
+    action: 'TRACK_EVENT',
+    event: mode === 'onboarding' ? 'onboarding_shown' : 'whats_new_viewed'
+  }).catch(() => {});
+});

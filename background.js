@@ -225,7 +225,7 @@ function setVisualState(tabId, isOn, isExtreme = false) {
 function isValidMessage(message) {
   if (!message || typeof message !== 'object') return false;
   if (typeof message.action !== 'string') return false;
-  return ['LOG_ACTIVITY', 'GET_STATE', 'TOGGLE_SITE', 'TOGGLE_EXTREME', 'RESET_STATS'].includes(message.action);
+  return ['LOG_ACTIVITY', 'GET_STATE', 'TOGGLE_SITE', 'TOGGLE_EXTREME', 'RESET_STATS', 'TRACK_EVENT'].includes(message.action);
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -318,6 +318,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     resetBlockStats(hostname).then(() => sendResponse({ success: true }));
     return true;
   }
+
+  if (message.action === "TRACK_EVENT") {
+    const event = typeof message.event === 'string' ? message.event.slice(0, 50) : '';
+    const allowed = ['onboarding_shown', 'onboarding_completed', 'whats_new_viewed', 'review_cta_shown', 'review_cta_clicked', 'page_dismissed'];
+    if (allowed.includes(event)) {
+      telemetryTrack(event).then(() => telemetryFlush());
+    }
+    sendResponse({ success: true });
+    return;
+  }
 });
 
 chrome.tabs.onRemoved.addListener(async (tabId) => {
@@ -376,10 +386,16 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
   }
 });
 
-// Inicializa a limpeza de sessão ao instalar
-chrome.runtime.onInstalled.addListener(() => {
+// Inicializa a limpeza de sessão ao instalar e abre a página de lifecycle
+chrome.runtime.onInstalled.addListener((details) => {
   chrome.storage.session.set({ tabLogs: {} });
   telemetryTrack('extension_installed').then(() => telemetryFlush());
+
+  if (details.reason === 'install' || details.reason === 'update') {
+    // install -> onboarding; update -> what's-new. A página decide o modo
+    // pelo estado em storage (onboardingCompleted / lastSeenVersion).
+    chrome.tabs.create({ url: chrome.runtime.getURL('src/onboarding/onboarding.html') });
+  }
 });
 
 // Boot: load telemetry config and flush whatever is queued

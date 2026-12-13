@@ -107,5 +107,80 @@
   },
   "eventPasteShort": {
     "message": "貼り付け"
+  },
+  "obWelcomeTitle": {
+    "message": "DevTools Enablerへようこそ"
+  },
+  "obWelcomeSub": {
+    "message": "ウェブサイトがブロックしようとするブラウザツールを復元します。"
+  },
+  "obStep1T": {
+    "message": "保護されたサイトを選択する"
+  },
+  "obStep1D": {
+    "message": "任意のウェブサイトを開き、ツールバーのDevTools Enablerアイコンをクリックします。"
+  },
+  "obStep2T": {
+    "message": "保護をオンにする"
+  },
+  "obStep2D": {
+    "message": "該当するサイトのスイッチを切り替え、求められたらページを再読み込みします。"
+  },
+  "obStep3T": {
+    "message": "DevToolsが復活"
+  },
+  "obStep3D": {
+    "message": "F12、右クリックメニュー、コピーと貼り付けがそのサイトで再び機能します。"
+  },
+  "obPrivacyNote": {
+    "message": "保護はブラウザ内でローカルに実行されます。データはデバイスから送信されません。コレクターを設定しない限り、テレメトリはオフになっています。"
+  },
+  "obGitHub": {
+    "message": "GitHubのソースコード"
+  },
+  "wnTitle": {
+    "message": "v$1の新機能"
+  },
+  "wnSubtitleUpdate": {
+    "message": "このバージョンで変更された点は次のとおりです。"
+  },
+  "wnSubtitleManual": {
+    "message": "リリースノートと製品アップデート。"
+  },
+  "wnEmpty": {
+    "message": "このバージョンにはまだリリースノートがありません。"
+  },
+  "statsTitle": {
+    "message": "これまでの影響力"
+  },
+  "statsRestored": {
+    "message": "機能が復元されました"
+  },
+  "statsSites": {
+    "message": "保護されているサイト"
+  },
+  "statsWeeklyUsers": {
+    "message": "週ごとのユーザー数"
+  },
+  "statsValue30d": {
+    "message": "修復（30日）"
+  },
+  "metricsAsOf": {
+    "message": "$1時点のグローバル統計"
+  },
+  "reviewTitle": {
+    "message": "DevTools Enablerをお楽しみいただいていますか？"
+  },
+  "reviewText": {
+    "message": "ストアに簡単なレビューを投稿すると、他の開発者がストアを見つけやすくなります。1分もかかりません。"
+  },
+  "reviewButton": {
+    "message": "評価する"
+  },
+  "reviewLater": {
+    "message": "後で"
+  },
+  "popupWhatsNew": {
+    "message": "▼更新情報"
   }
 }

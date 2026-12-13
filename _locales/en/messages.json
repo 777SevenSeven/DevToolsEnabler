@@ -107,5 +107,80 @@
   },
   "eventPasteShort": {
     "message": "paste"
+  },
+  "obWelcomeTitle": {
+    "message": "Welcome to DevTools Enabler"
+  },
+  "obWelcomeSub": {
+    "message": "Restore the browser tools that websites try to block."
+  },
+  "obStep1T": {
+    "message": "Pick a protected site"
+  },
+  "obStep1D": {
+    "message": "Open any website and click the DevTools Enabler icon in the toolbar."
+  },
+  "obStep2T": {
+    "message": "Turn protection on"
+  },
+  "obStep2D": {
+    "message": "Flip the switch for that site and reload the page when asked."
+  },
+  "obStep3T": {
+    "message": "DevTools are back"
+  },
+  "obStep3D": {
+    "message": "F12, right-click menus, copy and paste work again on that site."
+  },
+  "obPrivacyNote": {
+    "message": "Protection runs locally in your browser. No data leaves your device — telemetry is off unless you configure a collector."
+  },
+  "obGitHub": {
+    "message": "Source code on GitHub"
+  },
+  "wnTitle": {
+    "message": "What's new in v$1"
+  },
+  "wnSubtitleUpdate": {
+    "message": "Here's what changed in this version."
+  },
+  "wnSubtitleManual": {
+    "message": "Release notes and product updates."
+  },
+  "wnEmpty": {
+    "message": "No release notes for this version yet."
+  },
+  "statsTitle": {
+    "message": "Your impact so far"
+  },
+  "statsRestored": {
+    "message": "features restored"
+  },
+  "statsSites": {
+    "message": "sites protected"
+  },
+  "statsWeeklyUsers": {
+    "message": "weekly users"
+  },
+  "statsValue30d": {
+    "message": "restorations (30d)"
+  },
+  "metricsAsOf": {
+    "message": "Global stats as of $1"
+  },
+  "reviewTitle": {
+    "message": "Enjoying DevTools Enabler?"
+  },
+  "reviewText": {
+    "message": "A quick review on the store helps other developers find it. It takes less than a minute."
+  },
+  "reviewButton": {
+    "message": "Rate it"
+  },
+  "reviewLater": {
+    "message": "Maybe later"
+  },
+  "popupWhatsNew": {
+    "message": "What's new"
   }
 }

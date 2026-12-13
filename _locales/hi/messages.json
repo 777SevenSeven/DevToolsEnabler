@@ -107,5 +107,80 @@
   },
   "eventPasteShort": {
     "message": "पेस्ट"
+  },
+  "obWelcomeTitle": {
+    "message": "DevTools Enabler में आपका स्वागत है"
+  },
+  "obWelcomeSub": {
+    "message": "वे ब्राउज़र टूल रिस्टोर करें, जिन्हें वेबसाइटें ब्लॉक करने की कोशिश करती हैं।"
+  },
+  "obStep1T": {
+    "message": "कोई सुरक्षित साइट चुनें"
+  },
+  "obStep1D": {
+    "message": "कोई भी वेबसाइट खोलें और टूलबार में DevTools Enabler आइकन पर क्लिक करें।"
+  },
+  "obStep2T": {
+    "message": "सुरक्षा चालू करें"
+  },
+  "obStep2D": {
+    "message": "उस साइट के लिए स्विच फ़्लिप करें और जब कहा जाए तो पेज को फिर से लोड करें।"
+  },
+  "obStep3T": {
+    "message": "DevTools वापस आ गए हैं"
+  },
+  "obStep3D": {
+    "message": "उस साइट पर F12, राइट-क्लिक मेन्यू, कॉपी और पेस्ट फिर से काम करने लगेंगे।"
+  },
+  "obPrivacyNote": {
+    "message": "प्रोटेक्शन आपके ब्राउज़र में लोकल रूप से चलता है। आपके डिवाइस से कोई भी डेटा बाहर नहीं जाता — जब तक आप कोई कलेक्टर कॉन्फ़िगर नहीं करते, तब तक टेलीमेट्री बंद रहती है।"
+  },
+  "obGitHub": {
+    "message": "GitHub पर सोर्स कोड"
+  },
+  "wnTitle": {
+    "message": "v$1 में नया क्या है"
+  },
+  "wnSubtitleUpdate": {
+    "message": "इस वर्ज़न में ये बदलाव हुए हैं।"
+  },
+  "wnSubtitleManual": {
+    "message": "रिलीज़ नोट्स और प्रोडक्ट अपडेट।"
+  },
+  "wnEmpty": {
+    "message": "इस वर्ज़न के लिए अभी तक कोई रिलीज़ नोट नहीं हैं।"
+  },
+  "statsTitle": {
+    "message": "अब तक आपका प्रभाव"
+  },
+  "statsRestored": {
+    "message": "फ़ीचर बहाल किए गए"
+  },
+  "statsSites": {
+    "message": "साइटें सुरक्षित हैं"
+  },
+  "statsWeeklyUsers": {
+    "message": "साप्ताहिक यूज़र"
+  },
+  "statsValue30d": {
+    "message": "रिस्टोरेशन (30 दिन)"
+  },
+  "metricsAsOf": {
+    "message": "$1 तक के ग्लोबल आँकड़े"
+  },
+  "reviewTitle": {
+    "message": "क्या आपको DevTools Enabler पसंद आ रहा है?"
+  },
+  "reviewText": {
+    "message": "स्टोर पर एक छोटी-सी समीक्षा करने से दूसरे डेवलपर्स को इसे ढूँढने में मदद मिलती है। इसमें एक मिनट से भी कम समय लगता है।"
+  },
+  "reviewButton": {
+    "message": "इसे रेट करें:"
+  },
+  "reviewLater": {
+    "message": "फिर से न दिखाएँ"
+  },
+  "popupWhatsNew": {
+    "message": "क्या नया है?"
   }
 }

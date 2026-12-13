@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevTools Enabler</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <img id="hero-icon" alt="" width="64" height="64">
+      <h1 id="page-title"></h1>
+      <p id="page-subtitle" class="subtitle"></p>
+    </header>
+
+    <section id="onboarding-section" hidden>
+      <ol class="steps">
+        <li>
+          <h2 data-i18n="obStep1T"></h2>
+          <p data-i18n="obStep1D"></p>
+        </li>
+        <li>
+          <h2 data-i18n="obStep2T"></h2>
+          <p data-i18n="obStep2D"></p>
+        </li>
+        <li>
+          <h2 data-i18n="obStep3T"></h2>
+          <p data-i18n="obStep3D"></p>
+        </li>
+      </ol>
+      <p class="privacy" data-i18n="obPrivacyNote"></p>
+    </section>
+
+    <section id="whatsnew-section" hidden>
+      <div id="release-notes" class="release-notes"></div>
+      <p id="wn-empty" class="empty" hidden data-i18n="wnEmpty"></p>
+    </section>
+
+    <section id="stats-section" hidden>
+      <h2 data-i18n="statsTitle"></h2>
+      <div id="your-stats" class="stats-grid"></div>
+      <div id="global-stats" class="stats-grid" hidden></div>
+      <p id="metrics-asof" class="asof" hidden></p>
+    </section>
+
+    <section id="review-section" hidden>
+      <h2 data-i18n="reviewTitle"></h2>
+      <p data-i18n="reviewText"></p>
+      <div class="review-actions">
+        <a id="review-link" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer" data-i18n="reviewButton"></a>
+        <button id="review-later" class="btn-ghost" data-i18n="reviewLater"></button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a id="github-link" href="https://github.com/777SevenSeven/DevToolsEnabler" target="_blank" rel="noopener noreferrer" data-i18n="obGitHub"></a>
+      <span class="version" id="version-label"></span>
+    </footer>
+  </main>
+  <script src="onboarding.js"></script>
+</body>
+</html>
