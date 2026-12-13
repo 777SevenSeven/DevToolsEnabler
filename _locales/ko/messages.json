@@ -65,5 +65,47 @@
         "content": "$1"
       }
     }
+  },
+  "confirmReloadMessage": {
+    "message": "보호를 켜려면 이 페이지를 새로고침해야 합니다. 계속하시겠습니까?"
+  },
+  "confirmReloadConfirm": {
+    "message": "새로고침 후 활성화"
+  },
+  "confirmReloadCancel": {
+    "message": "취소"
+  },
+  "extremeModeLabel": {
+    "message": "익스트림 모드"
+  },
+  "extremeModeWarning": {
+    "message": "익스트림 모드는 사이트 자체의 핸들러(예: 사용자 지정 메뉴)도 차단합니다. 사이트가 정상적으로 작동하지 않을 수 있습니다. 언제든지 끌 수 있습니다."
+  },
+  "statsBlockedCount": {
+    "message": "차단된 시도 $1회"
+  },
+  "statsBlockedEmpty": {
+    "message": "아직 차단된 시도가 없습니다."
+  },
+  "statsReset": {
+    "message": "초기화"
+  },
+  "titleExtreme": {
+    "message": "이 사이트에서 익스트림 모드 활성화됨"
+  },
+  "eventContextMenuShort": {
+    "message": "오른쪽 클릭"
+  },
+  "eventKeyDownShort": {
+    "message": "F12"
+  },
+  "eventSelectShort": {
+    "message": "텍스트 선택"
+  },
+  "eventCopyShort": {
+    "message": "복사"
+  },
+  "eventPasteShort": {
+    "message": "붙여넣기"
   }
 }

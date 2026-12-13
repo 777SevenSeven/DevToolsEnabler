@@ -65,5 +65,47 @@
         "content": "$1"
       }
     }
+  },
+  "confirmReloadMessage": {
+    "message": "Turning protection ON reloads this page so it can activate. Continue?"
+  },
+  "confirmReloadConfirm": {
+    "message": "Reload & enable"
+  },
+  "confirmReloadCancel": {
+    "message": "Cancel"
+  },
+  "extremeModeLabel": {
+    "message": "Extreme mode"
+  },
+  "extremeModeWarning": {
+    "message": "Extreme mode also blocks the site's own handlers (e.g. custom menus). The site won't behave normally. You can turn it off anytime."
+  },
+  "statsBlockedCount": {
+    "message": "$1 attempts blocked"
+  },
+  "statsBlockedEmpty": {
+    "message": "No blocks recorded yet."
+  },
+  "statsReset": {
+    "message": "Reset"
+  },
+  "titleExtreme": {
+    "message": "Extreme mode active on this site"
+  },
+  "eventContextMenuShort": {
+    "message": "right-click"
+  },
+  "eventKeyDownShort": {
+    "message": "F12"
+  },
+  "eventSelectShort": {
+    "message": "text selection"
+  },
+  "eventCopyShort": {
+    "message": "copy"
+  },
+  "eventPasteShort": {
+    "message": "paste"
   }
 }

@@ -65,5 +65,47 @@
         "content": "$1"
       }
     }
+  },
+  "confirmReloadMessage": {
+    "message": "保護をONにすると、このページが再読み込みされます。続行しますか？"
+  },
+  "confirmReloadConfirm": {
+    "message": "再読み込みして有効化"
+  },
+  "confirmReloadCancel": {
+    "message": "キャンセル"
+  },
+  "extremeModeLabel": {
+    "message": "エクストリームモード"
+  },
+  "extremeModeWarning": {
+    "message": "エクストリームモードは、サイト独自のハンドラー（カスタムメニューなど）もブロックします。サイトは通常どおり動作しなくなります。いつでも無効にできます。"
+  },
+  "statsBlockedCount": {
+    "message": "ブロックされた試行: $1件"
+  },
+  "statsBlockedEmpty": {
+    "message": "ブロックされた記録はまだありません。"
+  },
+  "statsReset": {
+    "message": "リセット"
+  },
+  "titleExtreme": {
+    "message": "このサイトでエクストリームモードが有効です"
+  },
+  "eventContextMenuShort": {
+    "message": "右クリック"
+  },
+  "eventKeyDownShort": {
+    "message": "F12"
+  },
+  "eventSelectShort": {
+    "message": "テキスト選択"
+  },
+  "eventCopyShort": {
+    "message": "コピー"
+  },
+  "eventPasteShort": {
+    "message": "貼り付け"
   }
 }

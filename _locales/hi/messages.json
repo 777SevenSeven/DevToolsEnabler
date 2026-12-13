@@ -65,5 +65,47 @@
         "content": "$1"
       }
     }
+  },
+  "confirmReloadMessage": {
+    "message": "सुरक्षा चालू करने के लिए यह पेज रीलोड होगा। जारी रखें?"
+  },
+  "confirmReloadConfirm": {
+    "message": "रीलोड और सक्षम करें"
+  },
+  "confirmReloadCancel": {
+    "message": "रद्द करें"
+  },
+  "extremeModeLabel": {
+    "message": "एक्सट्रीम मोड"
+  },
+  "extremeModeWarning": {
+    "message": "एक्सट्रीम मोड साइट के अपने हैंडलर (जैसे कस्टम मेनू) को भी ब्लॉक करता है। साइट सामान्य रूप से काम नहीं करेगी। आप इसे कभी भी बंद कर सकते हैं।"
+  },
+  "statsBlockedCount": {
+    "message": "$1 प्रयास ब्लॉक किए गए"
+  },
+  "statsBlockedEmpty": {
+    "message": "अभी तक कोई प्रयास ब्लॉक नहीं हुआ।"
+  },
+  "statsReset": {
+    "message": "रीसेट"
+  },
+  "titleExtreme": {
+    "message": "इस साइट पर एक्सट्रीम मोड सक्रिय है"
+  },
+  "eventContextMenuShort": {
+    "message": "राइट-क्लिक"
+  },
+  "eventKeyDownShort": {
+    "message": "F12"
+  },
+  "eventSelectShort": {
+    "message": "टेक्स्ट चयन"
+  },
+  "eventCopyShort": {
+    "message": "कॉपी"
+  },
+  "eventPasteShort": {
+    "message": "पेस्ट"
   }
 }

@@ -65,5 +65,47 @@
         "content": "$1"
       }
     }
+  },
+  "confirmReloadMessage": {
+    "message": "     . ?"
+  },
+  "confirmReloadConfirm": {
+    "message": "  "
+  },
+  "confirmReloadCancel": {
+    "message": ""
+  },
+  "extremeModeLabel": {
+    "message": " "
+  },
+  "extremeModeWarning": {
+    "message": "       (,  ).    .      ."
+  },
+  "statsBlockedCount": {
+    "message": " : $1"
+  },
+  "statsBlockedEmpty": {
+    "message": "   ."
+  },
+  "statsReset": {
+    "message": ""
+  },
+  "titleExtreme": {
+    "message": "     "
+  },
+  "eventContextMenuShort": {
+    "message": " "
+  },
+  "eventKeyDownShort": {
+    "message": "F12"
+  },
+  "eventSelectShort": {
+    "message": " "
+  },
+  "eventCopyShort": {
+    "message": ""
+  },
+  "eventPasteShort": {
+    "message": ""
   }
 }

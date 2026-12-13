@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', async () => {
-  // Inicializa i18n
+  // Inicializa i18n e idioma/direção do documento
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = chrome.i18n.getMessage(el.getAttribute('data-i18n'));
   });
@@ -7,11 +7,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     el.innerHTML = chrome.i18n.getMessage(el.getAttribute('data-i18n-html'));
   });
 
+  const uiLang = (chrome.i18n.getUILanguage() || 'pt-BR').toLowerCase();
+  document.documentElement.lang = uiLang;
+  document.documentElement.dir = uiLang.startsWith('ar') ? 'rtl' : 'ltr';
+
   const domainName = document.getElementById('domain-name');
   const activityLog = document.getElementById('activity-log');
+  const toggleBtn = document.getElementById('toggle-site-btn');
+  const confirmBox = document.getElementById('confirm-reload');
+  const extremeSection = document.getElementById('extreme-section');
+  const extremeToggle = document.getElementById('extreme-toggle');
+  const statsRow = document.getElementById('stats-row');
+  const statsText = document.getElementById('stats-text');
+  const statsReset = document.getElementById('stats-reset');
 
   let currentHostname = "Aba Interna";
   let currentTabId = null;
+  let currentEnabled = false;
+  let pendingEnable = false;
 
   // Icones SVG Minimalistas
   const svgMouse = `<svg viewBox="0 0 24 24"><path d="M13 2v8h8c0-4.42-3.58-8-8-8zm-2 0c-4.42 0-8 3.58-8 8v4h8V2zm0 14H3v4c0 4.42 3.58 8 8 8v-12zm2 0v12c4.42 0 8-3.58 8-8v-4h-8z"/></svg>`;
@@ -22,7 +35,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (eventName === 'contextmenu') return svgMouse;
     if (eventName === 'keydown') return svgKey;
     if (['selectstart', 'copy', 'paste'].includes(eventName)) return svgText;
-    return svgMouse; // Default
+    return svgMouse;
   }
 
   function getHumanLabel(eventName) {
@@ -38,54 +51,133 @@ document.addEventListener('DOMContentLoaded', async () => {
     return chrome.i18n.getMessage("tooltipGeneric", [eventName]);
   }
 
+  function sendMessage(msg, cb) {
+    chrome.runtime.sendMessage(msg, (res) => {
+      if (chrome.runtime.lastError) { cb && cb(null); return; }
+      cb && cb(res);
+    });
+  }
+
+  // Confirmação de reload (mostrar/ocultar)
+  function showConfirm() {
+    confirmBox.hidden = false;
+    document.getElementById('confirm-yes').focus();
+  }
+  function hideConfirm() {
+    confirmBox.hidden = true;
+    toggleBtn.focus();
+  }
+
+  document.getElementById('confirm-yes').addEventListener('click', () => {
+    pendingEnable = false;
+    hideConfirm();
+    doToggle(true);
+  });
+  document.getElementById('confirm-no').addEventListener('click', () => {
+    pendingEnable = false;
+    hideConfirm();
+  });
+
+  function doToggle(newState) {
+    toggleBtn.disabled = true;
+    sendMessage({ action: "TOGGLE_SITE", tabId: currentTabId, hostname: currentHostname, enabled: newState }, () => {
+      if (newState) {
+        // Popup fecha porque a aba recarrega — o estado será lido de novo ao reabrir
+        window.close();
+      } else {
+        updateUI(false, null, false, null, true);
+        toggleBtn.disabled = false;
+      }
+    });
+  }
+
   // Pega a aba atual
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     if (!tabs || tabs.length === 0) return;
     const tab = tabs[0];
     currentTabId = tab.id;
-    
+
     try {
       currentHostname = new URL(tab.url).hostname.replace(/^www\./, "");
     } catch(e) {}
-    
+
     domainName.textContent = currentHostname;
 
-    chrome.runtime.sendMessage({ action: "GET_STATE", tabId: currentTabId, hostname: currentHostname }, (state) => {
-      updateUI(state.enabled, state.logs);
+    sendMessage({ action: "GET_STATE", tabId: currentTabId, hostname: currentHostname }, (state) => {
+      if (!state) return;
+      currentEnabled = !!state.enabled;
+      updateUI(state.enabled, state.logs, state.extreme, state.stats);
     });
 
-    const toggleBtn = document.getElementById('toggle-site-btn');
+    toggleBtn.addEventListener('click', () => {
+      const newState = !currentEnabled;
+      if (newState) {
+        // Ativar recarrega a página — exige confirmação explícita
+        pendingEnable = true;
+        showConfirm();
+      } else {
+        doToggle(false);
+      }
+    });
 
-    toggleBtn.addEventListener('click', async () => {
-      const isCurrentlyEnabled = toggleBtn.classList.contains('on');
-      const newState = !isCurrentlyEnabled;
+    extremeToggle.addEventListener('change', () => {
+      extremeToggle.disabled = true;
+      sendMessage({ action: "TOGGLE_EXTREME", tabId: currentTabId, hostname: currentHostname, extreme: extremeToggle.checked }, (res) => {
+        extremeToggle.disabled = false;
+        if (res && res.success === false) extremeToggle.checked = !extremeToggle.checked;
+      });
+    });
 
-      toggleBtn.disabled = true;
-      chrome.runtime.sendMessage({ action: "TOGGLE_SITE", tabId: currentTabId, hostname: currentHostname, enabled: newState }, () => {
-        if (newState) {
-          window.close();
-        } else {
-          updateUI(false, null, true);
-          toggleBtn.disabled = false;
-        }
+    statsReset.addEventListener('click', () => {
+      sendMessage({ action: "RESET_STATS", hostname: currentHostname }, () => {
+        statsText.textContent = chrome.i18n.getMessage("statsBlockedEmpty");
       });
     });
   });
 
-  function updateUI(isEnabled, logs, showRefreshWarning = false) {
+  function renderStats(stats) {
+    if (!currentEnabled || !stats) { statsRow.hidden = true; return; }
+    statsRow.hidden = false;
+    if (!stats.total || stats.total === 0) {
+      statsText.textContent = chrome.i18n.getMessage("statsBlockedEmpty");
+      return;
+    }
+    // Mostra total + top 3 tipos de evento bloqueado
+    const topEvents = Object.entries(stats.events || {})
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([ev]) => getShortEventLabel(ev))
+      .join(', ');
+    statsText.textContent = chrome.i18n.getMessage("statsBlockedCount", [stats.total]) +
+      (topEvents ? ` (${topEvents})` : '');
+  }
+
+  function getShortEventLabel(eventName) {
+    if (eventName === 'contextmenu') return chrome.i18n.getMessage("eventContextMenuShort");
+    if (eventName === 'keydown') return chrome.i18n.getMessage("eventKeyDownShort");
+    if (eventName === 'selectstart') return chrome.i18n.getMessage("eventSelectShort");
+    if (eventName === 'copy') return chrome.i18n.getMessage("eventCopyShort");
+    if (eventName === 'paste') return chrome.i18n.getMessage("eventPasteShort");
+    return eventName;
+  }
+
+  function updateUI(isEnabled, logs, extreme, stats, showRefreshWarning = false) {
     const statusWarn = document.getElementById('status-warn');
     if (statusWarn) statusWarn.remove();
 
-    const toggleBtn = document.getElementById('toggle-site-btn');
+    currentEnabled = !!isEnabled;
 
     if (isEnabled) {
       toggleBtn.textContent = chrome.i18n.getMessage("popupToggleOn");
       toggleBtn.classList.add('on');
-      toggleBtn.classList.remove('off');
+      toggleBtn.classList.remove('off', 'extreme');
+      if (extreme) toggleBtn.classList.add('extreme');
+      toggleBtn.setAttribute('aria-checked', 'true');
     } else {
       toggleBtn.textContent = chrome.i18n.getMessage("popupToggleOff");
       toggleBtn.classList.add('off');
-      toggleBtn.classList.remove('on');
+      toggleBtn.classList.remove('on', 'extreme');
+      toggleBtn.setAttribute('aria-checked', 'false');
 
       if (showRefreshWarning) {
         const warn = document.createElement('div');
@@ -98,16 +190,22 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
+    // Seção de modo extremo só aparece com proteção ativa
+    extremeSection.hidden = !isEnabled;
+    extremeToggle.checked = !!extreme;
+
+    renderStats(stats);
+
     activityLog.innerHTML = '';
     const logTitle = document.querySelector('.log-title');
-    
+
     if (!isEnabled) {
       if (logTitle) logTitle.style.display = 'none';
       const emptyDiv = document.createElement('div');
       emptyDiv.className = 'empty-log';
       emptyDiv.style.lineHeight = '1.5';
       emptyDiv.style.marginTop = '8px';
-      emptyDiv.innerHTML = chrome.i18n.getMessage("popupEmptyLogDisabled");
+      emptyDiv.textContent = chrome.i18n.getMessage("popupEmptyLogDisabled");
       activityLog.appendChild(emptyDiv);
       return;
     }
@@ -128,16 +226,34 @@ document.addEventListener('DOMContentLoaded', async () => {
     reversedLogs.forEach(log => {
       const el = document.createElement('div');
       el.className = 'log-item';
-      // Tooltip nativo (Progressive disclosure)
       el.title = getTechnicalTooltip(log.event);
-      
-      el.innerHTML = `
-        <div class="log-icon">${getIcon(log.event)}</div>
-        <div class="log-content">
-          <div class="log-text">${getHumanLabel(log.event)}</div>
-          <div class="log-time">${log.time}</div>
-        </div>
-      `;
+
+      const iconDiv = document.createElement('div');
+      iconDiv.className = 'log-icon';
+      iconDiv.innerHTML = getIcon(log.event);
+
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'log-content';
+
+      const textDiv = document.createElement('div');
+      textDiv.className = 'log-text';
+      textDiv.textContent = getHumanLabel(log.event);
+      contentDiv.appendChild(textDiv);
+
+      if (log.detail) {
+        const detailDiv = document.createElement('div');
+        detailDiv.className = 'log-detail';
+        detailDiv.textContent = log.detail;
+        contentDiv.appendChild(detailDiv);
+      }
+
+      const timeDiv = document.createElement('div');
+      timeDiv.className = 'log-time';
+      timeDiv.textContent = log.time || '';
+
+      el.appendChild(iconDiv);
+      el.appendChild(contentDiv);
+      el.appendChild(timeDiv);
       activityLog.appendChild(el);
     });
   }

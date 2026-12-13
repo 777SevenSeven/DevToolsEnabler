@@ -2,20 +2,30 @@
   "manifest_version": 3,
   "name": "DevTools Enabler",
   "short_name": "Dev Enable",
-  "version": "8.5",
+  "version": "8.6",
   "default_locale": "pt_BR",
   "description": "__MSG_extensionDescription__",
   "author": "André Queiroz",
   "permissions": [
     "scripting",
     "activeTab",
-    "storage",
-    "tabs",
-    "contextMenus"
+    "storage"
   ],
   "host_permissions": [
     "<all_urls>"
   ],
+  "icons": {
+    "16": "src/icons/IconeOFF-16.png",
+    "32": "src/icons/IconeOFF-32.png",
+    "48": "src/icons/IconeOFF-48.png",
+    "128": "src/icons/IconeOFF-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "devtools-enabler@queiroz.dev",
+      "strict_min_version": "115.0"
+    }
+  },
   "background": {
     "service_worker": "background.js"
   },

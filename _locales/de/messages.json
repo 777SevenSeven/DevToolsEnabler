@@ -65,5 +65,47 @@
         "content": "$1"
       }
     }
+  },
+  "confirmReloadMessage": {
+    "message": "Der Schutz wird durch ein Neuladen der Seite aktiviert. Fortfahren?"
+  },
+  "confirmReloadConfirm": {
+    "message": "Neu laden & aktivieren"
+  },
+  "confirmReloadCancel": {
+    "message": "Abbrechen"
+  },
+  "extremeModeLabel": {
+    "message": "Extremmodus"
+  },
+  "extremeModeWarning": {
+    "message": "Der Extremmodus blockiert auch die eigenen Handler der Website (z. B. benutzerdefinierte Menüs). Die Website verhält sich dann nicht mehr original. Du kannst ihn jederzeit deaktivieren."
+  },
+  "statsBlockedCount": {
+    "message": "$1 blockierte Versuche"
+  },
+  "statsBlockedEmpty": {
+    "message": "Noch keine Versuche blockiert."
+  },
+  "statsReset": {
+    "message": "Zurücksetzen"
+  },
+  "titleExtreme": {
+    "message": "Extremmodus auf dieser Website aktiv"
+  },
+  "eventContextMenuShort": {
+    "message": "Rechtsklick"
+  },
+  "eventKeyDownShort": {
+    "message": "F12"
+  },
+  "eventSelectShort": {
+    "message": "Textauswahl"
+  },
+  "eventCopyShort": {
+    "message": "Kopieren"
+  },
+  "eventPasteShort": {
+    "message": "Einfügen"
   }
 }

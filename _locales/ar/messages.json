@@ -65,5 +65,47 @@
         "content": "$1"
       }
     }
+  },
+  "confirmReloadMessage": {
+    "message": "سيؤدي تفعيل الحماية إلى إعادة تحميل هذه الصفحة. هل تريد المتابعة؟"
+  },
+  "confirmReloadConfirm": {
+    "message": "إعادة التحميل والتفعيل"
+  },
+  "confirmReloadCancel": {
+    "message": "إلغاء"
+  },
+  "extremeModeLabel": {
+    "message": "الوضع المتطرف"
+  },
+  "extremeModeWarning": {
+    "message": "يحظر الوضع المتطرف معالجات الموقع نفسه أيضًا (مثل القوائم المخصصة). لن يعمل الموقع بشكل طبيعي. يمكنك إيقافه في أي وقت."
+  },
+  "statsBlockedCount": {
+    "message": "تم حظر $1 محاولة"
+  },
+  "statsBlockedEmpty": {
+    "message": "لم يتم تسجيل أي محاولات محظورة بعد."
+  },
+  "statsReset": {
+    "message": "إعادة تعيين"
+  },
+  "titleExtreme": {
+    "message": "الوضع المتطرف نشط على هذا الموقع"
+  },
+  "eventContextMenuShort": {
+    "message": "النقر بزر الماوس الأيمن"
+  },
+  "eventKeyDownShort": {
+    "message": "F12"
+  },
+  "eventSelectShort": {
+    "message": "تحديد النص"
+  },
+  "eventCopyShort": {
+    "message": "نسخ"
+  },
+  "eventPasteShort": {
+    "message": "لصق"
   }
 }

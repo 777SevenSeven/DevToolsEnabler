@@ -1,25 +1,26 @@
 // =========================================================================
-// INJECT.JS - V8.4 (Pure Restorer)
+// INJECT.JS - V8.6 (Pure Restorer + Extreme Mode + Detailed Logging)
 // =========================================================================
 
 if (!window.__dte_installed) {
   window.__dte_installed = true;
   window.__devtools_enabler_active = true;
+  if (typeof window.__devtools_enabler_extreme === 'undefined') {
+    window.__devtools_enabler_extreme = false;
+  }
 
-  console.log(`🛡️ DevTools Enabler V8.4 Ativado`);
-
-  const logRestoration = (eventName) => {
+  const logRestoration = (eventName, detail) => {
     console.log(
-      `%cDevTools Enabler:\n%c✓ ${eventName} restriction detected\n✓ native behavior restored`, 
-      'font-weight: bold; color: #4CAF50;', 
+      `%cDevTools Enabler:\n%c✓ ${eventName} restriction detected\n✓ native behavior restored`,
+      'font-weight: bold; color: #4CAF50;',
       'color: #ff9800;'
     );
-    window.postMessage({ type: "DTE_LOG_ACTIVITY", event: eventName }, "*");
+    window.postMessage({ type: "DTE_LOG_ACTIVITY", event: eventName, detail: detail || "" }, "*");
   };
 
   const isProtectedEvent = (event) => {
     const type = event.type;
-    
+
     if (['contextmenu', 'selectstart', 'copy', 'paste'].includes(type)) {
       return true;
     }
@@ -27,11 +28,11 @@ if (!window.__dte_installed) {
     if (type === 'keydown') {
       const e = event;
       if (e.key === 'F12') return true;
-      
+
       const isMac = navigator.platform && navigator.platform.toUpperCase().indexOf('MAC') >= 0;
       const keyI = e.key.toLowerCase() === 'i';
       const keyC = e.key.toLowerCase() === 'c';
-      
+
       if (!isMac) {
         if (e.ctrlKey && e.shiftKey && (keyI || keyC)) return true;
       } else {
@@ -41,12 +42,23 @@ if (!window.__dte_installed) {
     return false;
   };
 
+  const describeKeyEvent = (event) => {
+    if (event.key === 'F12') return 'F12';
+    const isMac = navigator.platform && navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    const mod = isMac ? 'Cmd+Opt' : 'Ctrl+Shift';
+    const key = event.key.toLowerCase() === 'i' ? 'I' : 'C';
+    return `${mod}+${key}`;
+  };
+
   const handleEventInterception = (eventInstance, methodName, originalMethod, args) => {
     if (!window.__devtools_enabler_active || !isProtectedEvent(eventInstance)) {
       return originalMethod.apply(eventInstance, args);
     }
 
-    logRestoration(eventInstance.type);
+    const detail = eventInstance.type === 'keydown'
+      ? `${methodName} (${describeKeyEvent(eventInstance)})`
+      : methodName;
+    logRestoration(eventInstance.type, detail);
     return;
   };
 
@@ -59,13 +71,28 @@ if (!window.__dte_installed) {
   Event.prototype.stopPropagation = function() {
     return handleEventInterception(this, 'stopPropagation', originalStopPropagation, arguments);
   };
-  
+
   const originalStopImmediatePropagation = Event.prototype.stopImmediatePropagation;
   Event.prototype.stopImmediatePropagation = function() {
     return handleEventInterception(this, 'stopImmediatePropagation', originalStopImmediatePropagation, arguments);
   };
 
+  // =========================================================================
+  // EXTREME MODE: suprime os handlers do próprio site (ex.: menus custom de
+  // TikTok) na fase de captura, antes que eles possam registrar seu menu.
+  // O comportamento nativo é preservado — apenas o código do site é isolado.
+  // =========================================================================
+  const extremeCaptureHandler = (event) => {
+    if (!window.__devtools_enabler_extreme || !window.__devtools_enabler_active) return;
+    if (!isProtectedEvent(event)) return;
+    event.stopImmediatePropagation();
+  };
+
+  ['contextmenu', 'selectstart', 'copy', 'paste', 'keydown'].forEach((type) => {
+    window.addEventListener(type, extremeCaptureHandler, true);
+  });
+
 } else {
   window.__devtools_enabler_active = true;
-  console.log(`🛡️ DevTools Enabler V8.4 Reativado`);
+  console.log(`DevTools Enabler reativado`);
 }

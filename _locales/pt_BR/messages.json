@@ -65,5 +65,47 @@
         "content": "$1"
       }
     }
+  },
+  "confirmReloadMessage": {
+    "message": "Ativar a proteção recarrega esta página para funcionar. Continuar?"
+  },
+  "confirmReloadConfirm": {
+    "message": "Recarregar e ativar"
+  },
+  "confirmReloadCancel": {
+    "message": "Cancelar"
+  },
+  "extremeModeLabel": {
+    "message": "Modo extremo"
+  },
+  "extremeModeWarning": {
+    "message": "O modo extremo também bloqueia os handlers do próprio site (ex.: menus personalizados). O site não terá o comportamento original. Você pode desativar quando quiser."
+  },
+  "statsBlockedCount": {
+    "message": "$1 tentativas bloqueadas"
+  },
+  "statsBlockedEmpty": {
+    "message": "Nenhuma tentativa bloqueada ainda."
+  },
+  "statsReset": {
+    "message": "Zerar"
+  },
+  "titleExtreme": {
+    "message": "Modo extremo ativo neste site"
+  },
+  "eventContextMenuShort": {
+    "message": "clique direito"
+  },
+  "eventKeyDownShort": {
+    "message": "F12"
+  },
+  "eventSelectShort": {
+    "message": "seleção de texto"
+  },
+  "eventCopyShort": {
+    "message": "cópia"
+  },
+  "eventPasteShort": {
+    "message": "colagem"
   }
 }
