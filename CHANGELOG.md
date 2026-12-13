@@ -1,5 +1,10 @@
 # Changelog
 
+## [8.7.3] - 2026-12-13
+
+### Fixed
+- Russian locale: 4 more message strings had lost their Cyrillic text during an earlier bulk translation (only punctuation remained): reload-confirm message, extreme-mode warning, blocked-count and empty-stats labels. Re-translated; extended programmatic check now also flags letterless strings, confirming 0 suspect entries across all 11 locales
+
 ## [8.7.2] - 2026-12-13
 
 ### Fixed
