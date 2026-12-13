@@ -1,0 +1,106 @@
+{
+  "asset": "store-listing-mosaic",
+  "store": "chrome-web-store",
+  "dimensions": { "width": 1280, "height": 800, "format": "jpeg" },
+  "narrative": "problem → solution → demo → differentiators → trust",
+  "locales": {
+    "en": {
+      "assets": [
+        {
+          "position": 1,
+          "purpose": "problem",
+          "eyebrow": "THE PROBLEM",
+          "headline": "Inspect Element Not Working?",
+          "subheadline": "F12 does nothing. Right-click is disabled. DevTools blocked on this site.",
+          "bullets": ["F12 ignored", "Context menu dead", "Anti-debugger traps"],
+          "visual": "browser with greyed-out DevTools panel"
+        },
+        {
+          "position": 2,
+          "purpose": "solution",
+          "eyebrow": "THE FIX",
+          "headline": "One Click. One Tab. Done.",
+          "subheadline": "DevTools Enabler neutralizes anti-debugger scripts and restores your tools — per tab.",
+          "bullets": ["Per-tab toggle", "Instant restore", "No global overrides"],
+          "visual": "extension popup with ON state"
+        },
+        {
+          "position": 3,
+          "purpose": "demonstration",
+          "eyebrow": "HOW IT WORKS",
+          "headline": "See It In Action",
+          "subheadline": "Real screenshot: the camouflaged OFF icon becomes a highlighted ON state on the tab you choose.",
+          "bullets": ["Click the toolbar icon", "Tab reloads once", "Click again to disable"],
+          "visual": "authentic product screenshot in browser frame"
+        },
+        {
+          "position": 4,
+          "purpose": "differentiators",
+          "eyebrow": "WHY IT'S DIFFERENT",
+          "headline": "Built For Real Browsing",
+          "subheadline": "Camouflaged icon, blocked detection signals, and zero background footprint.",
+          "bullets": ["Camouflaged OFF icon", "Resize/detection blocked", "~12 KB packaged"],
+          "visual": "toolbar icon states"
+        },
+        {
+          "position": 5,
+          "purpose": "trust",
+          "eyebrow": "PRIVATE BY DESIGN",
+          "headline": "Local-First. No Tracking.",
+          "subheadline": "Manifest V3 extension that runs only when you ask — nothing in the background.",
+          "bullets": ["No data collection", "Open source", "Chrome · Edge · Firefox"],
+          "visual": "privacy badge motif"
+        }
+      ]
+    },
+    "pt-BR": {
+      "assets": [
+        {
+          "position": 1,
+          "purpose": "problem",
+          "eyebrow": "O PROBLEMA",
+          "headline": "Não Consegue Inspecionar Elemento?",
+          "subheadline": "F12 não funciona. Clique direito desativado. DevTools bloqueado neste site.",
+          "bullets": ["F12 ignorado", "Menu de contexto morto", "Armadilhas anti-debugger"],
+          "visual": "browser com painel DevTools cinza"
+        },
+        {
+          "position": 2,
+          "purpose": "solution",
+          "eyebrow": "A SOLUÇÃO",
+          "headline": "Um Clique. Uma Aba. Pronto.",
+          "subheadline": "O DevTools Enabler neutraliza scripts anti-debugger e restaura suas ferramentas — por aba.",
+          "bullets": ["Toggle por aba", "Restauração instantânea", "Sem overrides globais"],
+          "visual": "popup da extensão com estado ON"
+        },
+        {
+          "position": 3,
+          "purpose": "demonstration",
+          "eyebrow": "COMO FUNCIONA",
+          "headline": "Veja Funcionar",
+          "subheadline": "Screenshot real: o ícone OFF camuflado vira um estado ON destacado na aba que você escolher.",
+          "bullets": ["Clique no ícone da barra", "Aba recarrega uma vez", "Clique de novo para desativar"],
+          "visual": "screenshot autêntico do produto em moldura de browser"
+        },
+        {
+          "position": 4,
+          "purpose": "differentiators",
+          "eyebrow": "POR QUE É DIFERENTE",
+          "headline": "Feito Para Navegação Real",
+          "subheadline": "Ícone camuflado, sinais de detecção bloqueados e zero pegada em background.",
+          "bullets": ["Ícone OFF camuflado", "Detecção de resize bloqueada", "~12 KB empacotado"],
+          "visual": "estados do ícone na toolbar"
+        },
+        {
+          "position": 5,
+          "purpose": "trust",
+          "eyebrow": "PRIVACIDADE POR DESIGN",
+          "headline": "Local-First. Sem Rastreamento.",
+          "subheadline": "Extensão Manifest V3 que só roda quando você pede — nada em background.",
+          "bullets": ["Sem coleta de dados", "Código aberto", "Chrome · Edge · Firefox"],
+          "visual": "motivo de badge de privacidade"
+        }
+      ]
+    }
+  }
+}

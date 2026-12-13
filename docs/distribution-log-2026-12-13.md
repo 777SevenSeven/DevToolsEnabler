@@ -21,10 +21,23 @@ Actions: **Guardar rascunho** (save draft — safe) · **Enviar para revisão** 
 
 | Field | Locale | Change |
 |---|---|---|
-| Capturas de ecrã globais | all | **5 new generated screenshots uploaded** (1280×800 JPEG) — problem→solution headlines using mined keywords: "Inspect Element Not Working?", "F12 Does Nothing on This Site?", "Right-Click Is Disabled?", "How It Works", "Private by Design". Replaces empty state; serves EN + any locale without localized assets |
+| Capturas de ecrã localizadas | pt-BR | **5 promo-mosaic images** (pt-BR copy) — see `docs/assets/store-creatives/mosaic-spec.json` |
+| Capturas de ecrã globais | all | **5 promo-mosaic images** (EN copy) — same spec, `en` locale; serves EN/hi/any locale without localized assets |
 | Descrição | en | Prepended keyword hook: *"Inspect Element not working? F12 blocked? Right-click disabled on this site? DevTools Enabler restores them — per tab, in one click."* (1,578 → 1,712 chars). Rest of description unchanged |
 | Descrição | pt-BR | Unchanged — already solid; pt-BR problem phrases showed no autocomplete demand |
-| Homepage / support URLs | all | Unchanged — Discord kept intentionally (community/support for all audiences) |
+| URL da página inicial | all | Discord → `https://github.com/777SevenSeven/DevToolsEnabler` (official product repo) |
+| URL do apoio técnico | all | Discord kept — support/community for all audiences |
+| URL oficial | all | Unchanged — field only accepts Search Console-verified sites; GitHub repo isn't verified there. Homepage URL carries the official-repo role instead |
+
+## Mosaic narrative (purpose per position)
+
+1. **Problem** — "Inspect Element Not Working?" / "Não Consegue Inspecionar Elemento?"
+2. **Solution** — "One Click. One Tab. Done." / "Um Clique. Uma Aba. Pronto."
+3. **Demonstration** — real product screenshot in browser frame (authentic demo slot)
+4. **Differentiators** — camouflaged icon, blocked detection, ~12 KB
+5. **Trust** — local-first, no tracking, open source, 3 browsers
+
+Assets generated from `docs/assets/store-creatives/mosaic-spec.json` via `.playwright-mcp/gen-mosaic.py` (PIL, 1280×800 JPEG). Spec is locale-keyed — new locales = new JSON block, same composition.
 
 ## Not done / pending
 
@@ -37,6 +50,9 @@ Actions: **Guardar rascunho** (save draft — safe) · **Enviar para revisão** 
 ## Issues encountered (for future runs)
 
 - PNG screenshots from lh3 download failed CWS processing ("Não foi possível processar") — **JPEG works reliably**
-- File inputs are single-file — upload one image per chooser cycle
+- File inputs are single-file — upload one image per chooser cycle (click dropzone → `browser_file_upload` → repeat; tag dropzone with a data attribute since refs go stale after each upload)
 - Dropzone is `div[role=button]`, not `<button>` — locate via `div.wT1VTd` group containing the section heading
 - Language/category options render as `[role=option]` only after opening combobox with ArrowDown
+- **`browser_drop` multi-file worked once then silently failed** — file-chooser cycle is the reliable path
+- **Delete buttons need real pointer events** — synthetic `.click()` doesn't trigger Angular jsaction; dispatch `pointerover→pointerdown→mousedown→pointerup→mouseup→click` sequence. Each delete opens a confirm dialog (`div.uW2Fw-P5QLlc` → "Remover"); dialogs **stack** if you fire multiple deletes before confirming — confirm one at a time
+- URL oficial combobox = Search Console verified sites only, no free text
