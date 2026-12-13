@@ -11,7 +11,15 @@
 > **Take back control of your browser.**
 > Restore DevTools (F12), right-click menus and browsing controls on websites that block them — with a simple per-tab toggle, zero background overhead, and no data collection.
 
-**[⬇ Get the extension](#installation)** · **[🔍 Explore the project](#how-it-works)**
+**Navigate by goal:**
+
+| I want to… | Go to… |
+|---|---|
+| Get the extension | [Installation](#installation) |
+| See it in action | [Product demo](#product-demo) |
+| Understand the engineering | [How it works](#how-it-works) |
+| Check real usage numbers | [Product analytics](#product-analytics) |
+| Join the community | [Roadmap & community](#roadmap--community) |
 
 ---
 
