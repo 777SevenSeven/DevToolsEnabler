@@ -8,8 +8,8 @@ Lifecycle page per `/onboarding` (Engineering Standard): new-tab page on install
 
 ## Artifact
 
-- `dist/devtools-enabler-8.8.0.zip` — SHA-256 `b8f0d9e0e06e504c3d331c35bffff1ad70a97f419db135fec950c96d28e46fae`
-- Frozen. Single artifact valid for all 3 stores (forward-slash entries; manifest already carries `background.scripts` + correct `gecko.id`).
+- `dist/devtools-enabler-8.8.0.zip` — SHA-256 `5335803dff0278ac4192ca8af7d7de5ef041705ef855d7a62bbda3678bebe55d`
+- Frozen. Two artifacts: canonical `devtools-enabler-8.8.0.zip` for CWS+Edge (Edge rejects `background.scripts` in MV3); `-amo.zip` variant adds `background.scripts` (AMO requires it). `gecko.id` correct in both.
 - Built by `build-zip.py` (committed — reproducible).
 
 ## Gates
@@ -29,7 +29,7 @@ MINOR release: `git revert` the merge or resubmit the v8.7.3 artifact; new stora
 
 ## Authorization
 
-- [ ] Human approval for: chrome-web-store + edge-addons + firefox-amo @ v8.8.0, artifact SHA-256 `b8f0d9e0…6fae`
+- [ ] Human approval for: chrome-web-store + edge-addons + firefox-amo @ v8.8.0, artifact SHA-256 `5335803d…e55d`
 - Approved by: ____  Date: ____
 
 ---

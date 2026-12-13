@@ -12,10 +12,10 @@ release:
 
 artifact:
   package_path: "dist/devtools-enabler-8.8.0.zip"
-  sha256: "b8f0d9e0e06e504c3d331c35bffff1ad70a97f419db135fec950c96d28e46fae"
+  sha256: "5335803dff0278ac4192ca8af7d7de5ef041705ef855d7a62bbda3678bebe55d"
   validated_at: "2026-12-13"
   frozen: true
-  build: "build-zip.py — forward-slash entries, runtime files only; single artifact valid for all 3 stores (manifest already carries background.scripts + gecko.id)"
+  build: "build-zip.py — forward-slash entries, runtime files only; canonical artifact for CWS+Edge; AMO variant devtools-enabler-8.8.0-amo.zip (SHA-256 8a46066b…acdb) adds background.scripts — Edge Partner Center REJECTS scripts in MV3 manifest, AMO REQUIRES it"
   contents_verified: "35 entries incl. src/onboarding/*, release-notes.json, metrics.json; manifest v8.8.0"
 
 human_decisions:
@@ -72,6 +72,11 @@ checks:
   store_listings:
     status: "HUMAN_REVIEW"
     evidence: "listings describe v7-era features; what's-new copy may need refresh for 8.8.0 (onboarding page is user-facing); store dashboards still show 8.7.3 in review — submission timing is a human call"
+
+amo_variant:
+  file: "dist/devtools-enabler-8.8.0-amo.zip"
+  sha256: "8a46066b6a5ac4c69bd29fd5ac3b37baf990d71ae0d0405cccf76f70488eacdb"
+  note: "identical source; manifest gains background.scripts (AMO MV3 requirement; Edge Partner Center rejects it — hence two artifacts)"
 
 submission:
   authorized_by: "André Antonio"
