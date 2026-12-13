@@ -79,3 +79,20 @@ All 11 locales completed via Partner Center listing editor (product `c232e202-b1
 **Validation fix:** Partner Center rejects descriptions that reference other browsers ("Evite referenciar outros navegadores"). Removed the "works on Chrome/Edge/Firefox" sentences from all affected locales; each re-saved and closed after "Rascunho salvo" confirmation. Watch out: closing the editor without saving silently discards changes (happened once with French — redone).
 
 **Pending:** owner approval to submit the v8.5 draft for Edge review. Firefox AMO still untouched (requires Firefox account login in Playwright session).
+
+## Update — Edge store imagery (same day)
+
+Partner Center listing editor requires **PNG only**: logo 300×300 (min 128), small promo tile 440×280, screenshots 1280×800 or 640×400 (max 6), large promo tile 1400×560. JPEG uploads are rejected by the file input (`accept=".png"`).
+
+Assets generated to `docs/assets/edge-store/`:
+- `en/` + `pt-BR/`: 5 screenshots (1280×800 PNG from cws-shots mosaics), small-tile (440×280), large-tile (1400×560) — hero crop of mosaic-1
+- `logo-300.png`: IconeON upscaled to 300×300
+
+Applied via Partner Center:
+- German editor used as source: uploaded EN small tile + 5 EN screenshots + EN large tile + 300×300 logo
+- **"Duplicar/Copie ... para todos os idiomas" buttons propagate each asset to all 11 locales** — real pointer-event sequence required (`pointerover→pointerdown→mousedown→pointerup→mouseup→click`), then Confirmar in the dialog. Synthetic `.click()` does NOT open the dialog.
+- Spot-checked Español: 5 screenshots + both tiles + logo present.
+- pt-BR then overwritten with pt-BR assets (deleted 5 EN screenshots + both tiles, re-uploaded pt-BR set) — mosaics have localized text.
+- Draft saved ("Rascunho salvo"). All imagery is draft-only until `/release-governance` authorizes submission.
+
+Gotchas: screenshot uploads race — wait for "sendo carregada" to clear AND verify `img[alt]` count before next upload or files get silently dropped. Deleting assets needs the pointer-event sequence + Confirmar per item.
