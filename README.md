@@ -31,7 +31,7 @@ Real usage data from official store analytics — [sources & methodology](#metri
 |---|---|
 | Chrome Web Store | ~1,433 cumulative installs · ~79 weekly active users |
 | Microsoft Edge Add-ons | ~45–48 weekly active users |
-| Firefox Add-ons | Published |
+| Firefox Add-ons | 18 downloads (365d) · ~1 daily active user avg (365d) · ~3 DAU recent avg |
 | Chrome uninstall rate | ~4.3% (62 / 1,433) |
 | Extension active (ON) when installed | ~75% of the time |
 
@@ -92,7 +92,7 @@ How the product actually performs — not just that it exists.
 |---|---|---|
 | Chrome Web Store | Published (v7.0) | ~1,433 installs · ~79 WAU |
 | Microsoft Edge Add-ons | Published | ~45–48 WAU, growing through late 2026 |
-| Firefox Add-ons | Published | Analytics not publicly itemized |
+| Firefox Add-ons | Published | AMO daily stats: 18 downloads / 365d · ~1 DAU avg (365d); audience skews pt-BR (40%) & en-GB (37%), Windows (80%) / Linux (20%) |
 
 ### Active usage
 
@@ -100,6 +100,7 @@ How the product actually performs — not just that it exists.
 |---|---|
 | Chrome weekly active users | ~79 |
 | Edge weekly active users | ~45–48 |
+| Firefox daily active users (AMO) | ~1 avg (365d) · ~3 recent avg |
 | ON-state engagement (Chrome) | ~75% of installed base |
 | Uninstall rate (Chrome, cumulative) | ~4.3% |
 
@@ -169,7 +170,7 @@ Feature requests and bug reports: [Discord community](https://discord.gg/3qssJvY
 
 ## Metrics & sources
 
-Usage figures come from **Chrome Web Store Analytics** and **Microsoft Edge Add-ons analytics** exports (daily/weekly series through Dec/2026). Store listings may show slightly different counts due to counting methods and update timing. Page-view origins are from the Chrome store analytics "page views by origin" report.
+Usage figures come from **Chrome Web Store Analytics** and **Microsoft Edge Add-ons analytics** exports (daily/weekly series through Dec/2026), plus **Firefox Add-ons (AMO) developer statistics** — daily downloads and daily-active-user series for the last 365 days (through Dec/12/2026). Store listings may show slightly different counts due to counting methods and update timing. Page-view origins are from the Chrome store analytics "page views by origin" report.
 
 ## License
 
