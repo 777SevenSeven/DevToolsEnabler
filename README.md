@@ -2,7 +2,7 @@
 
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?style=flat-square&logo=googlechrome&logoColor=white)]()
 [![Version](https://img.shields.io/badge/version-7.5-green?style=flat-square)]()
-[![License](https://img.shields.io/badge/license-see--notes-yellow?style=flat-square)]()
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
 > A lightweight Manifest V3 browser extension that restores DevTools (F12), context menus and browsing controls on websites that block them — per-tab, local-first, with zero background overhead.
 
@@ -26,6 +26,14 @@ The extension is **off by default** and acts only on the tab where you click its
 - **Local-first** — no accounts, no telemetry, no data collection (declared on all store listings)
 - **Localized** — English, Português (Brasil), हिन्दी
 - **Ultralight** — ~12 KB packaged; nothing runs until you click
+
+## Screenshots
+
+From the official Chrome Web Store listing:
+
+![DevTools Enabler store screenshot 1](docs/assets/screenshots/screenshot-1.png)
+![DevTools Enabler store screenshot 2](docs/assets/screenshots/screenshot-2.png)
+![DevTools Enabler store screenshot 3](docs/assets/screenshots/screenshot-3.png)
 
 ## Installation
 
@@ -84,4 +92,4 @@ Usage figures above come from **Chrome Web Store Analytics** and **Microsoft Edg
 
 ## License
 
-> ⚠️ No `LICENSE` file is present yet — license terms are currently undefined. See repository discussion before reuse.
+[MIT](LICENSE) © 2026 André Queiroz (777SevenSeven)
