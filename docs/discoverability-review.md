@@ -34,6 +34,23 @@ GitHub repository search counts, queried 2026-12-13:
 
 **Category vs query:** "Developer Tools" is a store *category* (~28k extensions per aggregator data **[estimate]**), not a user query. Problem-oriented terms have less competition and higher intent-match.
 
+## B2. Search intent mining (Google autocomplete, 2026-12-13)
+
+Mined via Google Suggest autocomplete — real user phrasing **[verified as demand signal; volumes unknown]**.
+
+| Phrase (as users type it) | Intent type | Autocomplete evidence | Assessment |
+|---|---|---|---|
+| `inspect element not working` | Problem | Strong cluster: `on website`, `chrome`, `f12 inspect element not working`, `permanent`, browser variants | **Golden** — exact pain, high demand signal |
+| `right click disabled` | Problem | Strong: `on website`, `on website how to enable`, `on site` | **Golden** |
+| `f12 not working in chrome` | Problem | Present among mixed intents (boot menu, Steam, laptop) — browser variant qualifies | **Golden** (browser-scoped only) |
+| `inspect element blocked bypass` | Solution | `bypass`, `on website`, `by client` variants | **Golden** — solution phrasing |
+| `disable devtools detection` | Feature/solution | `extension`, `chrome`, `detection` variants | **Golden/secondary** — ambiguous direction; relevant since we neutralize detection |
+| `how to enable developer tools in chrome` | Solution | Strong but mostly browser-settings intent | Secondary — partial intent match |
+| `chrome devtools not opening` | Problem | Weak (2 suggestions) | Experimental — usually a different root cause |
+| `unblock f12`, `website blocked developer tools` | Solution | **No autocomplete suggestions** | Avoid for now — no demand evidence |
+
+**Key insight:** users search *pains* (`inspect element not working`, `right click disabled on website`), not capability names. These phrases should appear naturally in README problem framing and store descriptions — several already do after the latest edit.
+
 ## C. Competitive benchmark
 
 Chrome Web Store "Related" shelf (same discovery surface) **[verified]**:
@@ -87,7 +104,8 @@ Store↔GitHub consistency: terminology already aligns (`devtools`, `developer t
 | **P0** | Fill Edge Add-ons 7 search terms | First use of dedicated keyword field | Low |
 | **P1** | Encourage ratings on Chrome store (in-extension prompt post-ON-use?) | Biggest ranking lever — 0 ratings now | Medium |
 | **P1** | Add `accessibility` + `debugging` topics | New intent surfaces | Low |
-| **P2** | Add problem-query language to README problem section | Long-tail discoverability | Low |
+| **P2** | Add problem-query language to README problem section | Long-tail discoverability | Low — **done** (`2c87a64`) |
+| **P2** | Mirror intent-mined phrases (`inspect element not working`, `right click disabled on website`) in Chrome/Edge/Firefox store descriptions | Store search matching | Low |
 | **P2** | Verify Firefox tags mirror topics | Cross-store consistency | Low |
 | **P3** | Track keyword positions quarterly (this review as baseline) | Continuous intelligence | Low |
 
