@@ -41,6 +41,8 @@ Many websites disable browser features to control your session: anti-debugger tr
 
 This hurts real workflows: developers inspecting production pages, students copying content from locked-down platforms, designers auditing DOM structure, anyone who just wants F12 to work.
 
+If F12 does nothing, right-click is disabled, or Inspect Element is blocked on a page, this extension restores them — per tab, with one click.
+
 ## What it does
 
 DevTools Enabler is a **Manifest V3** extension that restores control **per tab** — click the icon on a restrictive site, and DevTools, the context menu and shortcuts work again. Click again and the site regains its original behavior.
@@ -68,7 +70,7 @@ flowchart LR
     H --> I[Site behaves normally]
 ```
 
-The injected script uses `Proxy`-based camouflage (`toString` spoofing) so pages can't easily detect its overrides, blocks listener removal for `contextmenu`/`keydown`/`resize`, and intercepts `Debugger.paused` events to neutralize anti-devtools loops. Full implementation: [`background.js`](background.js) · [`inject.js`](inject.js) · [`manifest.json`](manifest.json).
+The injected script uses `Proxy`-based camouflage (`toString` spoofing) so pages can't easily detect its overrides, blocks listener removal for `contextmenu`/`keydown`/`resize`, and intercepts `Debugger.paused` events to neutralize anti-devtools loops. It covers the same class of techniques used by popular anti-debugging libraries such as `disable-devtool`, applied per tab instead of globally. Full implementation: [`background.js`](background.js) · [`inject.js`](inject.js) · [`manifest.json`](manifest.json).
 
 ## Product demo
 
