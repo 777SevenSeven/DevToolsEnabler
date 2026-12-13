@@ -47,6 +47,16 @@ Assets generated from `docs/assets/store-creatives/mosaic-spec.json` via `.playw
 - [ ] Firefox AMO — tags/description (separate dashboard)
 - [ ] v7.5 package upload to Chrome (store shows v7.0, repo is v7.5)
 
+## Update — same day (locale pass)
+
+| Field | Locale | Change |
+|---|---|---|
+| Descrição | pt-BR | Prepended pt-BR problem-hook ("Não consegue inspecionar elemento? F12 bloqueado? Clique direito desativado...") — mirrors EN hook treatment; body unchanged (1,842 → 1,990 chars) |
+| Descrição | hi | Prepended Hindi problem-hook ("क्या Inspect Element काम नहीं कर रहा?...") — body unchanged (1,806 → 1,974 chars) |
+| Descrição | en | Already had EN hook from earlier pass — no change |
+
+Draft re-saved ("Item guardado."). **Platform limit discovered:** the devconsole "Idioma" selector only offers `pt-BR (default)`, `hi`, `en` for this item — the other 8 package locales (ar/de/es/fr/ja/ko/ru/zh) have no editable listing fields on CWS. Their name/summary still auto-localize from the package `_locales` once a new version is published; full localized descriptions are only possible on AMO (and partially Edge), pending dashboard logins.
+
 ## Issues encountered (for future runs)
 
 - PNG screenshots from lh3 download failed CWS processing ("Não foi possível processar") — **JPEG works reliably**

@@ -10,11 +10,6 @@ if (!window.__dte_installed) {
   }
 
   const logRestoration = (eventName, detail) => {
-    console.log(
-      `%cDevTools Enabler:\n%c✓ ${eventName} restriction detected\n✓ native behavior restored`,
-      'font-weight: bold; color: #4CAF50;',
-      'color: #ff9800;'
-    );
     window.postMessage({ type: "DTE_LOG_ACTIVITY", event: eventName, detail: detail || "" }, "*");
   };
 
@@ -94,5 +89,4 @@ if (!window.__dte_installed) {
 
 } else {
   window.__devtools_enabler_active = true;
-  console.log(`DevTools Enabler reativado`);
 }

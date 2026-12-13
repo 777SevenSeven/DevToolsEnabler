@@ -37,7 +37,7 @@ DevTools Enabler restores them — per tab, with one click.
 
 Click the extension icon on any tab → protections activate (the tab reloads once). Click again → the site behaves normally. Nothing runs in the background until you enable it.
 
-Manifest V3 · ~12 KB · permissions: scripting, debugger, activeTab — the minimum needed for per-tab injection.
+Manifest V3 · ~12 KB · permissions: scripting, activeTab, storage — the minimum needed for per-tab injection.
 
 ## Privacy
 
@@ -78,7 +78,7 @@ O DevTools Enabler restaura tudo — por aba, com um clique.
 
 Clique no ícone da extensão em qualquer aba → as proteções ativam (a aba recarrega uma vez). Clique de novo → o site volta ao normal. Nada roda em segundo plano até você ativar.
 
-Manifest V3 · ~12 KB · permissões: scripting, debugger, activeTab — o mínimo para injeção por aba.
+Manifest V3 · ~12 KB · permissões: scripting, activeTab, storage — o mínimo para injeção por aba.
 
 ## Privacidade
 
@@ -106,7 +106,7 @@ Same descriptions. **Tags:** `devtools`, `f12`, `inspect element`, `developer to
 - [ ] No keyword stuffing — each term appears where it truthfully describes function
 - [ ] Permissions justified in description (`debugger` explained)
 - [ ] No misleading claims — "per tab", "no data collection" are accurate
-- [ ] Version parity: store currently shows v7.0, repo is v7.5 — **publish v7.5 package first**
+- [ ] Version parity: store still shows old version, repo is v8.6 — **publish current package first**
 - [ ] Screenshots current and captioned
 - [ ] pt-BR reviewed by native speaker (owner) before publish
 - [ ] GitHub link live and matching store version

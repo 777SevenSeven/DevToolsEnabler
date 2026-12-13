@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.6.1] - 2026-12-13
+
+### Changed
+- Removed page-console logging from `inject.js` (MAIN world) and service-worker info log — activity still reaches the popup log via `postMessage`; less console noise and fingerprinting surface
+- Added `docs/product-analytics.md` documenting the local-only analytics model and event taxonomy
+
 ## [8.6] - 2026-12-13
 
 ### Added

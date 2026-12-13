@@ -261,7 +261,6 @@ async function injectProtection(tabId, extreme) {
       world: "MAIN",
       injectImmediately: true
     });
-    console.log(`DevTools Enabler: protection injected (tab ${tabId}, extreme=${extreme === true}).`);
   } catch (err) {
     console.error("DevTools Enabler injection error:", err);
   }
