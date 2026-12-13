@@ -96,3 +96,31 @@ Applied via Partner Center:
 - Draft saved ("Rascunho salvo"). All imagery is draft-only until `/release-governance` authorizes submission.
 
 Gotchas: screenshot uploads race — wait for "sendo carregada" to clear AND verify `img[alt]` count before next upload or files get silently dropped. Deleting assets needs the pointer-event sequence + Confirmar per item.
+
+## Update — Firefox AMO (same day)
+
+Editor: `addons.mozilla.org/<locale>/developers/addon/devtools-enabler/edit` (user-authenticated). All work is **draft** — AMO saves each section form independently; nothing submitted for review.
+
+| Locale | Summary | Description | Screenshots captions | Homepage | Dev comments |
+|---|---|---|---|---|---|
+| pt-BR (default) | ✅ | ✅ problem-hook | ✅ 5 | ✅ GitHub | ✅ |
+| de | ✅ | ✅ | ✅ 5 (DE) | ✅ | ✅ |
+| en-us | ✅ | ⚠️ no `description_en-us` field exists on AMO — falls back | ✅ 5 | ✅ | ✅ |
+| es-es | ✅ | ✅ | ✅ 5 | ✅ | ✅ |
+| fr | ✅ | ✅ | ✅ 5 | ✅ | ✅ |
+| ja | ✅ | ✅ | ✅ 5 | ✅ | ✅ |
+| ko | ✅ | ✅ | ✅ 5 | ✅ | ✅ |
+| ru | ✅ | ✅ (translated via MyMemory, Cyrillic-safe pipeline) | ✅ 5 | ✅ | ✅ |
+| zh-cn | ✅ | ✅ | ✅ 5 | ✅ | ✅ |
+
+**Media (global, not per-locale):** custom icon uploaded (`src/icons/IconeOFF-128.png` → `icon_upload`, preview 32/64/128 + `icon_type=image/png`); 5 screenshots shared across all locales with per-locale captions; tags `privacy` + `security`; homepage → GitHub repo; technical-details `developer_comments` localized.
+
+**AMO mechanics discovered (for reuse):**
+- Locale popup `#locale-popup` opens via `#change-locale` click; its links fire a custom jQuery `switch` event — callable headlessly via `window.$('#all_locales a[href="#xx"]').trigger('switch')` (page ships jQuery 4). The handler `g(locale)` clones/creates `[lang=xx]` inputs inside every `.trans` widget client-side; missing fields then submit as `field_xx` and the server creates the translation. A cookie-step error (`h.isFunction`) throws AFTER the DOM work — harmless.
+- If `.trans .unsaved` fields exist, the switch shows the unsaved-changes modal instead — click `#l10n-discard-changes` first.
+- Each section form POSTs independently (`edit_describe`, `edit_media`, `edit_additional_details`, `edit_technical`); every submit reloads and collapses all sections — re-expand before next edit.
+- On form submit, `.trans .cloned` inputs are stripped — fill cloned fields (dispatch `input`) or they won't persist.
+- Cyrillic cannot pass through agent tool-call encoding — translate via MyMemory API (`en|ru`, ≤500 chars/request, chunk at sentence boundaries), base64-encode the JSON locally, decode in-page with `TextDecoder`. Same trick covers any non-encodable script.
+- `description_en-us` is never rendered — AMO doesn't offer an EN-US description field for this addon (en-us gets name/summary/support/homepage/comments only).
+
+**Pending:** owner review of localized listings; AMO has no "submit for review" step for listing text — it goes live with the next listed version.
