@@ -70,13 +70,13 @@
     "message": "     . ?"
   },
   "confirmReloadConfirm": {
-    "message": "  "
+    "message": "Перезагрузить и включить"
   },
   "confirmReloadCancel": {
-    "message": ""
+    "message": "Отмена"
   },
   "extremeModeLabel": {
-    "message": " "
+    "message": "Экстремальный режим"
   },
   "extremeModeWarning": {
     "message": "       (,  ).    .      ."
@@ -88,24 +88,24 @@
     "message": "   ."
   },
   "statsReset": {
-    "message": ""
+    "message": "Сбросить"
   },
   "titleExtreme": {
-    "message": "     "
+    "message": "На этом сайте активен экстремальный режим"
   },
   "eventContextMenuShort": {
-    "message": " "
+    "message": "правый клик"
   },
   "eventKeyDownShort": {
     "message": "F12"
   },
   "eventSelectShort": {
-    "message": " "
+    "message": "выделение текста"
   },
   "eventCopyShort": {
-    "message": ""
+    "message": "копирование"
   },
   "eventPasteShort": {
-    "message": ""
+    "message": "вставка"
   }
 }

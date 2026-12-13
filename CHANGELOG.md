@@ -1,5 +1,10 @@
 # Changelog
 
+## [8.7.2] - 2026-12-13
+
+### Fixed
+- Russian locale: 9 message keys were empty/whitespace (V8.6-era strings missed in translation) — Russian users would have seen blank buttons/labels. Translated: confirm reload, cancel, extreme mode, stats reset, extreme title, and event-type short labels. Programmatic check now confirms 0 empty/missing keys across all 11 locales
+
 ## [8.7.1] - 2026-12-13
 
 ### Fixed
