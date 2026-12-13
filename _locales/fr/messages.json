@@ -107,5 +107,80 @@
   },
   "eventPasteShort": {
     "message": "collage"
+  },
+  "obWelcomeTitle": {
+    "message": "Bienvenue dans DevTools Enabler"
+  },
+  "obWelcomeSub": {
+    "message": "Restaurez les outils du navigateur que les sites Web tentent de bloquer."
+  },
+  "obStep1T": {
+    "message": "Choisissez un site protégé"
+  },
+  "obStep1D": {
+    "message": "Ouvrez n'importe quel site Web et cliquez sur l'icône DevTools Enabler dans la barre d'outils."
+  },
+  "obStep2T": {
+    "message": "Activer la protection"
+  },
+  "obStep2D": {
+    "message": "Activez l'option pour ce site et actualisez la page lorsque vous y êtes invité."
+  },
+  "obStep3T": {
+    "message": "Les outils de développement sont de retour"
+  },
+  "obStep3D": {
+    "message": "La touche F12, les menus contextuels, les fonctions Copier et Coller fonctionnent à nouveau sur ce site."
+  },
+  "obPrivacyNote": {
+    "message": "La protection s'exécute localement dans votre navigateur. Aucune donnée ne quitte votre appareil : la télémétrie est désactivée, sauf si vous configurez un collecteur."
+  },
+  "obGitHub": {
+    "message": "Code source sur GitHub"
+  },
+  "wnTitle": {
+    "message": "Nouveautés de la v$1"
+  },
+  "wnSubtitleUpdate": {
+    "message": "Voici ce qui a changé dans cette version."
+  },
+  "wnSubtitleManual": {
+    "message": "Notes de version et mises à jour du produit."
+  },
+  "wnEmpty": {
+    "message": "Il n’y a pas encore de notes de version pour cette version."
+  },
+  "statsTitle": {
+    "message": "Impact à ce jour "
+  },
+  "statsRestored": {
+    "message": "fonctionnalités restaurées"
+  },
+  "statsSites": {
+    "message": "sites protégés"
+  },
+  "statsWeeklyUsers": {
+    "message": "utilisateurs hebdomadaires"
+  },
+  "statsValue30d": {
+    "message": "restaurations (30 j)"
+  },
+  "metricsAsOf": {
+    "message": "Statistiques mondiales à partir du $1"
+  },
+  "reviewTitle": {
+    "message": "Vous appréciez DevTools Enabler ?"
+  },
+  "reviewText": {
+    "message": "Un bref avis sur la boutique aide les autres développeurs à la trouver. Cela prend moins d'une minute."
+  },
+  "reviewButton": {
+    "message": "Notez"
+  },
+  "reviewLater": {
+    "message": "Plus tard peut-être"
+  },
+  "popupWhatsNew": {
+    "message": "Quoi de neuf"
   }
 }

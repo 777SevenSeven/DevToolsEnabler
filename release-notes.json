@@ -1,0 +1,10 @@
+{
+  "8.7.3": {
+    "en": "[fixed] Extreme mode now actually suppresses the site's own event handlers — previous builds neutralized their own suppression.\n[fixed] Russian localization completed (missing and corrupted strings restored).\n[added] Privacy-first telemetry layer (fully dormant unless a collector endpoint is configured).",
+    "pt_BR": "[fixed] O modo extremo agora suprime de verdade os handlers do site — builds anteriores neutralizavam a própria supressão.\n[fixed] Localização em russo concluída (strings ausentes e corrompidas restauradas).\n[added] Camada de telemetria privacy-first (totalmente inerte sem endpoint configurado)."
+  },
+  "8.7.0": {
+    "en": "[added] Privacy-first telemetry layer (dormant by default).\n[changed] i18n expanded to 11 locales.",
+    "pt_BR": "[added] Camada de telemetria privacy-first (inerte por padrão).\n[changed] i18n expandido para 11 idiomas."
+  }
+}

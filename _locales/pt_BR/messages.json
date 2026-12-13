@@ -107,5 +107,80 @@
   },
   "eventPasteShort": {
     "message": "colagem"
+  },
+  "obWelcomeTitle": {
+    "message": "Bem-vindo ao DevTools Enabler"
+  },
+  "obWelcomeSub": {
+    "message": "Restaure as ferramentas do navegador que os sites tentam bloquear."
+  },
+  "obStep1T": {
+    "message": "Escolha um site protegido"
+  },
+  "obStep1D": {
+    "message": "Abra qualquer site e clique no ícone do DevTools Enabler na barra de ferramentas."
+  },
+  "obStep2T": {
+    "message": "Ative a proteção"
+  },
+  "obStep2D": {
+    "message": "Alterne o botão para aquele site e recarregue a página quando solicitado."
+  },
+  "obStep3T": {
+    "message": "O DevTools voltou"
+  },
+  "obStep3D": {
+    "message": "F12, menus de botão direito, copiar e colar voltam a funcionar naquele site."
+  },
+  "obPrivacyNote": {
+    "message": "A proteção roda localmente no seu navegador. Nenhum dado sai do seu dispositivo — a telemetria fica desligada a menos que você configure um coletor."
+  },
+  "obGitHub": {
+    "message": "Código-fonte no GitHub"
+  },
+  "wnTitle": {
+    "message": "Novidades na v$1"
+  },
+  "wnSubtitleUpdate": {
+    "message": "Veja o que mudou nesta versão."
+  },
+  "wnSubtitleManual": {
+    "message": "Notas de versão e novidades do produto."
+  },
+  "wnEmpty": {
+    "message": "Ainda não há notas de versão para esta versão."
+  },
+  "statsTitle": {
+    "message": "Seu impacto até agora"
+  },
+  "statsRestored": {
+    "message": "recursos restaurados"
+  },
+  "statsSites": {
+    "message": "sites protegidos"
+  },
+  "statsWeeklyUsers": {
+    "message": "usuários semanais"
+  },
+  "statsValue30d": {
+    "message": "restaurações (30d)"
+  },
+  "metricsAsOf": {
+    "message": "Estatísticas globais em $1"
+  },
+  "reviewTitle": {
+    "message": "Curtindo o DevTools Enabler?"
+  },
+  "reviewText": {
+    "message": "Uma avaliação rápida na loja ajuda outros desenvolvedores a encontrá-lo. Leva menos de um minuto."
+  },
+  "reviewButton": {
+    "message": "Avaliar"
+  },
+  "reviewLater": {
+    "message": "Talvez depois"
+  },
+  "popupWhatsNew": {
+    "message": "Novidades"
   }
 }

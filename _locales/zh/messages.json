@@ -107,5 +107,80 @@
   },
   "eventPasteShort": {
     "message": "paste"
+  },
+  "obWelcomeTitle": {
+    "message": "欢迎使用 DevTools Enabler"
+  },
+  "obWelcomeSub": {
+    "message": "恢复网站尝试阻止的浏览器工具。"
+  },
+  "obStep1T": {
+    "message": "选择受保护的站点"
+  },
+  "obStep1D": {
+    "message": "打开任意网站并单击工具栏中的 DevTools Enabler 图标。"
+  },
+  "obStep2T": {
+    "message": "开启保护"
+  },
+  "obStep2D": {
+    "message": "打开该网站的开关并在询问时重新加载页面。"
+  },
+  "obStep3T": {
+    "message": "开发工具回来了"
+  },
+  "obStep3D": {
+    "message": "F12，右键菜单，在该站点上再次进行复制和粘贴工作。"
+  },
+  "obPrivacyNote": {
+    "message": "保护在您的浏览器本地运行。没有数据离开您的设备 - 除非您配置收集器，否则遥测功能将关闭。"
+  },
+  "obGitHub": {
+    "message": "GitHub 上的源代码"
+  },
+  "wnTitle": {
+    "message": "v$1 的新功能"
+  },
+  "wnSubtitleUpdate": {
+    "message": "这是此版本中的更改。"
+  },
+  "wnSubtitleManual": {
+    "message": "发行说明和产品更新。"
+  },
+  "wnEmpty": {
+    "message": "该版本还没有发行说明。"
+  },
+  "statsTitle": {
+    "message": "迄今为止您的影响"
+  },
+  "statsRestored": {
+    "message": "功能恢复"
+  },
+  "statsSites": {
+    "message": "受保护的网站"
+  },
+  "statsWeeklyUsers": {
+    "message": "每周用户数"
+  },
+  "statsValue30d": {
+    "message": "修复体（30天）"
+  },
+  "metricsAsOf": {
+    "message": "截至 1 美元的全球统计数据"
+  },
+  "reviewTitle": {
+    "message": "喜欢 DevTools Enabler 吗？"
+  },
+  "reviewText": {
+    "message": "对商店的快速评论可以帮助其他开发人员找到它。需要不到一分钟的时间。"
+  },
+  "reviewButton": {
+    "message": "评价一下"
+  },
+  "reviewLater": {
+    "message": "也许稍后"
+  },
+  "popupWhatsNew": {
+    "message": "什么是新的"
   }
 }

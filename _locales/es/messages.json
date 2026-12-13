@@ -107,5 +107,80 @@
   },
   "eventPasteShort": {
     "message": "pegado"
+  },
+  "obWelcomeTitle": {
+    "message": "Te damos la bienvenida a DevTools Enabler"
+  },
+  "obWelcomeSub": {
+    "message": "Restaura las herramientas del navegador que los sitios web intentan bloquear."
+  },
+  "obStep1T": {
+    "message": "Elige un sitio protegido"
+  },
+  "obStep1D": {
+    "message": "Abre cualquier sitio web y haz clic en el icono de DevTools Enabler en la barra de herramientas."
+  },
+  "obStep2T": {
+    "message": "Como protección"
+  },
+  "obStep2D": {
+    "message": "Activa la opción para ese sitio y vuelve a cargar la página cuando se te solicite."
+  },
+  "obStep3T": {
+    "message": "Vuelven las DevTools"
+  },
+  "obStep3D": {
+    "message": "F12, los menús contextuales y las funciones de copiar y pegar vuelven a funcionar en ese sitio web."
+  },
+  "obPrivacyNote": {
+    "message": "La protección se ejecuta localmente en su navegador. No salen datos de su dispositivo: la telemetría está desactivada a menos que configure un recopilador."
+  },
+  "obGitHub": {
+    "message": "Código fuente lanzado en Github"
+  },
+  "wnTitle": {
+    "message": "Novedades de la v$1"
+  },
+  "wnSubtitleUpdate": {
+    "message": "Esto es lo que ha cambiado en esta versión."
+  },
+  "wnSubtitleManual": {
+    "message": "Notas de la versión y actualizaciones del producto."
+  },
+  "wnEmpty": {
+    "message": "Aún no hay notas de la versión para esta versión."
+  },
+  "statsTitle": {
+    "message": "Repercusión hasta la fecha"
+  },
+  "statsRestored": {
+    "message": "funciones restauradas"
+  },
+  "statsSites": {
+    "message": "sitios protegidos"
+  },
+  "statsWeeklyUsers": {
+    "message": "usuarios semanales"
+  },
+  "statsValue30d": {
+    "message": "Restauraciones (30 días)"
+  },
+  "metricsAsOf": {
+    "message": "Estadísticas globales a fecha de $1"
+  },
+  "reviewTitle": {
+    "message": "¿Te gusta DevTools Enabler?"
+  },
+  "reviewText": {
+    "message": "Una breve reseña en la tienda ayuda a otros desarrolladores a encontrarla. Tardarás menos de un minuto."
+  },
+  "reviewButton": {
+    "message": "Valóralo"
+  },
+  "reviewLater": {
+    "message": "Quizás más tarde"
+  },
+  "popupWhatsNew": {
+    "message": "Qué hay de nuevo"
   }
 }

@@ -107,5 +107,80 @@
   },
   "eventPasteShort": {
     "message": "붙여넣기"
+  },
+  "obWelcomeTitle": {
+    "message": "개발자 도구 활성화 도구에 오신 것을 환영합니다."
+  },
+  "obWelcomeSub": {
+    "message": "웹사이트에서 차단하려는 브라우저 도구를 복원합니다."
+  },
+  "obStep1T": {
+    "message": "보호 사이트 선택"
+  },
+  "obStep1D": {
+    "message": "웹사이트를 열고 툴바의 DevTools Enabler 아이콘을 클릭합니다."
+  },
+  "obStep2T": {
+    "message": "보호 기능 켜기"
+  },
+  "obStep2D": {
+    "message": "해당 사이트의 스위치를 전환하고, 요청이 표시되면 페이지를 새로 고칩니다."
+  },
+  "obStep3T": {
+    "message": "개발자 도구가 돌아왔습니다."
+  },
+  "obStep3D": {
+    "message": "해당 사이트에서 F12, 마우스 오른쪽 버튼 클릭 메뉴, 복사 및 붙여넣기가 다시 작동합니다."
+  },
+  "obPrivacyNote": {
+    "message": "보호 기능은 브라우저에서 로컬로 실행됩니다. 데이터가 기기에서 나가지 않습니다. 수집기를 구성하지 않는 한 텔레메트리는 꺼져 있습니다."
+  },
+  "obGitHub": {
+    "message": "GitHub의 소스 코드"
+  },
+  "wnTitle": {
+    "message": "v$1의 새로운 기능"
+  },
+  "wnSubtitleUpdate": {
+    "message": "이 버전에서 변경된 사항은 다음과 같습니다."
+  },
+  "wnSubtitleManual": {
+    "message": "릴리스 노트 및 제품 업데이트."
+  },
+  "wnEmpty": {
+    "message": "이 버전에 대한 릴리스 노트가 아직 없습니다."
+  },
+  "statsTitle": {
+    "message": "지금까지의 영향력"
+  },
+  "statsRestored": {
+    "message": "기능이 복원되었습니다."
+  },
+  "statsSites": {
+    "message": "보호되는 사이트"
+  },
+  "statsWeeklyUsers": {
+    "message": "주간 사용자"
+  },
+  "statsValue30d": {
+    "message": "복원(30일)"
+  },
+  "metricsAsOf": {
+    "message": "$1 기준 글로벌 통계"
+  },
+  "reviewTitle": {
+    "message": "DevTools Enabler가 마음에 드시나요?"
+  },
+  "reviewText": {
+    "message": "스토어에 간단한 리뷰를 남기면 다른 개발자들이 스토어를 찾는 데 도움이 됩니다. 1분도 채 걸리지 않습니다."
+  },
+  "reviewButton": {
+    "message": "평가하기:"
+  },
+  "reviewLater": {
+    "message": "나중에"
+  },
+  "popupWhatsNew": {
+    "message": "새로운 소식"
   }
 }

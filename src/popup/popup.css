@@ -263,3 +263,21 @@ body {
   flex-shrink: 0;
   margin-inline-start: 8px;
 }
+
+.popup-footer {
+  padding: 8px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted, #8b949e);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.link-btn:hover { color: #fff; }
+.link-btn:focus-visible { outline: 2px solid #4493f8; outline-offset: 2px; border-radius: 4px; }

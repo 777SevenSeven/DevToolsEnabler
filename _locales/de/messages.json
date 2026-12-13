@@ -107,5 +107,80 @@
   },
   "eventPasteShort": {
     "message": "Einfügen"
+  },
+  "obWelcomeTitle": {
+    "message": "Willkommen bei DevTools Enabler"
+  },
+  "obWelcomeSub": {
+    "message": "Stellen Sie die Browser-Tools wieder her, die Websites zu blockieren versuchen."
+  },
+  "obStep1T": {
+    "message": "Wähle eine geschützte Website aus"
+  },
+  "obStep1D": {
+    "message": "Öffnen Sie eine beliebige Website und klicken Sie in der Symbolleiste auf das Symbol „DevTools Enabler“."
+  },
+  "obStep2T": {
+    "message": "Schutz aktivieren"
+  },
+  "obStep2D": {
+    "message": "Schalten Sie den Schalter für diese Website um und laden Sie die Seite neu, wenn Sie dazu aufgefordert werden."
+  },
+  "obStep3T": {
+    "message": "Die Entwicklertools sind zurück"
+  },
+  "obStep3D": {
+    "message": "F12, Kontextmenüs, Kopieren und Einfügen funktionieren auf dieser Website wieder."
+  },
+  "obPrivacyNote": {
+    "message": "Der Schutz wird lokal in Ihrem Browser ausgeführt. Es verlassen keine Daten Ihr Gerät – die Telemetrie ist deaktiviert, es sei denn, Sie konfigurieren einen Sammler."
+  },
+  "obGitHub": {
+    "message": "Sieh den Quellcode auf GitHub"
+  },
+  "wnTitle": {
+    "message": "Was ist neu in v$1?"
+  },
+  "wnSubtitleUpdate": {
+    "message": "Das hat sich in dieser Version geändert."
+  },
+  "wnSubtitleManual": {
+    "message": "Versionshinweise und Produktupdates."
+  },
+  "wnEmpty": {
+    "message": "Für diese Version gibt es noch keine Versionshinweise."
+  },
+  "statsTitle": {
+    "message": "Ihre bisherige Wirkung"
+  },
+  "statsRestored": {
+    "message": "Funktionen wiederhergestellt"
+  },
+  "statsSites": {
+    "message": "geschützte Websites"
+  },
+  "statsWeeklyUsers": {
+    "message": "wöchentliche Benutzer"
+  },
+  "statsValue30d": {
+    "message": "Restaurationen (30 Tage)"
+  },
+  "metricsAsOf": {
+    "message": "Globale Statistiken ab dem $1"
+  },
+  "reviewTitle": {
+    "message": "Gefällt Ihnen der DevTools Enabler?"
+  },
+  "reviewText": {
+    "message": "Eine kurze Bewertung im Store hilft anderen Entwicklern, ihn zu finden. Es dauert weniger als eine Minute."
+  },
+  "reviewButton": {
+    "message": "Bewertung abgeben"
+  },
+  "reviewLater": {
+    "message": "Vielleicht später"
+  },
+  "popupWhatsNew": {
+    "message": "Was ist neu"
   }
 }
