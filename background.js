@@ -1,4 +1,88 @@
 // =========================================================================
+// TELEMETRY — privacy-first, opt-in via configurable endpoint
+// =========================================================================
+// Events are queued locally and only transmitted if the user (or build
+// config) sets `telemetryEndpoint` in storage.local. No URLs, hostnames,
+// page content or persistent user identifiers are ever sent — only an
+// anonymous random ID created on first flush.
+const TELEMETRY_MAX_QUEUE = 100;
+const TELEMETRY_FLUSH_AT = 10;
+
+let _telemetry = { endpoint: null, id: null, queue: [], unblockPending: 0 };
+
+async function telemetryInit() {
+  const data = await chrome.storage.local.get(['telemetryEndpoint', 'telemetryId', 'telemetryQueue']);
+  _telemetry.endpoint = typeof data.telemetryEndpoint === 'string' ? data.telemetryEndpoint : null;
+  _telemetry.id = data.telemetryId || null;
+  _telemetry.queue = Array.isArray(data.telemetryQueue) ? data.telemetryQueue.slice(-TELEMETRY_MAX_QUEUE) : [];
+  _telemetry.unblockPending = 0;
+}
+
+function telemetryBaseProps() {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  const browser = /Firefox\//.test(ua) ? 'firefox' : /Edg\//.test(ua) ? 'edge' : 'chrome';
+  return {
+    v: chrome.runtime.getManifest().version,
+    b: browser,
+    l: chrome.i18n.getUILanguage() || 'en'
+  };
+}
+
+async function telemetryTrack(event, extraProps) {
+  if (!_telemetry.endpoint) return;
+  if (!_telemetry.id) {
+    _telemetry.id = crypto.randomUUID();
+    await chrome.storage.local.set({ telemetryId: _telemetry.id });
+  }
+  _telemetry.queue.push({
+    e: String(event).slice(0, 50),
+    t: Date.now(),
+    p: Object.assign(telemetryBaseProps(), extraProps || {})
+  });
+  if (_telemetry.queue.length > TELEMETRY_MAX_QUEUE) {
+    _telemetry.queue = _telemetry.queue.slice(-TELEMETRY_MAX_QUEUE);
+  }
+  await chrome.storage.local.set({ telemetryQueue: _telemetry.queue });
+  if (_telemetry.queue.length >= TELEMETRY_FLUSH_AT) await telemetryFlush();
+}
+
+async function telemetryFlush() {
+  if (!_telemetry.endpoint || !_telemetry.queue.length) return;
+  const batch = _telemetry.queue.splice(0, _telemetry.queue.length);
+  await chrome.storage.local.set({ telemetryQueue: _telemetry.queue });
+  try {
+    await fetch(_telemetry.endpoint, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({ id: _telemetry.id, events: batch })
+    });
+  } catch (e) {
+    // Network failures are silent — requeue a capped tail for next flush
+    _telemetry.queue = batch.concat(_telemetry.queue).slice(-TELEMETRY_MAX_QUEUE);
+    await chrome.storage.local.set({ telemetryQueue: _telemetry.queue });
+  }
+}
+
+// Aggregated value-delivered counter — flushed as a single event, never per-interception
+async function telemetryNoteUnblock() {
+  if (!_telemetry.endpoint) return;
+  _telemetry.unblockPending += 1;
+  if (_telemetry.unblockPending >= 5) {
+    const n = _telemetry.unblockPending;
+    _telemetry.unblockPending = 0;
+    await telemetryTrack('value_delivered', { n });
+  }
+}
+
+async function telemetryNoteUnblockFlush() {
+  if (!_telemetry.endpoint || !_telemetry.unblockPending) return;
+  const n = _telemetry.unblockPending;
+  _telemetry.unblockPending = 0;
+  await telemetryTrack('value_delivered', { n });
+}
+
+// =========================================================================
 // BACKGROUND.JS - V8.6 (Extreme Mode + Block Stats + Reload Confirmation)
 // =========================================================================
 
@@ -157,6 +241,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       addTabLog(sender.tab.id, entry);
       const host = hostnameFromUrl(sender.tab.url || sender.tab.pendingUrl);
       recordBlock(host, entry.event);
+      telemetryNoteUnblock();
     }
     return;
   }
@@ -183,6 +268,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     setDomainState(hostname, enabled).then(async () => {
       if (enabled) {
         const extreme = await isExtremeEnabled(hostname);
+        telemetryTrack('extension_activated');
         chrome.tabs.reload(tabId, () => {
           sendResponse({ success: true });
         });
@@ -293,4 +379,17 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
 // Inicializa a limpeza de sessão ao instalar
 chrome.runtime.onInstalled.addListener(() => {
   chrome.storage.session.set({ tabLogs: {} });
+  telemetryTrack('extension_installed').then(() => telemetryFlush());
+});
+
+// Boot: load telemetry config and flush whatever is queued
+telemetryInit().then(() => {
+  telemetryNoteUnblockFlush().then(() => telemetryFlush());
+});
+
+// Re-read config if the endpoint is set/changed at runtime
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.telemetryEndpoint) {
+    telemetryInit().then(() => telemetryFlush());
+  }
 });

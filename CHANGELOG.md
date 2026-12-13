@@ -1,5 +1,14 @@
 # Changelog
 
+## [8.7.0] - 2026-12-13
+
+### Added
+- Optional privacy-first telemetry layer in `background.js`: anonymous batched events (`extension_installed`, `extension_activated`, aggregated `value_delivered`) transmitted only when `telemetryEndpoint` is configured in `storage.local`; dormant by default — no endpoint ships set
+- Telemetry payloads carry version/browser/locale only — no URLs, hostnames, content, or user identifiers beyond a random local UUID
+
+### Changed
+- `docs/product-analytics.md` updated: local-first + optional telemetry model, event taxonomy, disclosure requirements before enabling
+
 ## [8.6.1] - 2026-12-13
 
 ### Changed
