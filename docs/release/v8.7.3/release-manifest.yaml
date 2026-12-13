@@ -8,7 +8,7 @@ release:
   target_stores: [chrome-web-store, edge-addons, firefox-amo]   # AMO included via recorded human waiver (no Firefox test evidence)
   branch: "main (historical trunk commits accepted by human decision 2026-12-13; feature branches required going forward)"
   baseline_tag: "none — no git tags exist; implicit baseline = commit 19f6b70 (v8.7.0); store-live = v7.0"
-  status: "AWAITING_HUMAN"
+  status: "SUBMITTED"
 
 artifact:
   package_path: "dist/devtools-enabler-8.7.3.zip"
@@ -76,8 +76,21 @@ checks:
     evidence: "human accepted staged drafts (CWS en/pt-BR/hi, Edge 11 locales+assets, AMO 9 locales+icon); final copy read-through at submit time"
 
 submission:
-  authorized_by: ""
-  authorized_at: ""
-  store_ids: {}
-  submitted_at: {}
-  review_status: {}
+  authorized_by: "André Antonio"
+  authorized_at: "2026-12-13"
+  store_ids:
+    chrome_web_store: "pbnlbadpeblgajhidiopfbfpmkegamfh"
+    edge_addons: "jjfdmnfhlchaonocgedoalbppkankcca"
+    firefox_amo: "devtools-enabler"
+  submitted_at:
+    chrome_web_store: "2026-12-13"
+    edge_addons: "2026-12-13"
+    firefox_amo: "2026-12-13"
+  review_status:
+    chrome_web_store: "pending review (auto-publish on approval)"
+    edge_addons: "under review (~7 business days)"
+    firefox_amo: "submitted — version 6853297, up to 24h auto or manual review"
+  amo_variant:
+    note: "AMO zip differs from frozen artifact: forward-slash entry names (AMO rejects backslashes), background.scripts added alongside service_worker (Firefox MV3 requires scripts; Chrome ignores it), gecko.id corrected to devtools-enabler@andredev33.com. Source code identical to validated artifact."
+    sha256: "cc463db2647f87c347de9f17dd254ab60deeb364124c134e0c76a50656871053"
+    file: "dist/devtools-enabler-8.7.3-amo.zip"

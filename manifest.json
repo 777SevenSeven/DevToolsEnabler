@@ -22,12 +22,13 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "devtools-enabler@queiroz.dev",
+      "id": "devtools-enabler@andredev33.com",
       "strict_min_version": "115.0"
     }
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
   },
   "action": {
     "default_title": "__MSG_defaultTitle__",
