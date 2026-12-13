@@ -1,5 +1,19 @@
 # Changelog
 
+## [8.8.0] - 2026-12-13
+
+### Added
+- Lifecycle page (`src/onboarding/`): opens in a new tab on install (onboarding flow) and on update (what's-new for the current version), per Engineering Standard `/onboarding`
+- What's-new renders bundled `release-notes.json` for the current version only — offline, versioned, CSP-clean
+- Social proof: honest local stats (per-site unblock totals) plus optional global snapshot from `metrics.json` (section hidden while no real data exists)
+- Store review CTA: deep-links to the correct store per browser, dismissible, remembered, never shown before a value moment on first install
+- `TRACK_EVENT` message action (allowlisted) feeding the store-reviews funnel: `onboarding_shown`, `whats_new_viewed`, `review_cta_clicked`, `page_dismissed`
+- Popup footer "What's new" link opening the lifecycle page on demand
+- 25 new i18n keys across all 11 locales
+
+### Changed
+- `manifest.json`: `background.scripts` added alongside `service_worker` (required by Firefox AMO MV3 validation; ignored by Chromium) and `gecko.id` corrected to `devtools-enabler@andredev33.com`
+
 ## [8.7.3] - 2026-12-13
 
 ### Fixed
