@@ -66,3 +66,16 @@ Draft re-saved ("Item guardado."). **Platform limit discovered:** the devconsole
 - **`browser_drop` multi-file worked once then silently failed** — file-chooser cycle is the reliable path
 - **Delete buttons need real pointer events** — synthetic `.click()` doesn't trigger Angular jsaction; dispatch `pointerover→pointerdown→mousedown→pointerup→mouseup→click` sequence. Each delete opens a confirm dialog (`div.uW2Fw-P5QLlc` → "Remover"); dialogs **stack** if you fire multiple deletes before confirming — confirm one at a time
 - URL oficial combobox = Search Console verified sites only, no free text
+
+## Update — Edge Add-ons (Partner Center, same day)
+
+All 11 locales completed via Partner Center listing editor (product `c232e202-b10f-4d9f-95e7-bc890c706579`, draft v8.5). Status: **11/11 "Concluído"**, 0 incomplete.
+
+| Locale | Description | Search terms | Logo |
+|---|---|---|---|
+| pt-BR, hi, en | already present (pre-existing, no Chrome mentions — verified) | already set earlier | — |
+| de, es, fr, ja, ko, zh, ar, ru | localized full description written + problem-hook preamble | 7 terms each (enable right click, allow copy paste, unlock f12 devtools, inspect element, enable text select, right click bypass, devtools enabler) | `src/icons/IconeON-128.png` uploaded per locale |
+
+**Validation fix:** Partner Center rejects descriptions that reference other browsers ("Evite referenciar outros navegadores"). Removed the "works on Chrome/Edge/Firefox" sentences from all affected locales; each re-saved and closed after "Rascunho salvo" confirmation. Watch out: closing the editor without saving silently discards changes (happened once with French — redone).
+
+**Pending:** owner approval to submit the v8.5 draft for Edge review. Firefox AMO still untouched (requires Firefox account login in Playwright session).
