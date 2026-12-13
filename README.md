@@ -47,30 +47,30 @@ If F12 does nothing, right-click is disabled, or Inspect Element is blocked on a
 
 DevTools Enabler is a **Manifest V3** extension that restores control **per tab** — click the icon on a restrictive site, and DevTools, the context menu and shortcuts work again. Click again and the site regains its original behavior.
 
-- **Per-tab toggle** — protection applies only where you enable it
-- **Anti-debugger neutralization** — auto-resumes execution trapped by injected `debugger` loops
-- **Interface restoration** — context menu, F12 / Ctrl+U, blocked navigation/popups/forms
-- **Dynamic-code sanitization** — strips `debugger` traps and redirect attempts from `eval`/`Function` payloads
-- **Stealth states** — camouflaged OFF icon vs. highlighted ON icon
-- **Ultralight** — ~12 KB packaged; nothing runs until you click
-- **Local-first** — no accounts, no telemetry, no data collection
-- **Localized** — English, Português (Brasil), हिन्दी
+- **Per-site toggle** — protection applies only where you enable it, persisted per domain
+- **DevTools-blocker neutralization** — restores `preventDefault`/`stopPropagation`/`stopImmediatePropagation` so pages can't suppress F12, Ctrl+Shift+I/C or context-menu handlers
+- **Interface restoration** — context menu, F12 / Ctrl+U, blocked copy/paste/selection
+- **Extreme mode (per-site)** — additionally suppresses the site's own event handlers (e.g. custom menus) via capture-phase interception
+- **Activity log + block stats** — see which protection fired, per-site counters with reset
+- **Reload confirmation** — enabling protection asks before reloading the tab
+- **Ultralight** — ~30 KB packaged; nothing runs until you enable a site
+- **Local-first** — no accounts; telemetry is dormant by default (see [Privacy](#privacy-permissions--limitations))
+- **Localized** — 11 languages: English, Português (Brasil), Español, Français, Deutsch, 日本語, 한국어, Русский, 中文（简体）, हिन्दी, العربية (RTL)
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[User clicks extension icon] --> B{Tab state?}
-    B -->|OFF → ON| C[Attach chrome.debugger API]
-    C --> D[Inject protection script into MAIN world]
-    D --> E[Tab reloads once]
-    E --> F[Protections active]
-    B -->|ON → OFF| G[Detach debugger]
-    G --> H[Tab reloads to clean state]
-    H --> I[Site behaves normally]
+    A[User enables site in popup] --> B[Confirm reload dialog]
+    B --> C[Tab reloads once]
+    C --> D[Service worker injects isolated.js + inject.js]
+    D --> E[Event.prototype preventDefault/stop* wrapped]
+    E --> F[Site calls to block F12/right-click/copy are neutralized + logged]
+    F --> G[Stats + activity log updated per site]
+    H[User disables site] --> I[Flags cleared in MAIN world — no reload needed]
 ```
 
-The injected script uses `Proxy`-based camouflage (`toString` spoofing) so pages can't easily detect its overrides, blocks listener removal for `contextmenu`/`keydown`/`resize`, and intercepts `Debugger.paused` events to neutralize anti-devtools loops. It covers the same class of techniques used by popular anti-debugging libraries such as `disable-devtool`, applied per tab instead of globally. Full implementation: [`background.js`](background.js) · [`inject.js`](inject.js) · [`manifest.json`](manifest.json).
+The injected script wraps `Event.prototype.preventDefault`, `stopPropagation` and `stopImmediatePropagation`: when a page tries to suppress a protected event (context menu, F12 / Ctrl+Shift+I/C, copy, paste, selection), the call is neutralized so native behavior proceeds, and the attempt is logged to the popup. **Extreme mode** adds a capture-phase `stopImmediatePropagation` that also blocks the site's own handlers. All state lives in `chrome.storage.local` per hostname; session logs use `chrome.storage.session`. Full implementation: [`background.js`](background.js) · [`inject.js`](inject.js) · [`isolated.js`](isolated.js) · [`manifest.json`](manifest.json).
 
 ## Product demo
 
@@ -121,7 +121,7 @@ Weekly active users grew steadily through 2026 on Chrome (~73 → ~79 WAU over t
 | Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/devtools-enabler/jjfdmnfhlchaonocgedoalbppkankcca) |
 | Firefox | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/devtools-enabler/) |
 
-**Load unpacked (development):** clone this repo → `chrome://extensions` → Developer mode → **Load unpacked** → select the folder (or `DevtoolsEnabler.zip`).
+**Load unpacked (development):** clone this repo → `chrome://extensions` → Developer mode → **Load unpacked** → select the folder.
 
 ## Usage
 
@@ -134,9 +134,9 @@ Weekly active users grew steadily through 2026 on Chrome (~73 → ~79 WAU over t
 
 ## Privacy, permissions & limitations
 
-**Privacy:** declares **no data collection** on all store listings — no analytics, telemetry, accounts or external requests. Everything runs locally.
+**Privacy:** store listings declare **no data collection** — no accounts, no analytics SDK, no external requests. An optional privacy-first telemetry layer exists in code but is **dormant by default**: nothing is transmitted unless a `telemetryEndpoint` is explicitly configured, and payloads carry only version/browser/locale plus an anonymous random ID — never URLs, hostnames or page content. Details: [`docs/product-analytics.md`](docs/product-analytics.md).
 
-**Permissions** (minimal set): `scripting`, `debugger`, `activeTab` — required for per-tab injection and DevTools access.
+**Permissions** (minimal set): `scripting`, `activeTab`, `storage` + `host_permissions: <all_urls>` — required for per-site script injection and persisted preferences.
 
 **Limitations:**
 - Protection is **per-tab and manual** — no auto-activation
@@ -149,7 +149,7 @@ Weekly active users grew steadily through 2026 on Chrome (~73 → ~79 WAU over t
 | Area | Status |
 |---|---|
 | Multi-browser distribution | Released |
-| Localization (EN, pt-BR, हिन्दी) | Released |
+| Localization (11 locales, incl. RTL) | Released |
 | Per-tab activation | Released |
 | Compatibility improvements | Ongoing |
 | Community feedback → roadmap | Ongoing (Discord votes) |
