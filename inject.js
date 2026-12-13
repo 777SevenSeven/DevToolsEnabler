@@ -80,7 +80,9 @@ if (!window.__dte_installed) {
   const extremeCaptureHandler = (event) => {
     if (!window.__devtools_enabler_extreme || !window.__devtools_enabler_active) return;
     if (!isProtectedEvent(event)) return;
-    event.stopImmediatePropagation();
+    // Must bypass our own Event.prototype wrapper — calling event.stopImmediatePropagation()
+    // here would be neutralized by handleEventInterception like any site call.
+    originalStopImmediatePropagation.call(event);
   };
 
   ['contextmenu', 'selectstart', 'copy', 'paste', 'keydown'].forEach((type) => {

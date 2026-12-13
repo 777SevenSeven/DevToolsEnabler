@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "DevTools Enabler",
   "short_name": "Dev Enable",
-  "version": "8.7.0",
+  "version": "8.7.1",
   "default_locale": "pt_BR",
   "description": "__MSG_extensionDescription__",
   "author": "André Queiroz",

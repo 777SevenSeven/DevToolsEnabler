@@ -1,5 +1,10 @@
 # Changelog
 
+## [8.7.1] - 2026-12-13
+
+### Fixed
+- Extreme mode now actually suppresses site event handlers: its capture-phase `stopImmediatePropagation` was being neutralized by the extension's own `Event.prototype` wrapper (found by Browser-Extension-QA e2e — site handlers ran despite extreme mode). The handler now calls the captured original method directly
+
 ## [8.7.0] - 2026-12-13
 
 ### Added
