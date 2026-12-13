@@ -394,7 +394,11 @@ chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install' || details.reason === 'update') {
     // install -> onboarding; update -> what's-new. A página decide o modo
     // pelo estado em storage (onboardingCompleted / lastSeenVersion).
-    chrome.tabs.create({ url: chrome.runtime.getURL('src/onboarding/onboarding.html') });
+    // Tab creation can be throttled/fail during install — never crash boot.
+    try {
+      const p = chrome.tabs.create({ url: chrome.runtime.getURL('src/onboarding/onboarding.html') });
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) {}
   }
 });
 

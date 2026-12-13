@@ -10,6 +10,15 @@ const STORE_REVIEW_URLS = {
 const $ = (id) => document.getElementById(id);
 const t = (key, subs) => chrome.i18n.getMessage(key, subs || []);
 
+// chrome.* sendMessage returns a Promise in Chromium but may return
+// undefined in some Firefox contexts — never call .catch on it blindly.
+function trackEvent(event) {
+  try {
+    const p = chrome.runtime.sendMessage({ action: 'TRACK_EVENT', event });
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  } catch (e) {}
+}
+
 function detectStore() {
   const ua = navigator.userAgent;
   if (/Firefox\//.test(ua)) return 'firefox';
@@ -147,19 +156,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   $('review-link').href = STORE_REVIEW_URLS[detectStore()];
   $('review-link').addEventListener('click', () => {
-    chrome.runtime.sendMessage({ action: 'TRACK_EVENT', event: 'review_cta_clicked' }).catch(() => {});
+    trackEvent('review_cta_clicked');
     chrome.storage.local.set({ reviewCtaDismissed: true });
   });
   $('review-later').addEventListener('click', () => {
     $('review-section').hidden = true;
     chrome.storage.local.set({ reviewCtaDismissed: true });
-    chrome.runtime.sendMessage({ action: 'TRACK_EVENT', event: 'page_dismissed' }).catch(() => {});
+    trackEvent('page_dismissed');
   });
 
   // Mark seen + telemetry
   await chrome.storage.local.set({ onboardingCompleted: true, lastSeenVersion: manifest.version });
-  chrome.runtime.sendMessage({
-    action: 'TRACK_EVENT',
-    event: mode === 'onboarding' ? 'onboarding_shown' : 'whats_new_viewed'
-  }).catch(() => {});
+  trackEvent(mode === 'onboarding' ? 'onboarding_shown' : 'whats_new_viewed');
 });
