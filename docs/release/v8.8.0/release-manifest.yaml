@@ -8,7 +8,7 @@ release:
   target_stores: [chrome-web-store, edge-addons, firefox-amo]
   branch: "release/v8.8.0 (feature branch per git-workflow rule; PR #1 merged to main first)"
   baseline_tag: "none — implicit baseline = v8.7.3 submission artifacts"
-  status: "AWAITING_HUMAN"
+  status: "SUBMITTED"
 
 artifact:
   package_path: "dist/devtools-enabler-8.8.0.zip"
@@ -74,8 +74,9 @@ checks:
     evidence: "listings describe v7-era features; what's-new copy may need refresh for 8.8.0 (onboarding page is user-facing); store dashboards still show 8.7.3 in review — submission timing is a human call"
 
 submission:
-  authorized_by: ""
-  authorized_at: ""
+  authorized_by: "André Antonio"
+  authorized_at: "2026-12-13"
+  note: "human chose to submit v8.8.0 immediately (newest version supersedes 8.7.3 pending reviews)"
   store_ids:
     chrome_web_store: "pbnlbadpeblgajhidiopfbfpmkegamfh"
     edge_addons: "jjfdmnfhlchaonocgedoalbppkankcca"
