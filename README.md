@@ -1,94 +1,165 @@
 # DevTools Enabler
 
-[![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?style=flat-square&logo=googlechrome&logoColor=white)]()
-[![Version](https://img.shields.io/badge/version-7.5-green?style=flat-square)]()
-[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Install-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/devtools-enabler/pbnlbadpeblgajhidiopfbfpmkegamfh)
+[![Edge Add-ons](https://img.shields.io/badge/Edge_Add--ons-Install-0c83f8?style=flat-square&logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/devtools-enabler/jjfdmnfhlchaonocgedoalbppkankcca)
+[![Firefox Add-ons](https://img.shields.io/badge/Firefox_Add--ons-Install-ff7139?style=flat-square&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/devtools-enabler/)
 
-> A lightweight Manifest V3 browser extension that restores DevTools (F12), context menus and browsing controls on websites that block them — per-tab, local-first, with zero background overhead.
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-8A2BE2?style=flat-square)]()
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES2020+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)]()
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-DevTools Enabler lets you take back control of your browser on restrictive sites: developers inspecting production pages, students copying content from locked-down platforms, and anyone who wants the right-click menu and keyboard shortcuts back.
+> **Take back control of your browser.**
+> Restore DevTools (F12), right-click menus and browsing controls on websites that block them — with a simple per-tab toggle, zero background overhead, and no data collection.
+
+**[⬇ Get the extension](#installation)** · **[🔍 Explore the project](#how-it-works)**
+
+---
+
+## Product snapshot
+
+Real usage data from official store analytics — [sources & methodology](#metrics--sources). *Dec/2026.*
+
+| Metric | Value |
+|---|---|
+| Chrome Web Store | ~1,433 cumulative installs · ~79 weekly active users |
+| Microsoft Edge Add-ons | ~45–48 weekly active users |
+| Firefox Add-ons | Published |
+| Chrome uninstall rate | ~4.3% (62 / 1,433) |
+| Extension active (ON) when installed | ~75% of the time |
+
+## The problem
+
+Many websites disable browser features to control your session: anti-debugger traps freeze DevTools, `contextmenu` handlers kill the right-click menu, resize listeners detect when DevTools opens, and scripts hijack navigation and form submissions.
+
+This hurts real workflows: developers inspecting production pages, students copying content from locked-down platforms, designers auditing DOM structure, anyone who just wants F12 to work.
+
+## What it does
+
+DevTools Enabler is a **Manifest V3** extension that restores control **per tab** — click the icon on a restrictive site, and DevTools, the context menu and shortcuts work again. Click again and the site regains its original behavior.
+
+- **Per-tab toggle** — protection applies only where you enable it
+- **Anti-debugger neutralization** — auto-resumes execution trapped by injected `debugger` loops
+- **Interface restoration** — context menu, F12 / Ctrl+U, blocked navigation/popups/forms
+- **Dynamic-code sanitization** — strips `debugger` traps and redirect attempts from `eval`/`Function` payloads
+- **Stealth states** — camouflaged OFF icon vs. highlighted ON icon
+- **Ultralight** — ~12 KB packaged; nothing runs until you click
+- **Local-first** — no accounts, no telemetry, no data collection
+- **Localized** — English, Português (Brasil), हिन्दी
 
 ## How it works
 
-The extension is **off by default** and acts only on the tab where you click its icon:
+```mermaid
+flowchart LR
+    A[User clicks extension icon] --> B{Tab state?}
+    B -->|OFF → ON| C[Attach chrome.debugger API]
+    C --> D[Inject protection script into MAIN world]
+    D --> E[Tab reloads once]
+    E --> F[Protections active]
+    B -->|ON → OFF| G[Detach debugger]
+    G --> H[Tab reloads to clean state]
+    H --> I[Site behaves normally]
+```
 
-1. **Click the icon** → the extension attaches Chrome's `debugger` API to that tab, injects a protection script into the page's main world, and reloads the tab once so protections apply from the first millisecond.
-2. **The injected script** neutralizes common anti-devtools techniques: forced `debugger` loops, `contextmenu`/`keydown` listener removal, `resize`-based DevTools detection, blocked navigation/popups, and programmatic `<a>`/`<form>` submissions — while camouflaging its own overrides so pages can't easily detect them.
-3. **Click again (OFF)** → the debugger detaches, the tab reloads, and the site regains its original blocking behavior. No scripts keep running in the background.
+The injected script uses `Proxy`-based camouflage (`toString` spoofing) so pages can't easily detect its overrides, blocks listener removal for `contextmenu`/`keydown`/`resize`, and intercepts `Debugger.paused` events to neutralize anti-devtools loops. Full implementation: [`background.js`](background.js) · [`inject.js`](inject.js) · [`manifest.json`](manifest.json).
 
-## Features
+## Product demo
 
-- **Per-tab toggle** — protection applies only to the active tab you choose
-- **Anti-debugger neutralization** — automatically resumes execution when a page pauses on injected `debugger` traps
-- **Interface blocking** — restores context menu, F12 / Ctrl+U shortcuts and prevents sites from hijacking navigation, popups and form submissions
-- **Dynamic-code sanitization** — strips `debugger` statements and redirect attempts from `eval`/`Function` payloads
-- **Stealth icons** — camouflaged OFF icon vs. highlighted ON icon, per tab
-- **Local-first** — no accounts, no telemetry, no data collection (declared on all store listings)
-- **Localized** — English, Português (Brasil), हिन्दी
-- **Ultralight** — ~12 KB packaged; nothing runs until you click
+Official Chrome Web Store screenshots:
 
-## Screenshots
+![DevTools Enabler — store screenshot 1](docs/assets/screenshots/screenshot-1.png)
+![DevTools Enabler — store screenshot 2](docs/assets/screenshots/screenshot-2.png)
+![DevTools Enabler — store screenshot 3](docs/assets/screenshots/screenshot-3.png)
+![DevTools Enabler — store screenshot 4](docs/assets/screenshots/screenshot-4.png)
+![DevTools Enabler — store screenshot 5](docs/assets/screenshots/screenshot-5.png)
 
-From the official Chrome Web Store listing:
+## Product analytics
 
-![DevTools Enabler store screenshot 1](docs/assets/screenshots/screenshot-1.png)
-![DevTools Enabler store screenshot 2](docs/assets/screenshots/screenshot-2.png)
-![DevTools Enabler store screenshot 3](docs/assets/screenshots/screenshot-3.png)
+How the product actually performs — not just that it exists.
+
+### Distribution
+
+| Platform | Status | Signal |
+|---|---|---|
+| Chrome Web Store | Published (v7.0) | ~1,433 installs · ~79 WAU |
+| Microsoft Edge Add-ons | Published | ~45–48 WAU, growing through late 2026 |
+| Firefox Add-ons | Published | Analytics not publicly itemized |
+
+### Active usage
+
+| Indicator | Result |
+|---|---|
+| Chrome weekly active users | ~79 |
+| Edge weekly active users | ~45–48 |
+| ON-state engagement (Chrome) | ~75% of installed base |
+| Uninstall rate (Chrome, cumulative) | ~4.3% |
+
+### Acquisition
+
+Store analytics reveal where discovery actually comes from — including **AI search**: `chatgpt.com` accounted for **38 store-page views** between Oct–Dec 2026, alongside Chrome's own surfaces (`app-launcher`, `ext_app_menu`, `item-share-cb`). An emerging channel worth tracking as AI-assisted discovery grows.
+
+### Retention & evolution
+
+Weekly active users grew steadily through 2026 on Chrome (~73 → ~79 WAU over the final observed week of Dec/2026) and more steeply on Edge (~18 → ~48 WAU, Aug–Dec 2026). The codebase shows continuous hardening across v7.x — stealth iconography, proxy-based injection, dynamic-code sanitization and reload-state consistency — driven by real-world anti-devtools countermeasures.
+
+> ⚠️ These figures are **activity and adoption indicators**, not retention cohorts or satisfaction scores. Uninstall rate is cumulative, not period-based. See [metrics & sources](#metrics--sources) for methodology and limitations.
 
 ## Installation
 
-| Platform | Store | Status |
-|---|---|---|
-| Chrome / Chromium | [Chrome Web Store](https://chromewebstore.google.com/detail/devtools-enabler/pbnlbadpeblgajhidiopfbfpmkegamfh) | Published |
-| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/devtools-enabler/jjfdmnfhlchaonocgedoalbppkankcca) | Published |
-| Firefox | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/devtools-enabler/) | Published |
+| Platform | Store |
+|---|---|
+| Chrome / Chromium | [Chrome Web Store](https://chromewebstore.google.com/detail/devtools-enabler/pbnlbadpeblgajhidiopfbfpmkegamfh) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/devtools-enabler/jjfdmnfhlchaonocgedoalbppkankcca) |
+| Firefox | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/devtools-enabler/) |
 
-### Load unpacked (development)
-
-1. Download or clone this repository
-2. Open `chrome://extensions` (or `about:debugging` → This Firefox)
-3. Enable **Developer mode**
-4. Click **Load unpacked** and select this folder (or `DevtoolsEnabler.zip`)
+**Load unpacked (development):** clone this repo → `chrome://extensions` → Developer mode → **Load unpacked** → select the folder (or `DevtoolsEnabler.zip`).
 
 ## Usage
 
-1. Navigate to a site that blocks DevTools or the context menu
-2. Click the **DevTools Enabler** icon in the toolbar — the icon switches to its ON state
+1. Open a site that blocks DevTools or the context menu
+2. Click the **DevTools Enabler** icon — it switches to its ON state
 3. The tab reloads once; DevTools (F12), right-click and shortcuts now work
-4. Click the icon again to turn protection **OFF** — the tab reloads and the site behaves normally
+4. Click again to disable — the tab reloads and the site behaves normally
 
-> If you cancel Chrome's "started debugging" infobar, the extension treats it as OFF and reloads the tab to keep state consistent.
+> Cancelling Chrome's "started debugging" infobar is treated as OFF and triggers a reload to keep state consistent.
 
-## Adoption (Dec/2026)
+## Privacy, permissions & limitations
 
-Real usage metrics from official store analytics — [source](#metrics--sources).
+**Privacy:** declares **no data collection** on all store listings — no analytics, telemetry, accounts or external requests. Everything runs locally.
 
-| Store | Weekly active users | Notes |
-|---|---|---|
-| Chrome Web Store | ~79 | ~1,433 cumulative installs, ~1,371 net (62 uninstalls) |
-| Microsoft Edge Add-ons | ~45–48 | Growing steadily through late 2026 |
-| Firefox Add-ons | Published | Analytics not publicly itemized |
+**Permissions** (minimal set): `scripting`, `debugger`, `activeTab` — required for per-tab injection and DevTools access.
 
-Engagement signal: on Chrome, the extension is active (ON) roughly 75% of the time it's installed — users keep it enabled, not just installed.
+**Limitations:**
+- Protection is **per-tab and manual** — no auto-activation
+- Toggling **reloads the tab** once (required for clean injection/removal)
+- Browser-level detection channels may still exist on heavily protected sites
+- Store version may lag this repo — check `manifest.json` for latest
 
-## Privacy
+## Roadmap & community
 
-The extension declares **no data collection** on all store listings: no analytics, no telemetry, no accounts, no external requests. Everything runs locally in your browser. See each store listing's privacy section for the developer's declaration.
+| Area | Status |
+|---|---|
+| Multi-browser distribution | Released |
+| Localization (EN, pt-BR, हिन्दी) | Released |
+| Per-tab activation | Released |
+| Compatibility improvements | Ongoing |
+| Community feedback → roadmap | Ongoing (Discord votes) |
 
-## Limitations
+Feature requests and bug reports: [Discord community](https://discord.gg/3qssJvYwk).
 
-- Protection is **per-tab and manual** — it does not auto-activate on every site
-- Toggling ON or OFF **reloads the tab** once (required to inject or clean up cleanly)
-- Some heavily protected sites may still detect DevTools through browser-level channels the extension cannot intercept
-- The published store version may lag this repository — check `manifest.json` for the latest version
+## Project resources
 
-## Community & support
-
-Bug reports, feature requests and roadmap voting happen in the project's [Discord community](https://discord.gg/3qssJvYwk).
+| Resource | Link |
+|---|---|
+| Source code | This repository |
+| Chrome Web Store | [Listing](https://chromewebstore.google.com/detail/devtools-enabler/pbnlbadpeblgajhidiopfbfpmkegamfh) |
+| Edge Add-ons | [Listing](https://microsoftedge.microsoft.com/addons/detail/devtools-enabler/jjfdmnfhlchaonocgedoalbppkankcca) |
+| Firefox Add-ons | [Listing](https://addons.mozilla.org/en-US/firefox/addon/devtools-enabler/) |
+| Community | [Discord](https://discord.gg/3qssJvYwk) |
+| License | [MIT](LICENSE) |
 
 ## Metrics & sources
 
-Usage figures above come from **Chrome Web Store Analytics** and **Microsoft Edge Add-ons analytics** exports (daily/weekly series through Dec/2026), plus public store listings. Store listings may show slightly different user counts due to different counting methods and update timing.
+Usage figures come from **Chrome Web Store Analytics** and **Microsoft Edge Add-ons analytics** exports (daily/weekly series through Dec/2026). Store listings may show slightly different counts due to counting methods and update timing. Page-view origins are from the Chrome store analytics "page views by origin" report.
 
 ## License
 
