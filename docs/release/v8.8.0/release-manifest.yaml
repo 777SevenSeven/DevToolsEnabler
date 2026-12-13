@@ -88,7 +88,8 @@ submission:
     firefox_amo: "devtools-enabler"
   submitted_at:
     firefox_amo: "2026-12-13"
+    edge_addons: "2026-12-13"
   review_status:
     firefox_amo: "submitted — version 6853401"
     chrome_web_store: "BLOCKED — 8.7.3 review still pending; 'Carregar pacote novo' disabled until review resolves (no cancel option in CWS)"
-    edge_addons: "BLOCKED — Partner Center rejects new submission while 8.7.3 'Em análise'; 'Cancelar envio' available if human chooses to supersede"
+    edge_addons: "submitted — 'Em análise' (~7 business days); 8.7.3 review cancelled by human decision to supersede with 8.8.0"

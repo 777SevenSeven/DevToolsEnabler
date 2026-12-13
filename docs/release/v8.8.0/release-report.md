@@ -19,9 +19,11 @@ All PASS or justified N/A. Two HUMAN_REVIEW items:
 1. **engineering_audit** — no fresh full score for the 8.8.0 delta (single well-scoped feature; targeted checks pass)
 2. **store_listings** — listing copy predates 8.8.0; what's-new/onboarding may warrant copy refresh; also a timing call: 8.7.3 is still in review on all 3 stores
 
-## Timing consideration
+## Submission outcome (2026-12-13)
 
-v8.7.3 submissions are still pending review (CWS pending, Edge ~7 days, AMO ≤24h/manual). Submitting 8.8.0 now means stores review the newer version — generally fine (newest wins), but the human decides whether to wait for 8.7.3 approvals first.
+- **Firefox AMO**: submitted — version 6853401 (8.7.3 was auto-approved and is live)
+- **Edge Add-ons**: submitted — "Em análise". Human cancelled the pending 8.7.3 review to supersede with 8.8.0. Edge validation caught `background.scripts` in the merged manifest → split artifacts (canonical for CWS+Edge, `-amo.zip` variant for AMO).
+- **Chrome Web Store**: BLOCKED — CWS does not allow cancelling a pending review nor uploading a new package while 8.7.3 is "Revisão pendente". 8.8.0 goes up as soon as the 8.7.3 review resolves.
 
 ## Rollback
 
