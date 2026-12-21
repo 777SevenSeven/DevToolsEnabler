@@ -1,5 +1,10 @@
 # Changelog
 
+## [8.9.1] - 2026-12-21
+
+### Added
+- `_locales/zh_CN` locale pack (copy of `zh`) so the Chrome Web Store recognizes and offers a Chinese (Simplified) store listing; `zh` is kept for other Chinese variants
+
 ## [8.9.0] - 2026-12-21
 
 ### Added
