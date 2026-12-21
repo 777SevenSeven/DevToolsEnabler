@@ -8,14 +8,30 @@
 const TELEMETRY_MAX_QUEUE = 100;
 const TELEMETRY_FLUSH_AT = 10;
 
-let _telemetry = { endpoint: null, id: null, queue: [], unblockPending: 0 };
+// GA4 endpoint — measurement ID is public by design (same as any website's
+// gtag snippet); no api_secret is embedded or required for /g/collect hits.
+const GA4_MEASUREMENT_ID = 'G-7Q5S6HEQ46';
+const GA4_COLLECT_URL = 'https://www.google-analytics.com/g/collect';
+
+let _telemetry = { endpoint: null, provider: null, consent: false, id: null, queue: [], unblockPending: 0 };
 
 async function telemetryInit() {
-  const data = await chrome.storage.local.get(['telemetryEndpoint', 'telemetryId', 'telemetryQueue']);
-  _telemetry.endpoint = typeof data.telemetryEndpoint === 'string' ? data.telemetryEndpoint : null;
+  const data = await chrome.storage.local.get(['telemetryEndpoint', 'telemetryId', 'telemetryQueue', 'telemetryConsent']);
+  _telemetry.consent = data.telemetryConsent === true;
   _telemetry.id = data.telemetryId || null;
   _telemetry.queue = Array.isArray(data.telemetryQueue) ? data.telemetryQueue.slice(-TELEMETRY_MAX_QUEUE) : [];
   _telemetry.unblockPending = 0;
+
+  if (typeof data.telemetryEndpoint === 'string' && data.telemetryEndpoint) {
+    _telemetry.endpoint = data.telemetryEndpoint;
+    _telemetry.provider = 'generic';
+  } else if (GA4_MEASUREMENT_ID) {
+    _telemetry.endpoint = GA4_COLLECT_URL;
+    _telemetry.provider = 'ga4';
+  } else {
+    _telemetry.endpoint = null;
+    _telemetry.provider = null;
+  }
 }
 
 function telemetryBaseProps() {
@@ -29,7 +45,9 @@ function telemetryBaseProps() {
 }
 
 async function telemetryTrack(event, extraProps) {
-  if (!_telemetry.endpoint) return;
+  // Always enqueue locally (cap) — nothing leaves the device until the user
+  // grants consent AND an endpoint/provider is configured. Pre-consent events
+  // (e.g. extension_installed) flush once consent is given.
   if (!_telemetry.id) {
     _telemetry.id = crypto.randomUUID();
     await chrome.storage.local.set({ telemetryId: _telemetry.id });
@@ -46,17 +64,58 @@ async function telemetryTrack(event, extraProps) {
   if (_telemetry.queue.length >= TELEMETRY_FLUSH_AT) await telemetryFlush();
 }
 
+async function telemetrySendGeneric(endpoint, id, events) {
+  await fetch(endpoint, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: JSON.stringify({ id, events })
+  });
+}
+
+// GA4 /g/collect client hit — one request per event, anonymous cid, no URLs.
+async function telemetrySendGa4(id, ev) {
+  const p = ev.p || {};
+  const params = new URLSearchParams({
+    v: '2',
+    tid: GA4_MEASUREMENT_ID,
+    cid: id,
+    en: String(ev.e).replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 40) || 'event',
+    ep_v: String(p.v || ''),
+    ep_b: String(p.b || ''),
+    ep_l: String(p.l || '')
+  });
+  if (typeof p.n === 'number') params.set('ep_n', String(p.n));
+  await fetch(GA4_COLLECT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: params.toString()
+  });
+}
+
 async function telemetryFlush() {
-  if (!_telemetry.endpoint || !_telemetry.queue.length) return;
+  if (!_telemetry.endpoint || !_telemetry.consent || !_telemetry.queue.length) return;
   const batch = _telemetry.queue.splice(0, _telemetry.queue.length);
   await chrome.storage.local.set({ telemetryQueue: _telemetry.queue });
+
+  if (_telemetry.provider === 'ga4') {
+    const failed = [];
+    for (const ev of batch) {
+      try {
+        await telemetrySendGa4(_telemetry.id, ev);
+      } catch (e) {
+        failed.push(ev);
+      }
+    }
+    if (failed.length) {
+      _telemetry.queue = failed.concat(_telemetry.queue).slice(-TELEMETRY_MAX_QUEUE);
+      await chrome.storage.local.set({ telemetryQueue: _telemetry.queue });
+    }
+    return;
+  }
+
   try {
-    await fetch(_telemetry.endpoint, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify({ id: _telemetry.id, events: batch })
-    });
+    await telemetrySendGeneric(_telemetry.endpoint, _telemetry.id, batch);
   } catch (e) {
     // Network failures are silent — requeue a capped tail for next flush
     _telemetry.queue = batch.concat(_telemetry.queue).slice(-TELEMETRY_MAX_QUEUE);
@@ -409,7 +468,7 @@ telemetryInit().then(() => {
 
 // Re-read config if the endpoint is set/changed at runtime
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && changes.telemetryEndpoint) {
+  if (area === 'local' && (changes.telemetryEndpoint || changes.telemetryConsent)) {
     telemetryInit().then(() => telemetryFlush());
   }
 });

@@ -115,22 +115,22 @@
     "message": "ウェブサイトがブロックしようとするブラウザツールを復元します。"
   },
   "obStep1T": {
-    "message": "保護されたサイトを選択する"
+    "message": "自動保護"
   },
   "obStep1D": {
-    "message": "任意のウェブサイトを開き、ツールバーのDevTools Enablerアイコンをクリックします。"
+    "message": "サイトがF12、右クリック、コピー、テキスト選択をブロックすると、拡張機能が検出してアクセスを復元します。設定は不要です。"
   },
   "obStep2T": {
-    "message": "保護をオンにする"
+    "message": "コントロールはあなたに"
   },
   "obStep2D": {
-    "message": "該当するサイトのスイッチを切り替え、求められたらページを再読み込みします。"
+    "message": "任意のタブで拡張機能アイコンをクリックすると、ブロックされた内容の確認や、そのサイトの保護のオン/オフができます。"
   },
   "obStep3T": {
-    "message": "DevToolsが復活"
+    "message": "DevToolsの代替ではありません"
   },
   "obStep3D": {
-    "message": "F12、右クリックメニュー、コピーと貼り付けがそのサイトで再び機能します。"
+    "message": "DevTools Enablerはサイトがブロックしようとするブラウザツールへのアクセスを復元します。おなじみのDevToolsと併用できます。"
   },
   "obPrivacyNote": {
     "message": "保護はブラウザ内でローカルに実行されます。データはデバイスから送信されません。コレクターを設定しない限り、テレメトリはオフになっています。"
@@ -182,5 +182,56 @@
   },
   "popupWhatsNew": {
     "message": "▼更新情報"
+  },
+  "connectTitle": {
+    "message": "クリエイターとつながる"
+  },
+  "roleProject": {
+    "message": "プロジェクト"
+  },
+  "roleDeveloper": {
+    "message": "開発者"
+  },
+  "roleContact": {
+    "message": "連絡先"
+  },
+  "connectEmail": {
+    "message": "メール"
+  },
+  "availableOn": {
+    "message": "対応ストア"
+  },
+  "softonicPress": {
+    "message": "Softonicの編集部レビューを読む"
+  },
+  "verifiedPublisher": {
+    "message": "Edge Add-onsとSoftonicで認証済みパブリッシャー。"
+  },
+  "feedbackTitle": {
+    "message": "バグやご提案はありますか？"
+  },
+  "feedbackText": {
+    "message": "フィードバックはDevTools Enablerの改善に役立ちます。バグやアイデアがあれば開発者にお知らせください！"
+  },
+  "feedbackSub": {
+    "message": "バグ報告・提案・一般的なコメント、どんなフィードバックも歓迎します。"
+  },
+  "feedbackEmail": {
+    "message": "メールでフィードバック"
+  },
+  "feedbackReview": {
+    "message": "ストアでレビューを書く"
+  },
+  "consentTitle": {
+    "message": "DevTools Enablerの改善にご協力ください"
+  },
+  "consentText": {
+    "message": "匿名の使用統計（イベント名と回数のみ。URL・サイト・コンテンツは一切含みません）の共有を許可しますか？拡張機能の改善に役立ちます。いつでも変更できます。"
+  },
+  "consentYes": {
+    "message": "統計を共有する"
+  },
+  "consentNo": {
+    "message": "今はしない"
   }
 }

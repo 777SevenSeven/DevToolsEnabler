@@ -115,22 +115,22 @@
     "message": "恢复网站尝试阻止的浏览器工具。"
   },
   "obStep1T": {
-    "message": "选择受保护的站点"
+    "message": "自动保护"
   },
   "obStep1D": {
-    "message": "打开任意网站并单击工具栏中的 DevTools Enabler 图标。"
+    "message": "当网站阻止 F12、右键、复制或文本选择时，扩展会检测到并恢复访问——无需任何设置。"
   },
   "obStep2T": {
-    "message": "开启保护"
+    "message": "由您掌控"
   },
   "obStep2D": {
-    "message": "打开该网站的开关并在询问时重新加载页面。"
+    "message": "点击任意标签页上的扩展图标，即可查看被阻止的内容，或开启/关闭该网站的保护。"
   },
   "obStep3T": {
-    "message": "开发工具回来了"
+    "message": "并非替代 DevTools"
   },
   "obStep3D": {
-    "message": "F12，右键菜单，在该站点上再次进行复制和粘贴工作。"
+    "message": "DevTools Enabler 恢复对网站试图阻止的浏览器工具的访问——它与您熟悉的 DevTools 协同工作。"
   },
   "obPrivacyNote": {
     "message": "保护在您的浏览器本地运行。没有数据离开您的设备 - 除非您配置收集器，否则遥测功能将关闭。"
@@ -182,5 +182,56 @@
   },
   "popupWhatsNew": {
     "message": "什么是新的"
+  },
+  "connectTitle": {
+    "message": "与创作者联系"
+  },
+  "roleProject": {
+    "message": "项目"
+  },
+  "roleDeveloper": {
+    "message": "开发者"
+  },
+  "roleContact": {
+    "message": "联系方式"
+  },
+  "connectEmail": {
+    "message": "邮箱"
+  },
+  "availableOn": {
+    "message": "适用于"
+  },
+  "softonicPress": {
+    "message": "阅读 Softonic 编辑评测"
+  },
+  "verifiedPublisher": {
+    "message": "Edge Add-ons 和 Softonic 认证发布者。"
+  },
+  "feedbackTitle": {
+    "message": "发现 Bug 或有建议？"
+  },
+  "feedbackText": {
+    "message": "您的反馈有助于改进 DevTools Enabler。如遇到 Bug 或有想法，请告诉开发者！"
+  },
+  "feedbackSub": {
+    "message": "欢迎任何反馈：Bug 报告、建议或一般评论。"
+  },
+  "feedbackEmail": {
+    "message": "通过邮件发送反馈"
+  },
+  "feedbackReview": {
+    "message": "在商店中留下评价"
+  },
+  "consentTitle": {
+    "message": "帮助改进 DevTools Enabler"
+  },
+  "consentText": {
+    "message": "允许分享匿名使用统计——仅事件名称和计数，绝不包含网址、网站或内容——以帮助改进扩展。您可以随时更改。"
+  },
+  "consentYes": {
+    "message": "分享匿名统计"
+  },
+  "consentNo": {
+    "message": "暂不"
   }
 }

@@ -115,22 +115,22 @@
     "message": "웹사이트에서 차단하려는 브라우저 도구를 복원합니다."
   },
   "obStep1T": {
-    "message": "보호 사이트 선택"
+    "message": "자동 보호"
   },
   "obStep1D": {
-    "message": "웹사이트를 열고 툴바의 DevTools Enabler 아이콘을 클릭합니다."
+    "message": "사이트가 F12, 우클릭, 복사 또는 텍스트 선택을 차단하면 확장 프로그램이 이를 감지하고 접근을 복원합니다. 설정이 필요 없습니다."
   },
   "obStep2T": {
-    "message": "보호 기능 켜기"
+    "message": "당신이 제어합니다"
   },
   "obStep2D": {
-    "message": "해당 사이트의 스위치를 전환하고, 요청이 표시되면 페이지를 새로 고칩니다."
+    "message": "아무 탭에서나 확장 프로그램 아이콘을 클릭해 차단된 항목을 확인하고, 해당 사이트의 보호를 켜거나 끌 수 있습니다."
   },
   "obStep3T": {
-    "message": "개발자 도구가 돌아왔습니다."
+    "message": "DevTools를 대체하지 않습니다"
   },
   "obStep3D": {
-    "message": "해당 사이트에서 F12, 마우스 오른쪽 버튼 클릭 메뉴, 복사 및 붙여넣기가 다시 작동합니다."
+    "message": "DevTools Enabler는 사이트가 차단하려는 브라우저 도구에 대한 접근을 복원합니다. 이미 알고 있는 DevTools와 함께 작동합니다."
   },
   "obPrivacyNote": {
     "message": "보호 기능은 브라우저에서 로컬로 실행됩니다. 데이터가 기기에서 나가지 않습니다. 수집기를 구성하지 않는 한 텔레메트리는 꺼져 있습니다."
@@ -182,5 +182,56 @@
   },
   "popupWhatsNew": {
     "message": "새로운 소식"
+  },
+  "connectTitle": {
+    "message": "크리에이터와 연결"
+  },
+  "roleProject": {
+    "message": "프로젝트"
+  },
+  "roleDeveloper": {
+    "message": "개발자"
+  },
+  "roleContact": {
+    "message": "연락처"
+  },
+  "connectEmail": {
+    "message": "이메일"
+  },
+  "availableOn": {
+    "message": "지원 스토어"
+  },
+  "softonicPress": {
+    "message": "Softonic 에디토리얼 리뷰 읽기"
+  },
+  "verifiedPublisher": {
+    "message": "Edge Add-ons 및 Softonic 인증 게시자."
+  },
+  "feedbackTitle": {
+    "message": "버그를 발견하거나 제안이 있나요?"
+  },
+  "feedbackText": {
+    "message": "피드백은 DevTools Enabler 개선에 도움이 됩니다. 버그나 아이디어가 있으면 개발자에게 알려주세요!"
+  },
+  "feedbackSub": {
+    "message": "버그 리포트, 제안, 일반 의견 등 모든 피드백을 환영합니다."
+  },
+  "feedbackEmail": {
+    "message": "이메일로 피드백 보내기"
+  },
+  "feedbackReview": {
+    "message": "스토어에 리뷰 남기기"
+  },
+  "consentTitle": {
+    "message": "DevTools Enabler 개선에 도움을 주세요"
+  },
+  "consentText": {
+    "message": "익명의 사용 통계(이벤트 이름과 횟수만, URL·사이트·콘텐츠는 절대 포함되지 않음) 공유를 허용해 확장 프로그램 개선에 도움을 주세요. 언제든 변경할 수 있습니다."
+  },
+  "consentYes": {
+    "message": "통계 공유하기"
+  },
+  "consentNo": {
+    "message": "나중에"
   }
 }

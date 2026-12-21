@@ -128,8 +128,23 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('hero-icon').src = chrome.runtime.getURL('src/icons/IconeON-128.png');
   $('version-label').textContent = 'v' + manifest.version;
 
-  const data = await chrome.storage.local.get(['onboardingCompleted', 'lastSeenVersion', 'blockStats', 'reviewCtaDismissed']);
+  const data = await chrome.storage.local.get(['onboardingCompleted', 'lastSeenVersion', 'blockStats', 'reviewCtaDismissed', 'telemetryConsent']);
   const firstRun = !data.onboardingCompleted;
+
+  // Telemetry consent — first run only, never re-asked once decided
+  if (firstRun && data.telemetryConsent === undefined) {
+    $('consent-section').hidden = false;
+    $('consent-yes').addEventListener('click', async () => {
+      await chrome.storage.local.set({ telemetryConsent: true });
+      $('consent-section').hidden = true;
+      trackEvent('telemetry_consent_granted');
+    });
+    $('consent-no').addEventListener('click', async () => {
+      await chrome.storage.local.set({ telemetryConsent: false });
+      $('consent-section').hidden = true;
+      trackEvent('telemetry_consent_declined');
+    });
+  }
   const hasUpdate = data.lastSeenVersion !== manifest.version;
   const mode = firstRun ? 'onboarding' : 'whatsnew';
 
@@ -155,6 +170,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('review-section').hidden = false;
   }
   $('review-link').href = STORE_REVIEW_URLS[detectStore()];
+
+  // Creator links + feedback: mailto carries the running version;
+  // review button points at the store the user actually installed from.
+  $('email-link').href = 'mailto:andredev33@gmail.com';
+  $('feedback-email').href =
+    'mailto:andredev33@gmail.com?subject=' +
+    encodeURIComponent(`DevTools Enabler feedback — v${manifest.version}`);
+  $('feedback-review').href = STORE_REVIEW_URLS[detectStore()];
   $('review-link').addEventListener('click', () => {
     trackEvent('review_cta_clicked');
     chrome.storage.local.set({ reviewCtaDismissed: true });

@@ -115,22 +115,22 @@
     "message": "Restaurez les outils du navigateur que les sites Web tentent de bloquer."
   },
   "obStep1T": {
-    "message": "Choisissez un site protégé"
+    "message": "Protection automatique"
   },
   "obStep1D": {
-    "message": "Ouvrez n'importe quel site Web et cliquez sur l'icône DevTools Enabler dans la barre d'outils."
+    "message": "Lorsqu'un site bloque F12, le clic droit, la copie ou la sélection de texte, l'extension le détecte et restaure l'accès — sans configuration."
   },
   "obStep2T": {
-    "message": "Activer la protection"
+    "message": "Vous gardez le contrôle"
   },
   "obStep2D": {
-    "message": "Activez l'option pour ce site et actualisez la page lorsque vous y êtes invité."
+    "message": "Cliquez sur l'icône de l'extension dans un onglet pour voir ce qui a été bloqué, activer ou désactiver la protection du site."
   },
   "obStep3T": {
-    "message": "Les outils de développement sont de retour"
+    "message": "Ne remplace pas les DevTools"
   },
   "obStep3D": {
-    "message": "La touche F12, les menus contextuels, les fonctions Copier et Coller fonctionnent à nouveau sur ce site."
+    "message": "DevTools Enabler restaure l'accès aux outils du navigateur que les sites tentent de bloquer — il fonctionne aux côtés des DevTools que vous connaissez."
   },
   "obPrivacyNote": {
     "message": "La protection s'exécute localement dans votre navigateur. Aucune donnée ne quitte votre appareil : la télémétrie est désactivée, sauf si vous configurez un collecteur."
@@ -182,5 +182,56 @@
   },
   "popupWhatsNew": {
     "message": "Quoi de neuf"
+  },
+  "connectTitle": {
+    "message": "Connectez-vous avec le créateur"
+  },
+  "roleProject": {
+    "message": "Projet"
+  },
+  "roleDeveloper": {
+    "message": "Développeur"
+  },
+  "roleContact": {
+    "message": "Contact"
+  },
+  "connectEmail": {
+    "message": "E-mail"
+  },
+  "availableOn": {
+    "message": "Disponible sur"
+  },
+  "softonicPress": {
+    "message": "Lire l'analyse éditoriale Softonic"
+  },
+  "verifiedPublisher": {
+    "message": "Éditeur vérifié sur Edge Add-ons et Softonic."
+  },
+  "feedbackTitle": {
+    "message": "Bug trouvé ou suggestion ?"
+  },
+  "feedbackText": {
+    "message": "Vos commentaires aident à améliorer DevTools Enabler. Si vous rencontrez un bug ou avez une idée, prévenez le développeur !"
+  },
+  "feedbackSub": {
+    "message": "Tout retour est le bienvenu : rapport de bug, suggestion ou commentaire général."
+  },
+  "feedbackEmail": {
+    "message": "Envoyer un avis par e-mail"
+  },
+  "feedbackReview": {
+    "message": "Laisser un avis sur votre store"
+  },
+  "consentTitle": {
+    "message": "Aidez à améliorer DevTools Enabler"
+  },
+  "consentText": {
+    "message": "Autorisez des statistiques d'usage anonymes — uniquement noms d'événements et compteurs, jamais d'URL, de sites ni de contenu — pour améliorer l'extension. Modifiable à tout moment."
+  },
+  "consentYes": {
+    "message": "Partager les statistiques"
+  },
+  "consentNo": {
+    "message": "Non merci"
   }
 }

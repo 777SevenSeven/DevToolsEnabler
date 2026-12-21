@@ -115,22 +115,22 @@
     "message": "Restaure as ferramentas do navegador que os sites tentam bloquear."
   },
   "obStep1T": {
-    "message": "Escolha um site protegido"
+    "message": "Proteção automática"
   },
   "obStep1D": {
-    "message": "Abra qualquer site e clique no ícone do DevTools Enabler na barra de ferramentas."
+    "message": "Quando um site bloqueia F12, clique direito, cópia ou seleção de texto, a extensão detecta e restaura o acesso — sem configuração."
   },
   "obStep2T": {
-    "message": "Ative a proteção"
+    "message": "Você está no controle"
   },
   "obStep2D": {
-    "message": "Alterne o botão para aquele site e recarregue a página quando solicitado."
+    "message": "Clique no ícone da extensão em qualquer aba para ver o que foi bloqueado, ativar ou desativar a proteção do site."
   },
   "obStep3T": {
-    "message": "O DevTools voltou"
+    "message": "Não substitui o DevTools"
   },
   "obStep3D": {
-    "message": "F12, menus de botão direito, copiar e colar voltam a funcionar naquele site."
+    "message": "O DevTools Enabler restaura o acesso às ferramentas que os sites tentam bloquear — ele funciona junto com o DevTools que você já conhece."
   },
   "obPrivacyNote": {
     "message": "A proteção roda localmente no seu navegador. Nenhum dado sai do seu dispositivo — a telemetria fica desligada a menos que você configure um coletor."
@@ -182,5 +182,56 @@
   },
   "popupWhatsNew": {
     "message": "Novidades"
+  },
+  "connectTitle": {
+    "message": "Conecte-se com o criador"
+  },
+  "roleProject": {
+    "message": "Projeto"
+  },
+  "roleDeveloper": {
+    "message": "Desenvolvedor"
+  },
+  "roleContact": {
+    "message": "Contato"
+  },
+  "connectEmail": {
+    "message": "E-mail"
+  },
+  "availableOn": {
+    "message": "Disponível em"
+  },
+  "softonicPress": {
+    "message": "Leia a análise editorial da Softonic"
+  },
+  "verifiedPublisher": {
+    "message": "Publicador verificado na Edge Add-ons e na Softonic."
+  },
+  "feedbackTitle": {
+    "message": "Encontrou um bug ou tem uma sugestão?"
+  },
+  "feedbackText": {
+    "message": "Seu feedback ajuda a melhorar o DevTools Enabler. Se encontrar um bug ou tiver uma ideia, avise o desenvolvedor!"
+  },
+  "feedbackSub": {
+    "message": "Aceitamos feedback: relato de bug, sugestão ou comentário geral."
+  },
+  "feedbackEmail": {
+    "message": "Enviar feedback por e-mail"
+  },
+  "feedbackReview": {
+    "message": "Avaliar na loja de extensões"
+  },
+  "consentTitle": {
+    "message": "Ajude a melhorar o DevTools Enabler"
+  },
+  "consentText": {
+    "message": "Permitir estatísticas anônimas de uso — apenas nomes de eventos e contagens, nunca URLs, sites ou conteúdo — para ajudar a melhorar a extensão. Você pode mudar isso quando quiser."
+  },
+  "consentYes": {
+    "message": "Compartilhar estatísticas"
+  },
+  "consentNo": {
+    "message": "Agora não"
   }
 }

@@ -115,22 +115,22 @@
     "message": "Restore the browser tools that websites try to block."
   },
   "obStep1T": {
-    "message": "Pick a protected site"
+    "message": "Automatic protection"
   },
   "obStep1D": {
-    "message": "Open any website and click the DevTools Enabler icon in the toolbar."
+    "message": "When a site blocks F12, right-click, copying or text selection, DevTools Enabler detects it and restores access — no setup needed."
   },
   "obStep2T": {
-    "message": "Turn protection on"
+    "message": "You are in control"
   },
   "obStep2D": {
-    "message": "Flip the switch for that site and reload the page when asked."
+    "message": "Click the extension icon on any tab to see what was blocked, toggle protection for that site, or adjust settings."
   },
   "obStep3T": {
-    "message": "DevTools are back"
+    "message": "It does not replace DevTools"
   },
   "obStep3D": {
-    "message": "F12, right-click menus, copy and paste work again on that site."
+    "message": "DevTools Enabler restores access to the browser tools websites try to block — it works alongside the DevTools you already know."
   },
   "obPrivacyNote": {
     "message": "Protection runs locally in your browser. No data leaves your device — telemetry is off unless you configure a collector."
@@ -182,5 +182,56 @@
   },
   "popupWhatsNew": {
     "message": "What's new"
+  },
+  "connectTitle": {
+    "message": "Connect with the creator"
+  },
+  "roleProject": {
+    "message": "Project"
+  },
+  "roleDeveloper": {
+    "message": "Developer"
+  },
+  "roleContact": {
+    "message": "Contact"
+  },
+  "connectEmail": {
+    "message": "Email"
+  },
+  "availableOn": {
+    "message": "Available on"
+  },
+  "softonicPress": {
+    "message": "Read the Softonic editorial review"
+  },
+  "verifiedPublisher": {
+    "message": "Verified publisher on Edge Add-ons and Softonic."
+  },
+  "feedbackTitle": {
+    "message": "Found a bug or have a suggestion?"
+  },
+  "feedbackText": {
+    "message": "Your feedback helps improve DevTools Enabler. If you encounter a bug or have an idea, please let the developer know!"
+  },
+  "feedbackSub": {
+    "message": "Feedback is welcome, whether it is a bug report, suggestion or general comment."
+  },
+  "feedbackEmail": {
+    "message": "Email feedback"
+  },
+  "feedbackReview": {
+    "message": "Leave a review on your extension store"
+  },
+  "consentTitle": {
+    "message": "Help improve DevTools Enabler"
+  },
+  "consentText": {
+    "message": "Allow anonymous usage stats — event names and counts only, never URLs, sites or content — to help improve the extension. You can change this anytime."
+  },
+  "consentYes": {
+    "message": "Share anonymous stats"
+  },
+  "consentNo": {
+    "message": "No thanks"
   }
 }
