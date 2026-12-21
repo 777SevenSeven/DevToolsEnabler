@@ -87,7 +87,12 @@ All listing images regenerated **without embedded screenshots** — text/keyword
 
 - `docs/assets/screenshots/screenshot-1..5.png` — CWS global (EN), 1280×800
 - `docs/assets/screenshots-pt-BR/screenshot-1..5.png` — CWS pt-BR, 1280×800
+- `docs/assets/cws-store/{en,pt-BR}/{small,large}-tile.png` — CWS promo tiles
 - `docs/assets/edge-store/{en,pt-BR}/{small,large}-tile.png` — Edge tiles
+- `docs/assets/edge-store/{en,pt-BR}/screenshot-1..5.png` — Edge listing images (same cards)
+- `docs/assets/social-preview.png` — repo/social banner, 1280×640 (text-only)
+
+**Rule applied:** no product screenshots inside ANY store image — only the logo assets keep raster sizes. Logos excluded per owner instruction.
 
 Every asset carries: top keywords (developer tools, right-click, anti-debugger, one-click…), real metrics (1,800+ installs, 3+ stores, 11 languages, ~12 KB), top PVs, the **Softonic trust line** ("★ Featured on Softonic"), **country flags** (US·BR·IN·VN·ES·CN·IE·KR·JP·FI) and the **OS row** (Windows·macOS·Linux·ChromeOS). Generator: `Browser-Extension-QA/scripts/gen-store-assets-v2.py`. `mosaic-spec.json` (v1, screenshot-based) is superseded.
 
