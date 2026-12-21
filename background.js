@@ -233,6 +233,32 @@ async function clearAutoBlocked(hostname) {
   }
 }
 
+async function setAutoMode(enabled) {
+  await chrome.storage.local.set({ autoMode: enabled !== false });
+}
+
+async function listEnabledSites() {
+  const data = await chrome.storage.local.get('enabledSites');
+  return Object.keys(data.enabledSites || {});
+}
+
+// Domínio gerenciado manualmente pela UI (sem aba associada): ativa a proteção
+// para aquele host a partir da próxima navegação.
+async function enableSiteByName(hostname) {
+  if (!hostname) return;
+  hostname = hostname.replace(/^www\./, "");
+  await setDomainState(hostname, true);
+  await clearAutoBlocked(hostname);
+}
+
+// Remove o domínio da lista de protegidos e bloqueia auto-ativação futura.
+async function removeSiteByName(hostname) {
+  if (!hostname) return;
+  hostname = hostname.replace(/^www\./, "");
+  await setDomainState(hostname, false);
+  await addAutoBlocked(hostname);
+}
+
 // Histórico de domínios detectados como bloqueadores onde a proteção ficou OFF
 // (auto-mode desligado ou usuário optou por não ativar naquele site).
 async function recordDetectedSite(hostname) {
@@ -332,7 +358,7 @@ function setVisualState(tabId, isOn, isExtreme = false) {
 function isValidMessage(message) {
   if (!message || typeof message !== 'object') return false;
   if (typeof message.action !== 'string') return false;
-  return ['LOG_ACTIVITY', 'GET_STATE', 'TOGGLE_SITE', 'TOGGLE_EXTREME', 'RESET_STATS', 'TRACK_EVENT', 'OBSERVER_REPORT', 'AUTO_BLOCK_SITE'].includes(message.action);
+  return ['LOG_ACTIVITY', 'GET_STATE', 'TOGGLE_SITE', 'TOGGLE_EXTREME', 'RESET_STATS', 'TRACK_EVENT', 'OBSERVER_REPORT', 'AUTO_BLOCK_SITE', 'SET_AUTOMODE', 'ENABLE_SITE', 'REMOVE_SITE'].includes(message.action);
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -362,9 +388,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       getBlockStats(hostname),
       isAutoModeEnabled(),
       isAutoBlocked(hostname),
-      getDetectedSummary()
-    ]).then(([enabled, extreme, logs, stats, autoMode, autoBlocked, detected]) => {
-      sendResponse({ enabled, extreme, logs, stats, autoMode, autoBlocked, detected });
+      getDetectedSummary(),
+      listEnabledSites()
+    ]).then(([enabled, extreme, logs, stats, autoMode, autoBlocked, detected, enabledHosts]) => {
+      sendResponse({ enabled, extreme, logs, stats, autoMode, autoBlocked, detected, enabledHosts });
     });
     return true; // Async
   }
@@ -464,6 +491,26 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       sendResponse({ success: true });
     })();
     return true; // Async
+  }
+
+  if (message.action === "SET_AUTOMODE") {
+    const enabled = message.enabled === true;
+    setAutoMode(enabled).then(() => sendResponse({ success: true }));
+    return true;
+  }
+
+  if (message.action === "ENABLE_SITE") {
+    const hostname = typeof message.hostname === 'string' ? message.hostname : '';
+    if (!hostname) { sendResponse({ success: false }); return; }
+    enableSiteByName(hostname).then(() => sendResponse({ success: true }));
+    return true;
+  }
+
+  if (message.action === "REMOVE_SITE") {
+    const hostname = typeof message.hostname === 'string' ? message.hostname : '';
+    if (!hostname) { sendResponse({ success: false }); return; }
+    removeSiteByName(hostname).then(() => sendResponse({ success: true }));
+    return true;
   }
 
   if (message.action === "AUTO_BLOCK_SITE") {

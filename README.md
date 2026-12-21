@@ -133,6 +133,21 @@ Weekly active users grew steadily through 2026 on Chrome (~73 → ~79 WAU over t
 
 > Cancelling Chrome's "started debugging" infobar is treated as OFF and triggers a reload to keep state consistent.
 
+## Configuration
+
+All settings live in the popup — no options page needed:
+
+| Control | Scope | Behavior |
+|---|---|---|
+| **ON/OFF switch** | current site | Manual per-domain protection; enabling reloads the tab once |
+| **Extreme mode** | current site (when ON) | Also neutralizes the site's own handlers (custom menus etc.) |
+| **Auto-protect toggle** | global | ON by default — the passive observer detects pages that block F12/right-click/copy and activates protection automatically, no click needed |
+| **Managed sites** | per domain | Lists every protected domain (badge: *protected*) and every detected site kept OFF (badge: *detected*, with count + last seen). **Enable** activates a domain from its next visit; **Remove** disables it and opts it out of auto-activation |
+| **Stats row** | current site | Local counters of blocked interactions + Reset — never leaves the device |
+| **What's new** | — | Opens the lifecycle page (release notes, rating, community links) |
+
+Opting a site OUT is always respected: a manual OFF marks the domain as auto-blocked, so the observer can detect it but never re-activates protection there — the domain then appears under *detected* in Managed sites.
+
 ## Privacy, permissions & limitations
 
 **Privacy:** no accounts, no page content, no URLs or hostnames ever leave the device. Telemetry is limited to **anonymous aggregate counters** — install/update events, total protections delivered, previous-version rating distribution, and app version/browser/locale — sent to Google Analytics 4 via Measurement Protocol. There is **no user ID, no persistent identifier, no consent prompt and no usage tracking**; each batch uses a random client ID generated on the fly, so events cannot be linked to anyone. Details: [`docs/product-analytics.md`](docs/product-analytics.md) and the public [privacy policy](docs/privacy/index.html).
@@ -140,7 +155,7 @@ Weekly active users grew steadily through 2026 on Chrome (~73 → ~79 WAU over t
 **Permissions** (minimal set): `scripting`, `activeTab`, `storage` + `host_permissions: <all_urls>` — required for per-site script injection and persisted preferences.
 
 **Limitations:**
-- Protection is **per-tab and manual** — no auto-activation
+- Protection is **per-domain** — auto-mode activates it on detected restrictive sites; manual toggle remains available per tab
 - Toggling **reloads the tab** once (required for clean injection/removal)
 - Browser-level detection channels may still exist on heavily protected sites
 - Store version may lag this repo — check `manifest.json` for latest

@@ -29,6 +29,27 @@
   "popupDetectedSites": {
     "message": "$1 साइट(ें) मिलीं जो डेवलपर टूल ब्लॉक करती हैं"
   },
+  "popupAutoMode": {
+    "message": "प्रतिबंधित साइटों की स्वतः सुरक्षा"
+  },
+  "popupAutoModeHint": {
+    "message": "F12, राइट-क्लिक आदि ब्लॉक करने वाले पेजों का पता लगाता है — सुरक्षा अपने आप चालू हो जाती है।"
+  },
+  "popupSitesTitle": {
+    "message": "प्रबंधित साइटें"
+  },
+  "siteBadgeOn": {
+    "message": "सुरक्षित"
+  },
+  "siteBadgeDetected": {
+    "message": "पहचानी गई"
+  },
+  "siteRemove": {
+    "message": "हटाएँ"
+  },
+  "siteEnable": {
+    "message": "चालू करें"
+  },
   "popupLogTitle": {
     "message": "हाल के प्रयास:"
   },
