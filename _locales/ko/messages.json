@@ -23,6 +23,9 @@
   "popupToggleOn": {
     "message": "ON"
   },
+  "popupToggleAria": {
+    "message": "이 사이트의 개발자 도구 보호 켜기/끄기"
+  },
   "popupLogTitle": {
     "message": "최근 시도:"
   },

@@ -23,6 +23,9 @@
   "popupToggleOn": {
     "message": "ON"
   },
+  "popupToggleAria": {
+    "message": "Schutz für Entwicklertools auf dieser Website ein- oder ausschalten"
+  },
   "popupLogTitle": {
     "message": "Letzte Versuche:"
   },
