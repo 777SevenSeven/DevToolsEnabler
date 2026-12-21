@@ -37,13 +37,16 @@ Dedupe: `blockStats` counts every interception (no time-window dedupe). For repo
 - No URLs transmitted; `hostname` stays in local storage only (used for per-site prefs the user explicitly set)
 - No page content, keystrokes beyond the intercepted shortcut type, or identifiers collected
 - `chrome.storage.session` used for ephemeral logs; `storage.local` only for user prefs + block stats they can reset
-- Telemetry payload contains no URLs/hostnames/content — but enabling an endpoint still constitutes data collection: **store listing disclosure + privacy policy must be updated before publishing a build with telemetry enabled** (see `/release-governance` gates)
-- Disclosure: store listing currently states "local-first, no data collection" — accurate only while `telemetryEndpoint` is unset; revisit at release time
+- Telemetry payload contains no URLs/hostnames/content — transmission happens **only after explicit in-product consent** (`telemetryConsent === true`); events queue locally (cap 100) until then
+- Destination is built-in GA4 **Measurement Protocol** (`/mp/collect`, `client_id` = anonymous `digits.digits`, params: `version`/`browser`/`locale`/`rating`/`detail`) — verified end-to-end in GA4 Realtime 2026-12-21; `/g/collect` hits were silently dropped and removed
+- The `api_secret` is embedded in `background.js` (unavoidable — MV3 CSP blocks gtag.js on extension pages); it permits event spam only, no data access. Rotate in GA4 if abused
+- Custom `telemetryEndpoint` in `storage.local` overrides the built-in destination (any JSON `{id, events}` collector, or another `/mp/collect` URL)
+- **Store listing disclosure + privacy policy + data-safety forms MUST be updated before publishing** — they still declare "no data collection" (see `/release-governance` gates)
 
 ## Known gaps / future work
 
 - [ ] No export mechanism for blockStats (CSV/JSON) — would enable the measurement loop without telemetry
-- [x] `GA4_MEASUREMENT_ID` = `G-7Q5S6HEQ46` set (stream URL = Chrome Web Store listing); real-time dashboard = GA4 Realtime report — smoke-tested with `extension_ping` hit (HTTP 204)
+- [x] GA4 Measurement Protocol built-in (`GA4_MP_URL` in `background.js`); verified end-to-end — events visible in GA4 Realtime (2026-12-21). Custom dimensions `version`/`browser`/`locale`/`rating`/`detail` still need registration in GA4 admin to appear in standard reports
 - [ ] Review-prompt funnel events (`review_prompt_shown`, `review_prompt_clicked`) not yet instrumented — needed for `/store-reviews` measurement loop
-- [ ] Before release with telemetry live: update privacy policy, Chrome Web Store "data safety" form (currently declares no data collection — becomes false), AMO disclosure, and store listing copy (`<all_urls>` + auto-mode permissions)
-- [ ] Optional: settings UI to revisit/change telemetry consent after first run (currently decided once at onboarding)
+- [ ] **BLOCKER before release**: privacy policy, Chrome Web Store "data safety" form (declares no data collection — now false), AMO disclosure, and store listing copy must be updated for opt-in telemetry
+- [ ] Optional: settings UI to revisit/change telemetry consent after first run (currently decided once at onboarding — consent box re-appears on any page load until decided)
