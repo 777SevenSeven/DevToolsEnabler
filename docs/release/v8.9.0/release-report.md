@@ -8,22 +8,29 @@
 - Store-aware feedback CTA (`detectStore()` → CWS/Edge/Firefox review surface)
 - **Anonymous-counter telemetry only** — usage/clickstream telemetry removed entirely. Sends just: `extension_installed`, `extension_updated`, `value_delivered` (aggregated), `prev_version_rating`. No consent UI anywhere; `client_id` is random per batch and never stored, so events are unlinkable anonymous statistics (outside LGPD/GDPR scope). Verified live in GA4 Realtime via Measurement Protocol
 - WCAG AAA contrast pass (`--accent-text`), non-color-dependent hover/active/focus states
+- **Popup a11y + clarity pass**: ON/OFF switch enlarged (64×34), solid OFF state, hover/active/focus ring, `prefers-reduced-motion`, descriptive `aria-label` ×11 locales, AA-fixed text contrast
+- **Detected-sites history**: domains where the observer detects blocking while protection stays OFF (auto-mode off or user opt-out) are recorded locally — popup shows "N site(s) detected that block developer tools" + hostnames
+- **Granular configuration UI** (Softonic review response): global "Auto-protect restrictive sites" toggle (auto-mode was invisible before), "Managed sites" section with per-domain Enable/Remove, `ENABLE_SITE`/`REMOVE_SITE`/`SET_AUTOMODE` messages, README Configuration section
+- **Manual OFF now opts out of auto-activation** per domain (fixes silent re-activation going against user choice)
+- Store assets v2 (PRs #4–#8): text-only screenshot cards EN+pt-BR, giant-bold-text preview tiles for store search/browse placements, community-trust copy, social banner
 
 ## Evidence summary
 
-- QA: 30/30 lifecycle across chromium/firefox/edge post-refactor; onboarding-check green; telemetry-check PASS (live `/mp/collect` hit — counter-only payload, fresh `client_id` per batch); mp-check updated; popup-privacy-check deleted (feature removed)
-- i18n: 11 locales, 0 missing/empty; `obPrivacyNote` rewritten in all locales to declare anonymous counters (was "no data leaves device" — now accurate)
-- a11y: contrast ratios measured (4.9:1 → 7.1–8.1:1 AAA); state affordances added
+- QA: 21/21 chromium latest run (auto-mode + lifecycle specs, incl. detectedSites history + granular-config tests); earlier 30/30 lifecycle ×3 browsers post counters-refactor; onboarding-check green; telemetry-check PASS (live `/mp/collect` hit — counter-only payload, fresh `client_id` per batch)
+- i18n: 11 locales × 110 keys, 0 missing; `obPrivacyNote` + new popup keys in all locales (ja/ru/zh EN fallback pending native review)
+- a11y: contrast ratios measured (4.9:1 → 7.1–8.1:1 AAA); toggle state now evident via size/fill/hover/focus + accessible name; axe scan green
 - Telemetry: spec asserts banned usage events (`onboarding_shown`, `review_cta_*`, `store_chip_clicked`, consent events, `extension_activated`/`auto_activated`) never reach the payload
 
 ## Blocking condition (check 14 — CRITICAL)
 
-Privacy policy v2.0 exists (`docs/privacy/index.html`, EN/PT/ES) declaring anonymous counters only. Still blocking submission:
+Privacy policy v2.0 is **live** — GitHub Pages enabled 2026-12-21, `https://777sevenseven.github.io/DevToolsEnabler/privacy/` and `/uninstall/` verified HTTP 200. Still blocking submission:
 
-1. **Enable GitHub Pages** on `777SevenSeven/DevToolsEnabler` (`/docs` → main) so `https://777sevenseven.github.io/DevToolsEnabler/privacy/` resolves
-2. Point store privacy-policy URLs at that page (CWS privacy tab, AMO, Edge)
+1. ~~Enable GitHub Pages~~ — **DONE**
+2. Point store privacy-policy URLs at `https://777sevenseven.github.io/DevToolsEnabler/privacy/` (CWS privacy tab, AMO, Edge)
 3. **Data-safety forms** on all three stores → declare anonymous aggregate analytics (draft copy below — much simpler than the opt-in version)
-4. Optionally register GA4 custom dimensions (`version`, `browser`, `locale`, `rating`, `detail`)
+4. Upload new store assets (screenshots EN/pt-BR, bold preview tiles, tiles) to CWS/Edge/AMO dashboards
+5. Update listing copy to mention auto-mode + managed sites (answers Softonic review cons)
+6. Optionally register GA4 custom dimensions (`version`, `browser`, `locale`, `rating`, `detail`)
 
 ### Data-safety draft (for store forms)
 
