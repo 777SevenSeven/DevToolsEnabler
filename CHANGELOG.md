@@ -1,5 +1,21 @@
 # Changelog
 
+## [8.9.0] - 2026-12-21
+
+### Added
+- What's-new page: interactive star-rating widget (persisted, re-ratable), release notes for 2 versions with group badges, store-aware review CTA (CWS/Edge/Firefox)
+- Anonymous-counter telemetry via GA4 Measurement Protocol: install/update counts, protections delivered, previous-version rating — random per-batch client ID, no identifiers, no consent UI needed
+- Detected-sites history: popup lists domains observed blocking dev tools while protection stayed OFF ("N site(s) detected")
+- Granular configuration UI: "Auto-protect restrictive sites" toggle (auto-mode now visible, ON by default) and "Managed sites" section with per-domain Enable/Remove
+
+### Changed
+- Popup ON/OFF switch: larger (64×34), solid OFF state, hover/active/focus ring, descriptive aria-label in all 11 locales, AA contrast fix
+- Manual OFF on a site now opts out of auto-activation for that domain (previously auto-mode could silently re-enable)
+- Privacy surfaces simplified: telemetry toggle/consent UI removed; anonymous counters are the only data leaving the device
+
+### Fixed
+- ja/ru/zh placeholder strings for new popup keys backfilled (EN fallback, pending native review)
+
 ## [8.8.0] - 2026-12-13
 
 ### Added
