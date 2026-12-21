@@ -233,6 +233,28 @@ async function clearAutoBlocked(hostname) {
   }
 }
 
+// Histórico de domínios detectados como bloqueadores onde a proteção ficou OFF
+// (auto-mode desligado ou usuário optou por não ativar naquele site).
+async function recordDetectedSite(hostname) {
+  if (!hostname) return;
+  hostname = hostname.replace(/^www\./, "");
+  const data = await chrome.storage.local.get('detectedSites');
+  const sites = data.detectedSites || {};
+  const entry = sites[hostname] || { count: 0, lastSeen: 0 };
+  entry.count = (entry.count || 0) + 1;
+  entry.lastSeen = Date.now();
+  sites[hostname] = entry;
+  await chrome.storage.local.set({ detectedSites: sites });
+}
+
+async function getDetectedSummary() {
+  const data = await chrome.storage.local.get('detectedSites');
+  const sites = data.detectedSites || {};
+  const hosts = Object.keys(sites)
+    .sort((a, b) => (sites[b].lastSeen || 0) - (sites[a].lastSeen || 0));
+  return { count: hosts.length, hosts: hosts.slice(0, 50) };
+}
+
 // Estatísticas de bloqueio por domínio (persistente)
 async function getBlockStats(hostname) {
   if (!hostname) return { total: 0, events: {} };
@@ -339,9 +361,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       getTabLogs(message.tabId),
       getBlockStats(hostname),
       isAutoModeEnabled(),
-      isAutoBlocked(hostname)
-    ]).then(([enabled, extreme, logs, stats, autoMode, autoBlocked]) => {
-      sendResponse({ enabled, extreme, logs, stats, autoMode, autoBlocked });
+      isAutoBlocked(hostname),
+      getDetectedSummary()
+    ]).then(([enabled, extreme, logs, stats, autoMode, autoBlocked, detected]) => {
+      sendResponse({ enabled, extreme, logs, stats, autoMode, autoBlocked, detected });
     });
     return true; // Async
   }
@@ -361,6 +384,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           sendResponse({ success: true });
         });
       } else {
+        // OFF manual = opt-out do auto-mode naquele domínio (não re-ativa sozinho)
+        await addAutoBlocked(hostname);
         // Se desativou, não recarrega (destrutivo). Apenas cancela a flag ativa e altera UI
         setVisualState(tabId, false, false);
         try { await chrome.action.setBadgeText({ text: '', tabId }); } catch (e) {}
@@ -421,9 +446,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       .reduce((sum, k) => sum + (Number(counts[k]) || 0), 0);
 
     (async () => {
-      if (!(await isAutoModeEnabled())) { sendResponse({ success: false, reason: 'auto_mode_off' }); return; }
+      // Proteção ON → não entra no histórico (o usuário aderiu)
       if (await isDomainEnabled(hostname)) { sendResponse({ success: false, reason: 'already_enabled' }); return; }
-      if (await isAutoBlocked(hostname)) { sendResponse({ success: false, reason: 'auto_blocked' }); return; }
+      // Detecção com proteção OFF = usuário deixou OFF naquele site → histórico
+      if (!(await isAutoModeEnabled())) { await recordDetectedSite(hostname); sendResponse({ success: false, reason: 'auto_mode_off' }); return; }
+      if (await isAutoBlocked(hostname)) { await recordDetectedSite(hostname); sendResponse({ success: false, reason: 'auto_blocked' }); return; }
 
       await setDomainState(hostname, true);
       await clearAutoBlocked(hostname);

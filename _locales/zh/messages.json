@@ -26,6 +26,9 @@
   "popupToggleAria": {
     "message": "Toggle developer tools protection for this site"
   },
+  "popupDetectedSites": {
+    "message": "$1 site(s) detected that block developer tools"
+  },
   "popupLogTitle": {
     "message": "最近尝试:"
   },

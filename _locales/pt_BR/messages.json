@@ -26,6 +26,9 @@
   "popupToggleAria": {
     "message": "Ativar ou desativar a proteção de ferramentas de desenvolvedor neste site"
   },
+  "popupDetectedSites": {
+    "message": "$1 site(s) detectado(s) que bloqueiam ferramentas de desenvolvedor"
+  },
   "popupLogTitle": {
     "message": "Tentativas recentes:"
   },

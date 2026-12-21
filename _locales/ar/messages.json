@@ -26,6 +26,9 @@
   "popupToggleAria": {
     "message": "تبديل حماية أدوات المطور لهذا الموقع"
   },
+  "popupDetectedSites": {
+    "message": "تم اكتشاف $1 مواقع تحظر أدوات المطور"
+  },
   "popupLogTitle": {
     "message": "المحاولات الأخيرة:"
   },
