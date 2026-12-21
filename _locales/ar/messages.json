@@ -29,6 +29,27 @@
   "popupDetectedSites": {
     "message": "تم اكتشاف $1 مواقع تحظر أدوات المطور"
   },
+  "popupAutoMode": {
+    "message": "حماية المواقع المقيدة تلقائيًا"
+  },
+  "popupAutoModeHint": {
+    "message": "يكتشف الصفحات التي تحظر F12 والنقر بزر الماوس الأيمن وغيرها — وتُفعَّل الحماية تلقائيًا."
+  },
+  "popupSitesTitle": {
+    "message": "المواقع المُدارة"
+  },
+  "siteBadgeOn": {
+    "message": "محمية"
+  },
+  "siteBadgeDetected": {
+    "message": "مكتشفة"
+  },
+  "siteRemove": {
+    "message": "إزالة"
+  },
+  "siteEnable": {
+    "message": "تفعيل"
+  },
   "popupLogTitle": {
     "message": "المحاولات الأخيرة:"
   },

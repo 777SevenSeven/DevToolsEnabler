@@ -29,6 +29,27 @@
   "popupDetectedSites": {
     "message": "$1 Website(s) erkannt, die Entwicklertools blockieren"
   },
+  "popupAutoMode": {
+    "message": "Eingeschränkte Websites automatisch schützen"
+  },
+  "popupAutoModeHint": {
+    "message": "Erkennt Seiten, die F12, Rechtsklick u. a. blockieren — der Schutz aktiviert sich von selbst."
+  },
+  "popupSitesTitle": {
+    "message": "Verwaltete Websites"
+  },
+  "siteBadgeOn": {
+    "message": "geschützt"
+  },
+  "siteBadgeDetected": {
+    "message": "erkannt"
+  },
+  "siteRemove": {
+    "message": "Entfernen"
+  },
+  "siteEnable": {
+    "message": "Aktivieren"
+  },
   "popupLogTitle": {
     "message": "Letzte Versuche:"
   },

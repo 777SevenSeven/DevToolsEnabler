@@ -29,6 +29,27 @@
   "popupDetectedSites": {
     "message": "$1 site(s) detected that block developer tools"
   },
+  "popupAutoMode": {
+    "message": "Auto-protect restrictive sites"
+  },
+  "popupAutoModeHint": {
+    "message": "Detects pages that block F12, right-click & more — protection turns on automatically."
+  },
+  "popupSitesTitle": {
+    "message": "Managed sites"
+  },
+  "siteBadgeOn": {
+    "message": "protected"
+  },
+  "siteBadgeDetected": {
+    "message": "detected"
+  },
+  "siteRemove": {
+    "message": "Remove"
+  },
+  "siteEnable": {
+    "message": "Enable"
+  },
   "popupLogTitle": {
     "message": "最近尝试:"
   },

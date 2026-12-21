@@ -29,6 +29,27 @@
   "popupDetectedSites": {
     "message": "$1 site(s) detectado(s) que bloqueiam ferramentas de desenvolvedor"
   },
+  "popupAutoMode": {
+    "message": "Proteger sites restritivos automaticamente"
+  },
+  "popupAutoModeHint": {
+    "message": "Detecta páginas que bloqueiam F12, clique direito e mais — a proteção liga sozinha."
+  },
+  "popupSitesTitle": {
+    "message": "Sites gerenciados"
+  },
+  "siteBadgeOn": {
+    "message": "protegido"
+  },
+  "siteBadgeDetected": {
+    "message": "detectado"
+  },
+  "siteRemove": {
+    "message": "Remover"
+  },
+  "siteEnable": {
+    "message": "Ativar"
+  },
   "popupLogTitle": {
     "message": "Tentativas recentes:"
   },

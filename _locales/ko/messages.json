@@ -29,6 +29,27 @@
   "popupDetectedSites": {
     "message": "개발자 도구를 차단하는 사이트 $1개 감지됨"
   },
+  "popupAutoMode": {
+    "message": "제한 사이트 자동 보호"
+  },
+  "popupAutoModeHint": {
+    "message": "F12, 오른쪽 클릭 등을 차단하는 페이지를 감지하면 보호가 자동으로 켜집니다."
+  },
+  "popupSitesTitle": {
+    "message": "관리 중인 사이트"
+  },
+  "siteBadgeOn": {
+    "message": "보호됨"
+  },
+  "siteBadgeDetected": {
+    "message": "감지됨"
+  },
+  "siteRemove": {
+    "message": "삭제"
+  },
+  "siteEnable": {
+    "message": "활성화"
+  },
   "popupLogTitle": {
     "message": "최근 시도:"
   },

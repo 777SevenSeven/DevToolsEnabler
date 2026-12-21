@@ -103,11 +103,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       currentHostname = new URL(tab.url).hostname.replace(/^www\./, "");
     } catch(e) {}
 
-    sendMessage({ action: "GET_STATE", tabId: currentTabId, hostname: currentHostname }, (state) => {
-      if (!state) return;
-      currentEnabled = !!state.enabled;
-      updateUI(state.enabled, state.logs, state.extreme, state.stats, false, state.detected);
-    });
+    fetchState();
 
     toggleBtn.addEventListener('click', () => {
       const newState = !currentEnabled;
@@ -118,6 +114,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       } else {
         doToggle(false);
       }
+    });
+
+    automodeToggle.addEventListener('change', () => {
+      automodeToggle.disabled = true;
+      sendMessage({ action: "SET_AUTOMODE", enabled: automodeToggle.checked }, () => {
+        automodeToggle.disabled = false;
+      });
     });
 
     extremeToggle.addEventListener('change', () => {
@@ -164,6 +167,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const detectedRow = document.getElementById('detected-row');
   const detectedText = document.getElementById('detected-text');
   const detectedHosts = document.getElementById('detected-hosts');
+  const automodeToggle = document.getElementById('automode-toggle');
+  const sitesBox = document.getElementById('sites-box');
+  const sitesList = document.getElementById('sites-list');
 
   function renderDetected(detected) {
     if (!detected || !detected.count) { detectedRow.hidden = true; return; }
@@ -174,6 +180,52 @@ document.addEventListener('DOMContentLoaded', async () => {
     const extra = hosts.length > 5 ? ` +${hosts.length - 5}` : '';
     detectedHosts.textContent = shown + extra;
     detectedHosts.title = hosts.join('\n');
+  }
+
+  function renderSites(enabledHosts, detected) {
+    const on = enabledHosts || [];
+    const detectedHostsList = (detected && detected.hosts) || [];
+    const all = [...new Set([...on, ...detectedHostsList])];
+    if (!all.length) { sitesBox.hidden = true; return; }
+    sitesBox.hidden = false;
+    sitesList.innerHTML = '';
+    all.forEach(h => {
+      const isOn = on.includes(h);
+      const row = document.createElement('div');
+      row.className = 'site-row';
+      const name = document.createElement('span');
+      name.className = 'site-host';
+      name.textContent = h;
+      const badge = document.createElement('span');
+      badge.className = 'site-badge' + (isOn ? ' on' : '');
+      badge.textContent = chrome.i18n.getMessage(isOn ? 'siteBadgeOn' : 'siteBadgeDetected');
+      const btn = document.createElement('button');
+      btn.className = 'site-action';
+      btn.type = 'button';
+      btn.textContent = chrome.i18n.getMessage(isOn ? 'siteRemove' : 'siteEnable');
+      btn.addEventListener('click', () => {
+        btn.disabled = true;
+        sendMessage({ action: isOn ? 'REMOVE_SITE' : 'ENABLE_SITE', hostname: h }, () => {
+          fetchState();
+        });
+      });
+      row.append(name, badge, btn);
+      sitesList.appendChild(row);
+    });
+  }
+
+  function renderAutoMode(autoMode) {
+    automodeToggle.checked = autoMode !== false;
+  }
+
+  function fetchState() {
+    sendMessage({ action: "GET_STATE", tabId: currentTabId, hostname: currentHostname }, (state) => {
+      if (!state) return;
+      currentEnabled = !!state.enabled;
+      updateUI(state.enabled, state.logs, state.extreme, state.stats, false, state.detected);
+      renderSites(state.enabledHosts, state.detected);
+      renderAutoMode(state.autoMode);
+    });
   }
 
   function updateUI(isEnabled, logs, extreme, stats, showRefreshWarning = false, detected) {
