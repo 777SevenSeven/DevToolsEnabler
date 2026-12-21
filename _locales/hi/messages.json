@@ -177,6 +177,15 @@
   "popupWhatsNew": {
     "message": "क्या नया है?"
   },
+  "popupTelemetryLabel": {
+    "message": "गुमनाम उपयोग आंकड़े"
+  },
+  "popupTelemetryNote": {
+    "message": "डिफ़ॉल्ट रूप से बंद - केवल इवेंट नाम"
+  },
+  "popupPrivacyLink": {
+    "message": "गोपनीयता नीति"
+  },
   "connectTitle": {
     "message": "निर्माता से जुड़ें"
   },

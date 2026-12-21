@@ -177,6 +177,15 @@
   "popupWhatsNew": {
     "message": "ما الجديد؟"
   },
+  "popupTelemetryLabel": {
+    "message": "إحصاءات استخدام مجهولة"
+  },
+  "popupTelemetryNote": {
+    "message": "معطلة افتراضيًا - أسماء الأحداث فقط"
+  },
+  "popupPrivacyLink": {
+    "message": "سياسة الخصوصية"
+  },
   "connectTitle": {
     "message": "تواصل مع المنشئ"
   },

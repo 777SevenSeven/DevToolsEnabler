@@ -262,6 +262,33 @@ body {
   margin-inline-start: 8px;
 }
 
+.privacy-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.privacy-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted, #8b949e);
+  cursor: pointer;
+}
+.privacy-label input { accent-color: #4493f8; cursor: pointer; }
+.privacy-note { font-size: 10px; color: var(--text-muted, #8b949e); opacity: 0.75; }
+.privacy-link {
+  margin-inline-start: auto;
+  font-size: 10px;
+  color: var(--text-muted, #8b949e);
+  text-decoration: none;
+}
+.privacy-link:hover { color: #fff; text-decoration: underline; }
+.privacy-link:focus-visible { outline: 2px solid #4493f8; outline-offset: 2px; border-radius: 4px; }
+
 .popup-footer {
   padding: 8px 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);

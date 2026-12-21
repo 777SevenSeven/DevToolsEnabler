@@ -177,6 +177,15 @@
   "popupWhatsNew": {
     "message": "Qué hay de nuevo"
   },
+  "popupTelemetryLabel": {
+    "message": "Estadísticas de uso anónimas"
+  },
+  "popupTelemetryNote": {
+    "message": "desactivadas por defecto - solo nombres de eventos"
+  },
+  "popupPrivacyLink": {
+    "message": "Política de privacidad"
+  },
   "connectTitle": {
     "message": "Conéctate con el creador"
   },

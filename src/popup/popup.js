@@ -241,6 +241,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  // LGPD: telemetry consent must be revocable as easily as it was granted.
+  const telemetryToggle = document.getElementById('telemetry-toggle');
+  if (telemetryToggle) {
+    chrome.storage.local.get('telemetryConsent', (d) => {
+      telemetryToggle.checked = d.telemetryConsent === true;
+    });
+    telemetryToggle.addEventListener('change', () => {
+      const granted = telemetryToggle.checked;
+      chrome.storage.local.set({ telemetryConsent: granted }, () => {
+        try {
+          const p = chrome.runtime.sendMessage({
+            action: 'TRACK_EVENT',
+            event: granted ? 'telemetry_consent_granted' : 'telemetry_consent_declined'
+          });
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (e) {}
+      });
+    });
+  }
+
   const whatsNewBtn = document.getElementById('whats-new-link');
   const whatsNewModal = document.getElementById('whatsnew-modal');
   if (whatsNewBtn && whatsNewModal) {

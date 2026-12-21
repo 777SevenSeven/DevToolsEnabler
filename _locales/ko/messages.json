@@ -177,6 +177,15 @@
   "popupWhatsNew": {
     "message": "새로운 소식"
   },
+  "popupTelemetryLabel": {
+    "message": "익명 사용 통계"
+  },
+  "popupTelemetryNote": {
+    "message": "기본 비활성화 - 이벤트 이름만"
+  },
+  "popupPrivacyLink": {
+    "message": "개인정보 처리방침"
+  },
   "connectTitle": {
     "message": "크리에이터와 연결"
   },

@@ -177,6 +177,15 @@
   "popupWhatsNew": {
     "message": "什么是新的"
   },
+  "popupTelemetryLabel": {
+    "message": "Anonymous usage stats"
+  },
+  "popupTelemetryNote": {
+    "message": "off by default - event names only"
+  },
+  "popupPrivacyLink": {
+    "message": "Privacy policy"
+  },
   "connectTitle": {
     "message": "与创作者联系"
   },
