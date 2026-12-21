@@ -170,7 +170,7 @@ Opting a site OUT is always respected: a manual OFF marks the domain as auto-blo
 | Compatibility improvements | Ongoing |
 | Community feedback → roadmap | Ongoing (Discord votes) |
 
-Feature requests and bug reports: [Discord community](https://discord.gg/3qssJvYwk).
+Feature requests and bug reports: [Discord community](https://discord.gg/QMmeCV3kwj).
 
 ## Project resources
 
@@ -180,7 +180,7 @@ Feature requests and bug reports: [Discord community](https://discord.gg/3qssJvY
 | Chrome Web Store | [Listing](https://chromewebstore.google.com/detail/devtools-enabler/pbnlbadpeblgajhidiopfbfpmkegamfh) |
 | Edge Add-ons | [Listing](https://microsoftedge.microsoft.com/addons/detail/devtools-enabler/jjfdmnfhlchaonocgedoalbppkankcca) |
 | Firefox Add-ons | [Listing](https://addons.mozilla.org/en-US/firefox/addon/devtools-enabler/) |
-| Community | [Discord](https://discord.gg/3qssJvYwk) |
+| Community | [Discord](https://discord.gg/QMmeCV3kwj) |
 | License | [MIT](LICENSE) |
 
 ## Metrics & sources
