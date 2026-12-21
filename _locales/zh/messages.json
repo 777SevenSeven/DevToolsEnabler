@@ -118,28 +118,28 @@
     "message": "欢迎使用 DevTools Enabler"
   },
   "obWelcomeSub": {
-    "message": "恢复网站尝试阻止的浏览器工具。"
+    "message": "Restore the <strong>browser tools</strong> that sites try to block."
   },
   "obStep1T": {
     "message": "自动保护"
   },
   "obStep1D": {
-    "message": "当网站阻止 F12、右键、复制或文本选择时，扩展会检测到并恢复访问——无需任何设置。"
+    "message": "When a site blocks <kbd>F12</kbd>, <strong>right-click</strong>, <strong>copy</strong> or <strong>text selection</strong>, the extension detects it and <strong>restores access</strong> — <em>no setup needed</em>."
   },
   "obStep2T": {
     "message": "由您掌控"
   },
   "obStep2D": {
-    "message": "点击任意标签页上的扩展图标，即可查看被阻止的内容，或开启/关闭该网站的保护。"
+    "message": "Click the <strong>extension icon</strong> on any tab to see what was blocked and toggle protection for that site."
   },
   "obStep3T": {
     "message": "并非替代 DevTools"
   },
   "obStep3D": {
-    "message": "DevTools Enabler 恢复对网站试图阻止的浏览器工具的访问——它与您熟悉的 DevTools 协同工作。"
+    "message": "DevTools Enabler restores access to the <strong>tools sites block</strong> — it works <em>alongside</em> the DevTools you already know."
   },
   "obPrivacyNote": {
-    "message": "保护在您的浏览器本地运行。没有数据离开您的设备 - 除非您配置收集器，否则遥测功能将关闭。"
+    "message": "Protection runs <strong>locally</strong> in your browser. <strong>No data leaves your device</strong> — telemetry stays off unless you configure a collector."
   },
   "obGitHub": {
     "message": "GitHub 上的源代码"
@@ -174,18 +174,6 @@
   "metricsAsOf": {
     "message": "截至 1 美元的全球统计数据"
   },
-  "reviewTitle": {
-    "message": "喜欢 DevTools Enabler 吗？"
-  },
-  "reviewText": {
-    "message": "对商店的快速评论可以帮助其他开发人员找到它。需要不到一分钟的时间。"
-  },
-  "reviewButton": {
-    "message": "评价一下"
-  },
-  "reviewLater": {
-    "message": "也许稍后"
-  },
   "popupWhatsNew": {
     "message": "什么是新的"
   },
@@ -207,9 +195,6 @@
   "availableOn": {
     "message": "适用于"
   },
-  "softonicPress": {
-    "message": "阅读 Softonic 编辑评测"
-  },
   "verifiedPublisher": {
     "message": "Edge Add-ons 和 Softonic 认证发布者。"
   },
@@ -217,13 +202,7 @@
     "message": "发现 Bug 或有建议？"
   },
   "feedbackText": {
-    "message": "您的反馈有助于改进 DevTools Enabler。如遇到 Bug 或有想法，请告诉开发者！"
-  },
-  "feedbackSub": {
-    "message": "欢迎任何反馈：Bug 报告、建议或一般评论。"
-  },
-  "feedbackEmail": {
-    "message": "通过邮件发送反馈"
+    "message": "Found a bug or have a suggestion? Your feedback helps <strong>improve DevTools Enabler</strong>. If you find a bug or have an idea, let the developer know!"
   },
   "feedbackReview": {
     "message": "在商店中留下评价"
@@ -232,7 +211,7 @@
     "message": "帮助改进 DevTools Enabler"
   },
   "consentText": {
-    "message": "允许分享匿名使用统计——仅事件名称和计数，绝不包含网址、网站或内容——以帮助改进扩展。您可以随时更改。"
+    "message": "Allow <strong>anonymous usage stats</strong> — event names and counts only, <strong>never URLs, sites or content</strong> — to help improve the extension. You can <strong>change this anytime</strong>."
   },
   "consentYes": {
     "message": "分享匿名统计"
@@ -240,14 +219,14 @@
   "consentNo": {
     "message": "暂不"
   },
-  "wuKicker": {
-    "message": "PRODUCT UPDATE"
+  "consentDoneYes": {
+    "message": "Thanks! Anonymous stats are on."
   },
-  "wuTagline": {
-    "message": "More control, more reach — and a community that keeps growing."
+  "consentDoneNo": {
+    "message": "No problem - no stats will be collected."
   },
   "wuReachTitle": {
-    "message": "The product is reaching further"
+    "message": "We're reaching further"
   },
   "wuStatInstalls": {
     "message": "Chrome Web Store downloads"
@@ -260,12 +239,6 @@
   },
   "wuStatStores": {
     "message": "stores & directories"
-  },
-  "wuCountriesTitle": {
-    "message": "Top countries"
-  },
-  "wuPlatformsTitle": {
-    "message": "Platforms"
   },
   "wuSoftonicTitle": {
     "message": "Now on Softonic"
@@ -293,5 +266,38 @@
   },
   "wuCommunityCta": {
     "message": "Join us on Discord"
+  },
+  "wuRateTitle": {
+    "message": "Used the previous version?"
+  },
+  "wuRateText": {
+    "message": "Tap a star — your rating goes <strong>straight to the developer</strong> and shapes the next update."
+  },
+  "skipToContent": {
+    "message": "Skip to content"
+  },
+  "wuRateThanks": {
+    "message": "Thanks! Rating recorded."
+  },
+  "wuRateStore": {
+    "message": "Prefer the store page? Review there →"
+  },
+  "wuCurrentVersion": {
+    "message": "current version"
+  },
+  "feedbackStore": {
+    "message": "Leave a review on the store →"
+  },
+  "rnAdded": {
+    "message": "Added"
+  },
+  "rnFixed": {
+    "message": "Fixed"
+  },
+  "rnChanged": {
+    "message": "Changed"
+  },
+  "rnOther": {
+    "message": "Other"
   }
 }

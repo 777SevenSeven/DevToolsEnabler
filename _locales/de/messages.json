@@ -118,28 +118,28 @@
     "message": "Willkommen bei DevTools Enabler"
   },
   "obWelcomeSub": {
-    "message": "Stellen Sie die Browser-Tools wieder her, die Websites zu blockieren versuchen."
+    "message": "Stelle die <strong>Browser-Werkzeuge</strong> wieder her, die Websites blockieren wollen."
   },
   "obStep1T": {
     "message": "Automatischer Schutz"
   },
   "obStep1D": {
-    "message": "Wenn eine Website F12, Rechtsklick, Kopieren oder Textauswahl blockiert, erkennt die Erweiterung das und stellt den Zugriff wieder her – ganz ohne Einrichtung."
+    "message": "Wenn eine Website <kbd>F12</kbd>, <strong>Rechtsklick</strong>, <strong>Kopieren</strong> oder <strong>Textauswahl</strong> blockiert, erkennt die Erweiterung es und <strong>stellt den Zugriff wieder her</strong> — <em>ohne Einrichtung</em>."
   },
   "obStep2T": {
     "message": "Du hast die Kontrolle"
   },
   "obStep2D": {
-    "message": "Klicke auf das Erweiterungssymbol in einem beliebigen Tab, um zu sehen, was blockiert wurde, und aktiviere oder deaktiviere den Schutz für die Seite."
+    "message": "Klicke auf das <strong>Erweiterungssymbol</strong> in einem beliebigen Tab, um zu sehen, was blockiert wurde, und den Schutz der Website ein- oder auszuschalten."
   },
   "obStep3T": {
     "message": "Ersetzt nicht die DevTools"
   },
   "obStep3D": {
-    "message": "DevTools Enabler stellt den Zugriff auf die Browser-Werkzeuge wieder her, die Websites blockieren wollen – er arbeitet zusammen mit den DevTools, die du kennst."
+    "message": "DevTools Enabler stellt den Zugriff auf die <strong>von Websites blockierten Werkzeuge</strong> wieder her — es funktioniert <em>zusammen</em> mit dem DevTools, das du bereits kennst."
   },
   "obPrivacyNote": {
-    "message": "Der Schutz wird lokal in Ihrem Browser ausgeführt. Es verlassen keine Daten Ihr Gerät – die Telemetrie ist deaktiviert, es sei denn, Sie konfigurieren einen Sammler."
+    "message": "Der Schutz läuft <strong>lokal</strong> in deinem Browser. <strong>Keine Daten verlassen dein Gerät</strong> — Telemetrie bleibt aus, es sei denn, du konfigurierst einen Collector."
   },
   "obGitHub": {
     "message": "Sieh den Quellcode auf GitHub"
@@ -174,18 +174,6 @@
   "metricsAsOf": {
     "message": "Globale Statistiken ab dem $1"
   },
-  "reviewTitle": {
-    "message": "Gefällt Ihnen der DevTools Enabler?"
-  },
-  "reviewText": {
-    "message": "Eine kurze Bewertung im Store hilft anderen Entwicklern, ihn zu finden. Es dauert weniger als eine Minute."
-  },
-  "reviewButton": {
-    "message": "Bewertung abgeben"
-  },
-  "reviewLater": {
-    "message": "Vielleicht später"
-  },
   "popupWhatsNew": {
     "message": "Was ist neu"
   },
@@ -207,9 +195,6 @@
   "availableOn": {
     "message": "Verfügbar auf"
   },
-  "softonicPress": {
-    "message": "Softonic-Bericht lesen"
-  },
   "verifiedPublisher": {
     "message": "Verifizierter Herausgeber bei Edge Add-ons und Softonic."
   },
@@ -217,13 +202,7 @@
     "message": "Fehler gefunden oder Vorschlag?"
   },
   "feedbackText": {
-    "message": "Dein Feedback hilft, DevTools Enabler zu verbessern. Wenn du einen Fehler findest oder eine Idee hast, lass es den Entwickler wissen!"
-  },
-  "feedbackSub": {
-    "message": "Feedback jeder Art ist willkommen: Fehlerbericht, Vorschlag oder allgemeiner Kommentar."
-  },
-  "feedbackEmail": {
-    "message": "Feedback per E-Mail"
+    "message": "Einen Bug gefunden oder einen Vorschlag? Dein Feedback hilft, <strong>DevTools Enabler zu verbessern</strong>. Melde Fehler oder Ideen dem Entwickler."
   },
   "feedbackReview": {
     "message": "Bewertung im Store hinterlassen"
@@ -232,7 +211,7 @@
     "message": "Hilf mit, DevTools Enabler zu verbessern"
   },
   "consentText": {
-    "message": "Erlaube anonyme Nutzungsstatistiken — nur Ereignisnamen und Zähler, niemals URLs, Websites oder Inhalte — um die Erweiterung zu verbessern. Du kannst das jederzeit ändern."
+    "message": "<strong>Anonyme Nutzungsstatistiken</strong> erlauben — nur Ereignisnamen und Zähler, <strong>nie URLs, Websites oder Inhalte</strong> — um die Erweiterung zu verbessern. Du kannst das <strong>jederzeit ändern</strong>."
   },
   "consentYes": {
     "message": "Anonyme Statistiken teilen"
@@ -240,14 +219,14 @@
   "consentNo": {
     "message": "Nein danke"
   },
-  "wuKicker": {
-    "message": "PRODUKTUPDATE"
+  "consentDoneYes": {
+    "message": "Danke! Anonyme Statistiken sind an."
   },
-  "wuTagline": {
-    "message": "Mehr Kontrolle, mehr Reichweite — und eine Community, die weiter wächst."
+  "consentDoneNo": {
+    "message": "Kein Problem — es werden keine Statistiken erhoben."
   },
   "wuReachTitle": {
-    "message": "Das Produkt erreicht immer mehr Menschen"
+    "message": "Wir erreichen mehr Menschen"
   },
   "wuStatInstalls": {
     "message": "Downloads im Chrome Web Store"
@@ -260,12 +239,6 @@
   },
   "wuStatStores": {
     "message": "Stores & Verzeichnisse"
-  },
-  "wuCountriesTitle": {
-    "message": "Top-Länder"
-  },
-  "wuPlatformsTitle": {
-    "message": "Plattformen"
   },
   "wuSoftonicTitle": {
     "message": "Jetzt auf Softonic"
@@ -293,5 +266,38 @@
   },
   "wuCommunityCta": {
     "message": "Discord beitreten"
+  },
+  "wuRateTitle": {
+    "message": "Vorherige Version genutzt?"
+  },
+  "wuRateText": {
+    "message": "Tippe auf einen Stern — deine Bewertung geht <strong>direkt an den Entwickler</strong> und prägt das nächste Update."
+  },
+  "skipToContent": {
+    "message": "Zum Inhalt springen"
+  },
+  "wuRateThanks": {
+    "message": "Danke! Bewertung gespeichert."
+  },
+  "wuRateStore": {
+    "message": "Lieber die Store-Seite? Dort bewerten →"
+  },
+  "wuCurrentVersion": {
+    "message": "aktuelle Version"
+  },
+  "feedbackStore": {
+    "message": "Im Store bewerten →"
+  },
+  "rnAdded": {
+    "message": "Hinzugefügt"
+  },
+  "rnFixed": {
+    "message": "Behoben"
+  },
+  "rnChanged": {
+    "message": "Geändert"
+  },
+  "rnOther": {
+    "message": "Sonstiges"
   }
 }

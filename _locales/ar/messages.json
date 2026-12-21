@@ -118,28 +118,28 @@
     "message": "مرحبًا بك في أداة تمكين DevTools"
   },
   "obWelcomeSub": {
-    "message": "استعادة أدوات المتصفح التي تحاول مواقع الويب حظرها."
+    "message": "استعد <strong>أدوات المتصفح</strong> التي تحاول المواقع حظرها."
   },
   "obStep1T": {
     "message": "حماية تلقائية"
   },
   "obStep1D": {
-    "message": "عندما يحظر موقع ما F12 أو النقر بزر الماوس الأيمن أو النسخ أو تحديد النص، تكتشف الإضافة ذلك وتستعيد الوصول — دون أي إعداد."
+    "message": "عندما يحظر موقع ما <kbd>F12</kbd> أو <strong>النقر بزر الماوس الأيمن</strong> أو <strong>النسخ</strong> أو <strong>تحديد النص</strong>، يكتشف الامتداد ذلك و<strong>يستعيد الوصول</strong> — <em>دون أي إعداد</em>."
   },
   "obStep2T": {
     "message": "أنت المتحكم"
   },
   "obStep2D": {
-    "message": "انقر على أيقونة الإضافة في أي علامة تبويب لرؤية ما تم حظره، وتفعيل الحماية أو إيقافها لهذا الموقع."
+    "message": "انقر على <strong>أيقونة الامتداد</strong> في أي علامة تبويب لترى ما تم حظره وتفعيل حماية الموقع أو إيقافها."
   },
   "obStep3T": {
     "message": "لا يحل محل DevTools"
   },
   "obStep3D": {
-    "message": "يستعيد DevTools Enabler الوصول إلى أدوات المتصفح التي تحاول المواقع حظرها — ويعمل إلى جانب أدوات DevTools التي تعرفها."
+    "message": "يستعيد DevTools Enabler الوصول إلى <strong>الأدوات التي تحظرها المواقع</strong> — يعمل <em>بالتوازي</em> مع أدوات المطور التي تعرفها بالفعل."
   },
   "obPrivacyNote": {
-    "message": "تعمل الحماية محليًا في متصفحك. لا تخرج أي بيانات من جهازك — يكون القياس عن بُعد متوقفًا ما لم تقم بتكوين أداة جمع."
+    "message": "تعمل الحماية <strong>محليًا</strong> في متصفحك. <strong>لا تغادر أي بيانات جهازك</strong> — تبقى القياسات معطلة ما لم تُعدّ جامعًا."
   },
   "obGitHub": {
     "message": "الرمز المصدر على GitHub"
@@ -174,18 +174,6 @@
   "metricsAsOf": {
     "message": "الإحصائيات العالمية اعتبارًا من $1"
   },
-  "reviewTitle": {
-    "message": "هل تستمتع باستخدام أداة تمكين DevTools؟"
-  },
-  "reviewText": {
-    "message": "يساعد تقييم سريع على المتجر المطورين الآخرين في العثور عليه. يستغرق الأمر أقل من دقيقة."
-  },
-  "reviewButton": {
-    "message": "أضف تقييم"
-  },
-  "reviewLater": {
-    "message": "ربما لاحقًا"
-  },
   "popupWhatsNew": {
     "message": "ما الجديد؟"
   },
@@ -207,9 +195,6 @@
   "availableOn": {
     "message": "متوفر على"
   },
-  "softonicPress": {
-    "message": "اقرأ المراجعة التحريرية على Softonic"
-  },
   "verifiedPublisher": {
     "message": "ناشر موثّق على Edge Add-ons وSoftonic."
   },
@@ -217,13 +202,7 @@
     "message": "وجدت خطأً أو لديك اقتراح؟"
   },
   "feedbackText": {
-    "message": "ملاحظاتك تساعد في تحسين DevTools Enabler. إذا واجهت خطأً أو لديك فكرة، أخبر المطور!"
-  },
-  "feedbackSub": {
-    "message": "نرحب بأي ملاحظات: بلاغ خطأ أو اقتراح أو تعليق عام."
-  },
-  "feedbackEmail": {
-    "message": "مراسلة الملاحظات"
+    "message": "وجدت خطأً أو لديك اقتراح؟ ملاحظاتك تساعد في <strong>تحسين DevTools Enabler</strong>. أخبر المطوّر بالأخطاء والأفكار."
   },
   "feedbackReview": {
     "message": "اترك تقييمًا في المتجر"
@@ -232,7 +211,7 @@
     "message": "ساعد في تحسين DevTools Enabler"
   },
   "consentText": {
-    "message": "السماح بإحصاءات استخدام مجهولة — أسماء الأحداث والعدّادات فقط، دون أي روابط أو مواقع أو محتوى — للمساعدة في تحسين الإضافة. يمكنك تغيير ذلك في أي وقت."
+    "message": "السماح بـ<strong>إحصاءات استخدام مجهولة</strong> — أسماء أحداث وعددها فقط، <strong>ولا URLs أو مواقع أو محتوى أبدًا</strong> — للمساعدة في تحسين الامتداد. يمكنك <strong>تغيير ذلك في أي وقت</strong>."
   },
   "consentYes": {
     "message": "مشاركة الإحصاءات"
@@ -240,14 +219,14 @@
   "consentNo": {
     "message": "لا، شكرًا"
   },
-  "wuKicker": {
-    "message": "تحديث المنتج"
+  "consentDoneYes": {
+    "message": "شكرًا! تم تفعيل الإحصاءات المجهولة."
   },
-  "wuTagline": {
-    "message": "تحكم أكبر، ووصول أوسع — ومجتمع ينمو باستمرار."
+  "consentDoneNo": {
+    "message": "لا مشكلة — لن يتم جمع أي إحصاءات."
   },
   "wuReachTitle": {
-    "message": "المنتج يصل إلى المزيد من الناس"
+    "message": "نصل إلى جمهور أوسع"
   },
   "wuStatInstalls": {
     "message": "تنزيلات من Chrome Web Store"
@@ -260,12 +239,6 @@
   },
   "wuStatStores": {
     "message": "متاجر ودلائل"
-  },
-  "wuCountriesTitle": {
-    "message": "أبرز الدول"
-  },
-  "wuPlatformsTitle": {
-    "message": "المنصات"
   },
   "wuSoftonicTitle": {
     "message": "الآن على Softonic"
@@ -293,5 +266,38 @@
   },
   "wuCommunityCta": {
     "message": "انضم إلى Discord"
+  },
+  "wuRateTitle": {
+    "message": "هل استخدمت الإصدار السابق؟"
+  },
+  "wuRateText": {
+    "message": "اضغط على نجمة — تقييمك يصل <strong>مباشرة إلى المطوّر</strong> ويشكّل التحديث القادم."
+  },
+  "skipToContent": {
+    "message": "تخطَّ إلى المحتوى"
+  },
+  "wuRateThanks": {
+    "message": "شكرًا! تم تسجيل التقييم."
+  },
+  "wuRateStore": {
+    "message": "تريد التقييم على صفحة المتجر بدلاً من ذلك"
+  },
+  "wuCurrentVersion": {
+    "message": "الإصدار الحالي"
+  },
+  "feedbackStore": {
+    "message": "قيّم في المتجر ←"
+  },
+  "rnAdded": {
+    "message": "إضافة"
+  },
+  "rnFixed": {
+    "message": "إصلاح"
+  },
+  "rnChanged": {
+    "message": "تغيير"
+  },
+  "rnOther": {
+    "message": "أخرى"
   }
 }

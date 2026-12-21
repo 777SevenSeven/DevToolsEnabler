@@ -12,61 +12,75 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text); min-height: 100vh;
-    display: flex; align-items: center; justify-content: center; padding: 24px;
+    color: var(--text); min-height: 100vh;
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(79,140,255,.14), transparent 60%),
+      radial-gradient(800px 420px at -10% 110%, rgba(79,140,255,.08), transparent 60%),
+      var(--bg);
   }
+  /* Página full-bleed: ocupa 100% da viewport, sem card centralizado */
   .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    max-width: 760px; width: 100%; padding: 36px;
+    min-height: 100vh; width: 100%;
+    padding: 48px 64px;
     display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 36px; align-items: center;
+    gap: 64px; align-items: center;
+    position: relative;
+  }
+  .card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent 70%);
   }
   .mascot-side { display: flex; align-items: center; justify-content: center; }
   .mascot {
-    display: block; width: 100%; max-height: 260px; object-fit: contain;
-    filter: drop-shadow(0 8px 18px rgba(0,0,0,.4));
+    display: block; width: 100%; max-height: 55vh; object-fit: contain;
+    filter: drop-shadow(0 12px 28px rgba(0,0,0,.45));
     animation: float 4s ease-in-out infinite;
   }
   @keyframes float {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    50% { transform: translateY(-8px); }
   }
   @media (prefers-reduced-motion: reduce) { .mascot { animation: none; } }
   .survey-side { min-width: 0; }
   .meta { grid-column: 1 / -1; }
-  h1 { font-size: 1.35rem; margin-bottom: 8px; }
-  .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
-  fieldset { border: none; margin-bottom: 16px; }
-  legend { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
-  .reasons { display: grid; gap: 8px; }
+  h1 { font-size: 1.9rem; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; max-width: 46ch; }
+  fieldset { border: none; margin-bottom: 20px; }
+  legend { font-size: 0.9rem; color: var(--muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   label.reason {
-    display: flex; gap: 10px; align-items: flex-start; cursor: pointer;
-    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-    padding: 10px 12px; font-size: 0.9rem; transition: border-color .15s;
+    display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+    background: rgba(24,27,36,.6); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 16px; font-size: 0.98rem; transition: border-color .15s, background .15s;
   }
-  label.reason:hover { border-color: var(--accent); }
-  label.reason input { margin-top: 2px; accent-color: var(--accent); }
+  label.reason:hover { border-color: var(--accent); background: var(--card); }
+  label.reason input { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; }
   textarea {
-    width: 100%; min-height: 90px; resize: vertical; margin-top: 4px;
-    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-    color: var(--text); font: inherit; font-size: 0.9rem; padding: 10px 12px;
+    width: 100%; min-height: 110px; resize: vertical; margin-top: 4px;
+    background: rgba(24,27,36,.6); border: 1px solid var(--border); border-radius: 10px;
+    color: var(--text); font: inherit; font-size: 0.98rem; padding: 13px 16px;
   }
   textarea:focus { outline: none; border-color: var(--accent); }
-  .actions { display: flex; gap: 10px; margin-top: 18px; }
+  .actions { display: flex; gap: 14px; margin-top: 26px; }
   button {
-    flex: 1; padding: 11px 16px; border-radius: 8px; border: none;
-    font: inherit; font-weight: 600; cursor: pointer;
+    flex: 1; padding: 14px 22px; border-radius: 10px; border: none;
+    font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
   }
   .btn-primary { background: var(--accent); color: #fff; }
   .btn-primary:hover { filter: brightness(1.1); }
   .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
-  .thanks { text-align: center; padding: 24px 0; }
-  .thanks h2 { color: var(--accent); margin-bottom: 8px; }
-  .thanks p { color: var(--muted); font-size: 0.9rem; }
-  .meta { margin-top: 20px; font-size: 0.75rem; color: var(--muted); text-align: center; }
-  @media (max-width: 680px) {
-    .card { grid-template-columns: 1fr; gap: 20px; padding: 24px; }
-    .mascot { max-height: 170px; }
+  .thanks { text-align: center; padding: 40px 0; }
+  .thanks h2 { color: var(--accent); margin-bottom: 10px; font-size: 1.6rem; }
+  .thanks p { color: var(--muted); font-size: 1.02rem; }
+  .meta { margin-top: 48px; font-size: 0.82rem; color: var(--muted); text-align: center; }
+  @media (max-width: 980px) {
+    .card { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; align-items: start; }
+    .mascot { max-height: 220px; }
+  }
+  @media (max-width: 560px) {
+    .card { padding: 32px 20px; }
+    .reasons { grid-template-columns: 1fr; }
+    h1 { font-size: 1.5rem; }
   }
   .hidden { display: none; }
 </style>

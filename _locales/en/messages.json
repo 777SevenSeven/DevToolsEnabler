@@ -118,28 +118,28 @@
     "message": "Welcome to DevTools Enabler"
   },
   "obWelcomeSub": {
-    "message": "Restore the browser tools that websites try to block."
+    "message": "Restore the <strong>browser tools</strong> that sites try to block."
   },
   "obStep1T": {
     "message": "Automatic protection"
   },
   "obStep1D": {
-    "message": "When a site blocks F12, right-click, copying or text selection, DevTools Enabler detects it and restores access — no setup needed."
+    "message": "When a site blocks <kbd>F12</kbd>, <strong>right-click</strong>, <strong>copy</strong> or <strong>text selection</strong>, the extension detects it and <strong>restores access</strong> — <em>no setup needed</em>."
   },
   "obStep2T": {
     "message": "You are in control"
   },
   "obStep2D": {
-    "message": "Click the extension icon on any tab to see what was blocked, toggle protection for that site, or adjust settings."
+    "message": "Click the <strong>extension icon</strong> on any tab to see what was blocked and toggle protection for that site."
   },
   "obStep3T": {
     "message": "It does not replace DevTools"
   },
   "obStep3D": {
-    "message": "DevTools Enabler restores access to the browser tools websites try to block — it works alongside the DevTools you already know."
+    "message": "DevTools Enabler restores access to the <strong>tools sites block</strong> — it works <em>alongside</em> the DevTools you already know."
   },
   "obPrivacyNote": {
-    "message": "Protection runs locally in your browser. No data leaves your device — telemetry is off unless you configure a collector."
+    "message": "Protection runs <strong>locally</strong> in your browser. <strong>No data leaves your device</strong> — telemetry stays off unless you configure a collector."
   },
   "obGitHub": {
     "message": "Source code on GitHub"
@@ -174,18 +174,6 @@
   "metricsAsOf": {
     "message": "Global stats as of $1"
   },
-  "reviewTitle": {
-    "message": "Enjoying DevTools Enabler?"
-  },
-  "reviewText": {
-    "message": "A quick review on the store helps other developers find it. It takes less than a minute."
-  },
-  "reviewButton": {
-    "message": "Rate it"
-  },
-  "reviewLater": {
-    "message": "Maybe later"
-  },
   "popupWhatsNew": {
     "message": "What's new"
   },
@@ -207,9 +195,6 @@
   "availableOn": {
     "message": "Available on"
   },
-  "softonicPress": {
-    "message": "Read the Softonic editorial review"
-  },
   "verifiedPublisher": {
     "message": "Verified publisher on Edge Add-ons and Softonic."
   },
@@ -217,13 +202,7 @@
     "message": "Found a bug or have a suggestion?"
   },
   "feedbackText": {
-    "message": "Your feedback helps improve DevTools Enabler. If you encounter a bug or have an idea, please let the developer know!"
-  },
-  "feedbackSub": {
-    "message": "Feedback is welcome, whether it is a bug report, suggestion or general comment."
-  },
-  "feedbackEmail": {
-    "message": "Email feedback"
+    "message": "Found a bug or have a suggestion? Your feedback helps <strong>improve DevTools Enabler</strong>. If you find a bug or have an idea, let the developer know!"
   },
   "feedbackReview": {
     "message": "Leave a review on your extension store"
@@ -232,7 +211,7 @@
     "message": "Help improve DevTools Enabler"
   },
   "consentText": {
-    "message": "Allow anonymous usage stats — event names and counts only, never URLs, sites or content — to help improve the extension. You can change this anytime."
+    "message": "Allow <strong>anonymous usage stats</strong> — event names and counts only, <strong>never URLs, sites or content</strong> — to help improve the extension. You can <strong>change this anytime</strong>."
   },
   "consentYes": {
     "message": "Share anonymous stats"
@@ -240,14 +219,14 @@
   "consentNo": {
     "message": "No thanks"
   },
-  "wuKicker": {
-    "message": "PRODUCT UPDATE"
+  "consentDoneYes": {
+    "message": "Thanks! Anonymous stats are on."
   },
-  "wuTagline": {
-    "message": "More control, more reach — and a community that keeps growing."
+  "consentDoneNo": {
+    "message": "No problem — no stats will be collected."
   },
   "wuReachTitle": {
-    "message": "The product is reaching further"
+    "message": "We're reaching further"
   },
   "wuStatInstalls": {
     "message": "Chrome Web Store downloads"
@@ -260,12 +239,6 @@
   },
   "wuStatStores": {
     "message": "stores & directories"
-  },
-  "wuCountriesTitle": {
-    "message": "Top countries"
-  },
-  "wuPlatformsTitle": {
-    "message": "Platforms"
   },
   "wuSoftonicTitle": {
     "message": "Now on Softonic"
@@ -293,5 +266,38 @@
   },
   "wuCommunityCta": {
     "message": "Join us on Discord"
+  },
+  "wuRateTitle": {
+    "message": "Used the previous version?"
+  },
+  "wuRateText": {
+    "message": "Tap a star — your rating goes <strong>straight to the developer</strong> and shapes the next update."
+  },
+  "skipToContent": {
+    "message": "Skip to content"
+  },
+  "wuRateThanks": {
+    "message": "Thanks! Rating recorded."
+  },
+  "wuRateStore": {
+    "message": "Prefer the store page? Review there →"
+  },
+  "wuCurrentVersion": {
+    "message": "current version"
+  },
+  "feedbackStore": {
+    "message": "Leave a review on the store →"
+  },
+  "rnAdded": {
+    "message": "Added"
+  },
+  "rnFixed": {
+    "message": "Fixed"
+  },
+  "rnChanged": {
+    "message": "Changed"
+  },
+  "rnOther": {
+    "message": "Other"
   }
 }

@@ -118,28 +118,28 @@
     "message": "Добро пожаловать в DevTools Enabler"
   },
   "obWelcomeSub": {
-    "message": "Восстановите инструменты браузера, которые сайты пытаются заблокировать."
+    "message": "Восстановите <strong>инструменты браузера</strong>, которые сайты пытаются заблокировать."
   },
   "obStep1T": {
     "message": "Автоматическая защита"
   },
   "obStep1D": {
-    "message": "Когда сайт блокирует F12, правый клик, копирование или выделение текста, расширение обнаруживает это и восстанавливает доступ — без настройки."
+    "message": "Когда сайт блокирует <kbd>F12</kbd>, <strong>правый клик</strong>, <strong>копирование</strong> или <strong>выделение текста</strong>, расширение распознаёт это и <strong>восстанавливает доступ</strong> — <em>без настройки</em>."
   },
   "obStep2T": {
     "message": "Вы управляете"
   },
   "obStep2D": {
-    "message": "Нажмите на иконку расширения на любой вкладке, чтобы увидеть, что было заблокировано, и включить или отключить защиту для этого сайта."
+    "message": "Нажмите на <strong>иконку расширения</strong> на любой вкладке, чтобы увидеть, что было заблокировано, и включить или выключить защиту сайта."
   },
   "obStep3T": {
     "message": "Не заменяет DevTools"
   },
   "obStep3D": {
-    "message": "DevTools Enabler восстанавливает доступ к инструментам браузера, которые сайты пытаются заблокировать, — он работает вместе с знакомыми вам DevTools."
+    "message": "DevTools Enabler восстанавливает доступ к <strong>инструментам, которые блокируют сайты</strong> — он работает <em>вместе</em> с DevTools, который вы уже знаете."
   },
   "obPrivacyNote": {
-    "message": "Защита работает локально в вашем браузере. С вашего устройства не передаются никакие данные — телеметрия отключена, если вы не настроите сборщик данных."
+    "message": "Защита работает <strong>локально</strong> в вашем браузере. <strong>Никакие данные не покидают устройство</strong> — телеметрия выключена, пока вы не настроите сборщик."
   },
   "obGitHub": {
     "message": "Исходный код на GitHub"
@@ -174,18 +174,6 @@
   "metricsAsOf": {
     "message": "Глобальная статистика по состоянию на $1"
   },
-  "reviewTitle": {
-    "message": "Вам нравится DevTools Enabler?"
-  },
-  "reviewText": {
-    "message": "Краткий отзыв в магазине поможет другим разработчикам найти его. Это займет меньше минуты."
-  },
-  "reviewButton": {
-    "message": "Оцените это"
-  },
-  "reviewLater": {
-    "message": "Может быть позже"
-  },
   "popupWhatsNew": {
     "message": "Что нового"
   },
@@ -207,9 +195,6 @@
   "availableOn": {
     "message": "Доступно в"
   },
-  "softonicPress": {
-    "message": "Читать обзор Softonic"
-  },
   "verifiedPublisher": {
     "message": "Подтверждённый издатель в Edge Add-ons и Softonic."
   },
@@ -217,13 +202,7 @@
     "message": "Нашли ошибку или есть предложение?"
   },
   "feedbackText": {
-    "message": "Ваши отзывы помогают улучшать DevTools Enabler. Если вы нашли ошибку или есть идея — сообщите разработчику!"
-  },
-  "feedbackSub": {
-    "message": "Приветствуются любые отзывы: сообщение об ошибке, предложение или общий комментарий."
-  },
-  "feedbackEmail": {
-    "message": "Отправить отзыв по email"
+    "message": "Нашли ошибку или есть предложение? Ваш отзыв помогает <strong>улучшить DevTools Enabler</strong>. Сообщайте о багах и идеях разработчику."
   },
   "feedbackReview": {
     "message": "Оставить отзыв в магазине"
@@ -232,7 +211,7 @@
     "message": "Помогите улучшить DevTools Enabler"
   },
   "consentText": {
-    "message": "Разрешить анонимную статистику использования — только названия событий и счётчики, без URL, сайтов и контента — чтобы помочь улучшить расширение. Можно изменить в любой момент."
+    "message": "Разрешить <strong>анонимную статистику использования</strong> — только имена событий и счётчики, <strong>никогда URL, сайты или контент</strong> — чтобы помочь улучшить расширение. Вы можете <strong>изменить это в любой момент</strong>."
   },
   "consentYes": {
     "message": "Делиться статистикой"
@@ -240,14 +219,14 @@
   "consentNo": {
     "message": "Нет, спасибо"
   },
-  "wuKicker": {
-    "message": "ОБНОВЛЕНИЕ ПРОДУКТА"
+  "consentDoneYes": {
+    "message": "Thanks! Anonymous stats are on."
   },
-  "wuTagline": {
-    "message": "Больше контроля, больше охват — и растущее сообщество."
+  "consentDoneNo": {
+    "message": "No problem - no stats will be collected."
   },
   "wuReachTitle": {
-    "message": "Продукт охватывает всё больше людей"
+    "message": "We're reaching further"
   },
   "wuStatInstalls": {
     "message": "скачиваний в Chrome Web Store"
@@ -260,12 +239,6 @@
   },
   "wuStatStores": {
     "message": "магазинов и каталогов"
-  },
-  "wuCountriesTitle": {
-    "message": "Основные страны"
-  },
-  "wuPlatformsTitle": {
-    "message": "Платформы"
   },
   "wuSoftonicTitle": {
     "message": "Теперь на Softonic"
@@ -293,5 +266,38 @@
   },
   "wuCommunityCta": {
     "message": "Присоединиться в Discord"
+  },
+  "wuRateTitle": {
+    "message": "Пользовались предыдущей версией?"
+  },
+  "wuRateText": {
+    "message": "Нажмите на звезду — ваша оценка попадает <strong>сразу к разработчику</strong> и влияет на следующее обновление."
+  },
+  "skipToContent": {
+    "message": "Перейти к содержимому"
+  },
+  "wuRateThanks": {
+    "message": "Thanks! Rating recorded."
+  },
+  "wuRateStore": {
+    "message": "Prefer the store page? Review there →"
+  },
+  "wuCurrentVersion": {
+    "message": "текущая версия"
+  },
+  "feedbackStore": {
+    "message": "Leave a review on the store →"
+  },
+  "rnAdded": {
+    "message": "Добавлено"
+  },
+  "rnFixed": {
+    "message": "Исправлено"
+  },
+  "rnChanged": {
+    "message": "Изменено"
+  },
+  "rnOther": {
+    "message": "Прочее"
   }
 }

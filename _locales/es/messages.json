@@ -118,28 +118,28 @@
     "message": "Te damos la bienvenida a DevTools Enabler"
   },
   "obWelcomeSub": {
-    "message": "Restaura las herramientas del navegador que los sitios web intentan bloquear."
+    "message": "Restaura las <strong>herramientas del navegador</strong> que los sitios intentan bloquear."
   },
   "obStep1T": {
     "message": "Protección automática"
   },
   "obStep1D": {
-    "message": "Cuando un sitio bloquea F12, el clic derecho, la copia o la selección de texto, la extensión lo detecta y restaura el acceso, sin configuración."
+    "message": "Cuando un sitio bloquea <kbd>F12</kbd>, el <strong>clic derecho</strong>, la <strong>copia</strong> o la <strong>selección de texto</strong>, la extensión lo detecta y <strong>restaura el acceso</strong> — <em>sin configuración</em>."
   },
   "obStep2T": {
     "message": "Tú tienes el control"
   },
   "obStep2D": {
-    "message": "Haz clic en el icono de la extensión en cualquier pestaña para ver qué se bloqueó, activar o desactivar la protección del sitio."
+    "message": "Haz clic en el <strong>icono de la extensión</strong> en cualquier pestaña para ver qué se bloqueó y activar o desactivar la protección del sitio."
   },
   "obStep3T": {
     "message": "No reemplaza a DevTools"
   },
   "obStep3D": {
-    "message": "DevTools Enabler restaura el acceso a las herramientas del navegador que los sitios intentan bloquear; funciona junto a las DevTools que ya conoces."
+    "message": "DevTools Enabler restaura el acceso a las <strong>herramientas que los sitios bloquean</strong> — funciona <em>junto</em> con el DevTools que ya conoces."
   },
   "obPrivacyNote": {
-    "message": "La protección se ejecuta localmente en su navegador. No salen datos de su dispositivo: la telemetría está desactivada a menos que configure un recopilador."
+    "message": "La protección funciona <strong>localmente</strong> en tu navegador. <strong>Ningún dato sale de tu dispositivo</strong> — la telemetría permanece desactivada salvo que configures un recolector."
   },
   "obGitHub": {
     "message": "Código fuente lanzado en Github"
@@ -174,18 +174,6 @@
   "metricsAsOf": {
     "message": "Estadísticas globales a fecha de $1"
   },
-  "reviewTitle": {
-    "message": "¿Te gusta DevTools Enabler?"
-  },
-  "reviewText": {
-    "message": "Una breve reseña en la tienda ayuda a otros desarrolladores a encontrarla. Tardarás menos de un minuto."
-  },
-  "reviewButton": {
-    "message": "Valóralo"
-  },
-  "reviewLater": {
-    "message": "Quizás más tarde"
-  },
   "popupWhatsNew": {
     "message": "Qué hay de nuevo"
   },
@@ -207,9 +195,6 @@
   "availableOn": {
     "message": "Disponible en"
   },
-  "softonicPress": {
-    "message": "Lee el análisis editorial de Softonic"
-  },
   "verifiedPublisher": {
     "message": "Editor verificado en Edge Add-ons y Softonic."
   },
@@ -217,13 +202,7 @@
     "message": "¿Encontraste un error o tienes una sugerencia?"
   },
   "feedbackText": {
-    "message": "Tus comentarios ayudan a mejorar DevTools Enabler. Si encuentras un error o tienes una idea, ¡avisa al desarrollador!"
-  },
-  "feedbackSub": {
-    "message": "Agradecemos cualquier comentario: informe de error, sugerencia o comentario general."
-  },
-  "feedbackEmail": {
-    "message": "Enviar feedback por correo"
+    "message": "¿Encontraste un error o tienes una sugerencia? Tus comentarios ayudan a <strong>mejorar DevTools Enabler</strong>. Si encuentras un error o tienes una idea, avisa al desarrollador."
   },
   "feedbackReview": {
     "message": "Dejar una reseña en tu tienda"
@@ -232,7 +211,7 @@
     "message": "Ayuda a mejorar DevTools Enabler"
   },
   "consentText": {
-    "message": "Permite estadísticas anónimas de uso — solo nombres de eventos y recuentos, nunca URLs, sitios ni contenido — para ayudar a mejorar la extensión. Puedes cambiarlo cuando quieras."
+    "message": "Permitir <strong>estadísticas anónimas de uso</strong> — solo nombres de eventos y recuentos, <strong>nunca URLs, sitios ni contenido</strong> — para ayudar a mejorar la extensión. Puedes <strong>cambiarlo cuando quieras</strong>."
   },
   "consentYes": {
     "message": "Compartir estadísticas"
@@ -240,14 +219,14 @@
   "consentNo": {
     "message": "Ahora no"
   },
-  "wuKicker": {
-    "message": "ACTUALIZACIÓN DEL PRODUCTO"
+  "consentDoneYes": {
+    "message": "¡Gracias! Estadísticas anónimas activadas."
   },
-  "wuTagline": {
-    "message": "Más control, más alcance — y una comunidad que no deja de crecer."
+  "consentDoneNo": {
+    "message": "Sin problema — no se recopilarán estadísticas."
   },
   "wuReachTitle": {
-    "message": "El producto está llegando más lejos"
+    "message": "Llegamos más lejos"
   },
   "wuStatInstalls": {
     "message": "descargas en Chrome Web Store"
@@ -260,12 +239,6 @@
   },
   "wuStatStores": {
     "message": "tiendas y directorios"
-  },
-  "wuCountriesTitle": {
-    "message": "Principales países"
-  },
-  "wuPlatformsTitle": {
-    "message": "Plataformas"
   },
   "wuSoftonicTitle": {
     "message": "Ahora en Softonic"
@@ -293,5 +266,38 @@
   },
   "wuCommunityCta": {
     "message": "Únete en Discord"
+  },
+  "wuRateTitle": {
+    "message": "¿Usaste la versión anterior?"
+  },
+  "wuRateText": {
+    "message": "Toca una estrella — tu valoración va <strong>directa al desarrollador</strong> y marca la próxima actualización."
+  },
+  "skipToContent": {
+    "message": "Ir al contenido"
+  },
+  "wuRateThanks": {
+    "message": "¡Gracias! Valoración registrada."
+  },
+  "wuRateStore": {
+    "message": "¿Prefieres la página de la tienda? Opina allí →"
+  },
+  "wuCurrentVersion": {
+    "message": "versión actual"
+  },
+  "feedbackStore": {
+    "message": "Valorar en la tienda →"
+  },
+  "rnAdded": {
+    "message": "Añadido"
+  },
+  "rnFixed": {
+    "message": "Corregido"
+  },
+  "rnChanged": {
+    "message": "Cambiado"
+  },
+  "rnOther": {
+    "message": "Otros"
   }
 }

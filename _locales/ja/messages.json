@@ -118,28 +118,28 @@
     "message": "DevTools Enablerへようこそ"
   },
   "obWelcomeSub": {
-    "message": "ウェブサイトがブロックしようとするブラウザツールを復元します。"
+    "message": "Restore the <strong>browser tools</strong> that sites try to block."
   },
   "obStep1T": {
     "message": "自動保護"
   },
   "obStep1D": {
-    "message": "サイトがF12、右クリック、コピー、テキスト選択をブロックすると、拡張機能が検出してアクセスを復元します。設定は不要です。"
+    "message": "When a site blocks <kbd>F12</kbd>, <strong>right-click</strong>, <strong>copy</strong> or <strong>text selection</strong>, the extension detects it and <strong>restores access</strong> — <em>no setup needed</em>."
   },
   "obStep2T": {
     "message": "コントロールはあなたに"
   },
   "obStep2D": {
-    "message": "任意のタブで拡張機能アイコンをクリックすると、ブロックされた内容の確認や、そのサイトの保護のオン/オフができます。"
+    "message": "Click the <strong>extension icon</strong> on any tab to see what was blocked and toggle protection for that site."
   },
   "obStep3T": {
     "message": "DevToolsの代替ではありません"
   },
   "obStep3D": {
-    "message": "DevTools Enablerはサイトがブロックしようとするブラウザツールへのアクセスを復元します。おなじみのDevToolsと併用できます。"
+    "message": "DevTools Enabler restores access to the <strong>tools sites block</strong> — it works <em>alongside</em> the DevTools you already know."
   },
   "obPrivacyNote": {
-    "message": "保護はブラウザ内でローカルに実行されます。データはデバイスから送信されません。コレクターを設定しない限り、テレメトリはオフになっています。"
+    "message": "Protection runs <strong>locally</strong> in your browser. <strong>No data leaves your device</strong> — telemetry stays off unless you configure a collector."
   },
   "obGitHub": {
     "message": "GitHubのソースコード"
@@ -174,18 +174,6 @@
   "metricsAsOf": {
     "message": "$1時点のグローバル統計"
   },
-  "reviewTitle": {
-    "message": "DevTools Enablerをお楽しみいただいていますか？"
-  },
-  "reviewText": {
-    "message": "ストアに簡単なレビューを投稿すると、他の開発者がストアを見つけやすくなります。1分もかかりません。"
-  },
-  "reviewButton": {
-    "message": "評価する"
-  },
-  "reviewLater": {
-    "message": "後で"
-  },
   "popupWhatsNew": {
     "message": "▼更新情報"
   },
@@ -207,9 +195,6 @@
   "availableOn": {
     "message": "対応ストア"
   },
-  "softonicPress": {
-    "message": "Softonicの編集部レビューを読む"
-  },
   "verifiedPublisher": {
     "message": "Edge Add-onsとSoftonicで認証済みパブリッシャー。"
   },
@@ -217,13 +202,7 @@
     "message": "バグやご提案はありますか？"
   },
   "feedbackText": {
-    "message": "フィードバックはDevTools Enablerの改善に役立ちます。バグやアイデアがあれば開発者にお知らせください！"
-  },
-  "feedbackSub": {
-    "message": "バグ報告・提案・一般的なコメント、どんなフィードバックも歓迎します。"
-  },
-  "feedbackEmail": {
-    "message": "メールでフィードバック"
+    "message": "Found a bug or have a suggestion? Your feedback helps <strong>improve DevTools Enabler</strong>. If you find a bug or have an idea, let the developer know!"
   },
   "feedbackReview": {
     "message": "ストアでレビューを書く"
@@ -232,7 +211,7 @@
     "message": "DevTools Enablerの改善にご協力ください"
   },
   "consentText": {
-    "message": "匿名の使用統計（イベント名と回数のみ。URL・サイト・コンテンツは一切含みません）の共有を許可しますか？拡張機能の改善に役立ちます。いつでも変更できます。"
+    "message": "Allow <strong>anonymous usage stats</strong> — event names and counts only, <strong>never URLs, sites or content</strong> — to help improve the extension. You can <strong>change this anytime</strong>."
   },
   "consentYes": {
     "message": "統計を共有する"
@@ -240,14 +219,14 @@
   "consentNo": {
     "message": "今はしない"
   },
-  "wuKicker": {
-    "message": "PRODUCT UPDATE"
+  "consentDoneYes": {
+    "message": "Thanks! Anonymous stats are on."
   },
-  "wuTagline": {
-    "message": "More control, more reach — and a community that keeps growing."
+  "consentDoneNo": {
+    "message": "No problem - no stats will be collected."
   },
   "wuReachTitle": {
-    "message": "The product is reaching further"
+    "message": "We're reaching further"
   },
   "wuStatInstalls": {
     "message": "Chrome Web Store downloads"
@@ -260,12 +239,6 @@
   },
   "wuStatStores": {
     "message": "stores & directories"
-  },
-  "wuCountriesTitle": {
-    "message": "Top countries"
-  },
-  "wuPlatformsTitle": {
-    "message": "Platforms"
   },
   "wuSoftonicTitle": {
     "message": "Now on Softonic"
@@ -293,5 +266,38 @@
   },
   "wuCommunityCta": {
     "message": "Join us on Discord"
+  },
+  "wuRateTitle": {
+    "message": "Used the previous version?"
+  },
+  "wuRateText": {
+    "message": "Tap a star — your rating goes <strong>straight to the developer</strong> and shapes the next update."
+  },
+  "skipToContent": {
+    "message": "Skip to content"
+  },
+  "wuRateThanks": {
+    "message": "Thanks! Rating recorded."
+  },
+  "wuRateStore": {
+    "message": "Prefer the store page? Review there →"
+  },
+  "wuCurrentVersion": {
+    "message": "current version"
+  },
+  "feedbackStore": {
+    "message": "Leave a review on the store →"
+  },
+  "rnAdded": {
+    "message": "Added"
+  },
+  "rnFixed": {
+    "message": "Fixed"
+  },
+  "rnChanged": {
+    "message": "Changed"
+  },
+  "rnOther": {
+    "message": "Other"
   }
 }

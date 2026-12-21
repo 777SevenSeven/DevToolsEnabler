@@ -1,17 +1,20 @@
 // =========================================================================
 // TELEMETRY — privacy-first, opt-in via configurable endpoint
 // =========================================================================
-// Events are queued locally and only transmitted if the user (or build
-// config) sets `telemetryEndpoint` in storage.local. No URLs, hostnames,
-// page content or persistent user identifiers are ever sent — only an
-// anonymous random ID created on first flush.
+// Events are queued locally and only transmitted if the user grants consent.
+// Destination defaults to the built-in GA4 Measurement Protocol endpoint;
+// a custom `telemetryEndpoint` in storage.local overrides it. No URLs,
+// hostnames, page content or persistent user identifiers are ever sent —
+// only an anonymous random ID created on first flush.
 const TELEMETRY_MAX_QUEUE = 100;
 const TELEMETRY_FLUSH_AT = 10;
 
-// GA4 endpoint — measurement ID is public by design (same as any website's
-// gtag snippet); no api_secret is embedded or required for /g/collect hits.
-const GA4_MEASUREMENT_ID = 'G-7Q5S6HEQ46';
-const GA4_COLLECT_URL = 'https://www.google-analytics.com/g/collect';
+// GA4 Measurement Protocol — built-in default so real installs report without
+// any user config. The api_secret is visible in source by necessity (extension
+// pages can't run gtag.js under MV3 CSP); it only permits event spam, never
+// data access. Rotate it in GA4 if abused. A custom `telemetryEndpoint` in
+// storage.local overrides this entirely.
+const GA4_MP_URL = 'https://www.google-analytics.com/mp/collect?measurement_id=G-7Q5S6HEQ46&api_secret=-aOelbE1TiKV3kVJRdlVsw';
 
 let _telemetry = { endpoint: null, provider: null, consent: false, id: null, queue: [], unblockPending: 0 };
 
@@ -19,19 +22,20 @@ async function telemetryInit() {
   const data = await chrome.storage.local.get(['telemetryEndpoint', 'telemetryId', 'telemetryQueue', 'telemetryConsent']);
   _telemetry.consent = data.telemetryConsent === true;
   _telemetry.id = data.telemetryId || null;
+  // Migrate legacy UUID ids — GA4 drops hits whose cid isn't "<digits>.<digits>".
+  if (_telemetry.id && !/^\d+\.\d+$/.test(_telemetry.id)) {
+    _telemetry.id = null;
+    await chrome.storage.local.remove('telemetryId');
+  }
   _telemetry.queue = Array.isArray(data.telemetryQueue) ? data.telemetryQueue.slice(-TELEMETRY_MAX_QUEUE) : [];
   _telemetry.unblockPending = 0;
 
   if (typeof data.telemetryEndpoint === 'string' && data.telemetryEndpoint) {
     _telemetry.endpoint = data.telemetryEndpoint;
-    _telemetry.provider = 'generic';
-  } else if (GA4_MEASUREMENT_ID) {
-    _telemetry.endpoint = GA4_COLLECT_URL;
-    _telemetry.provider = 'ga4';
   } else {
-    _telemetry.endpoint = null;
-    _telemetry.provider = null;
+    _telemetry.endpoint = GA4_MP_URL;
   }
+  _telemetry.provider = _telemetry.endpoint ? 'generic' : null;
 }
 
 function telemetryBaseProps() {
@@ -49,7 +53,8 @@ async function telemetryTrack(event, extraProps) {
   // grants consent AND an endpoint/provider is configured. Pre-consent events
   // (e.g. extension_installed) flush once consent is given.
   if (!_telemetry.id) {
-    _telemetry.id = crypto.randomUUID();
+    // GA4 client_id format: "<digits>.<digits>" — bare UUIDs are silently dropped.
+    _telemetry.id = `${Date.now()}.${Math.floor(Math.random() * 1e10)}`;
     await chrome.storage.local.set({ telemetryId: _telemetry.id });
   }
   _telemetry.queue.push({
@@ -65,6 +70,31 @@ async function telemetryTrack(event, extraProps) {
 }
 
 async function telemetrySendGeneric(endpoint, id, events) {
+  // GA4 Measurement Protocol: /mp/collect?measurement_id=...&api_secret=...
+  if (endpoint.includes('/mp/collect')) {
+    const body = {
+      client_id: id,
+      events: events.map(ev => {
+        const p = ev.p || {};
+        const params = {
+          version: String(p.v || ''),
+          browser: String(p.b || ''),
+          locale: String(p.l || '')
+        };
+        if (typeof p.n === 'number') params.rating = p.n;
+        if (typeof p.s === 'string' && p.s) params.detail = p.s;
+        const out = { name: String(ev.e).replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 40) || 'event', params };
+        if (typeof ev.t === 'number') out.timestamp_micros = ev.t * 1000;
+        return out;
+      })
+    };
+    await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    return;
+  }
   await fetch(endpoint, {
     method: 'POST',
     mode: 'no-cors',
@@ -73,46 +103,10 @@ async function telemetrySendGeneric(endpoint, id, events) {
   });
 }
 
-// GA4 /g/collect client hit — one request per event, anonymous cid, no URLs.
-async function telemetrySendGa4(id, ev) {
-  const p = ev.p || {};
-  const params = new URLSearchParams({
-    v: '2',
-    tid: GA4_MEASUREMENT_ID,
-    cid: id,
-    en: String(ev.e).replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 40) || 'event',
-    ep_v: String(p.v || ''),
-    ep_b: String(p.b || ''),
-    ep_l: String(p.l || '')
-  });
-  if (typeof p.n === 'number') params.set('ep_n', String(p.n));
-  await fetch(GA4_COLLECT_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-    body: params.toString()
-  });
-}
-
 async function telemetryFlush() {
   if (!_telemetry.endpoint || !_telemetry.consent || !_telemetry.queue.length) return;
   const batch = _telemetry.queue.splice(0, _telemetry.queue.length);
   await chrome.storage.local.set({ telemetryQueue: _telemetry.queue });
-
-  if (_telemetry.provider === 'ga4') {
-    const failed = [];
-    for (const ev of batch) {
-      try {
-        await telemetrySendGa4(_telemetry.id, ev);
-      } catch (e) {
-        failed.push(ev);
-      }
-    }
-    if (failed.length) {
-      _telemetry.queue = failed.concat(_telemetry.queue).slice(-TELEMETRY_MAX_QUEUE);
-      await chrome.storage.local.set({ telemetryQueue: _telemetry.queue });
-    }
-    return;
-  }
 
   try {
     await telemetrySendGeneric(_telemetry.endpoint, _telemetry.id, batch);
@@ -480,9 +474,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message.action === "TRACK_EVENT") {
     const event = typeof message.event === 'string' ? message.event.slice(0, 50) : '';
-    const allowed = ['onboarding_shown', 'onboarding_completed', 'whats_new_viewed', 'review_cta_shown', 'review_cta_clicked', 'page_dismissed'];
+    const allowed = ['onboarding_shown', 'onboarding_completed', 'whats_new_viewed', 'review_cta_shown', 'review_cta_clicked', 'page_dismissed', 'telemetry_consent_granted', 'telemetry_consent_declined', 'prev_version_rating', 'store_chip_clicked', 'creator_link_clicked'];
     if (allowed.includes(event)) {
-      telemetryTrack(event).then(() => telemetryFlush());
+      // Whitelisted props only: n = numeric (rating), s = short string
+      // (store/channel). Anything else is dropped before queuing.
+      const props = {};
+      if (message.props && typeof message.props === 'object') {
+        if (typeof message.props.n === 'number') props.n = Math.min(5, Math.max(1, Math.round(message.props.n)));
+        if (typeof message.props.s === 'string') props.s = message.props.s.slice(0, 24);
+      }
+      telemetryTrack(event, Object.keys(props).length ? props : undefined).then(() => telemetryFlush());
     }
     sendResponse({ success: true });
     return;
