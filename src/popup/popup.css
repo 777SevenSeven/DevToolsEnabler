@@ -207,6 +207,15 @@ body {
 
 .stats-reset:hover { color: var(--text); border-color: var(--bg-btn-hover); }
 
+.detected-hosts {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
 .log-container {
   margin-top: 4px;
 }

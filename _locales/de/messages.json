@@ -26,6 +26,9 @@
   "popupToggleAria": {
     "message": "Schutz für Entwicklertools auf dieser Website ein- oder ausschalten"
   },
+  "popupDetectedSites": {
+    "message": "$1 Website(s) erkannt, die Entwicklertools blockieren"
+  },
   "popupLogTitle": {
     "message": "Letzte Versuche:"
   },

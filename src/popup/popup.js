@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     sendMessage({ action: "GET_STATE", tabId: currentTabId, hostname: currentHostname }, (state) => {
       if (!state) return;
       currentEnabled = !!state.enabled;
-      updateUI(state.enabled, state.logs, state.extreme, state.stats);
+      updateUI(state.enabled, state.logs, state.extreme, state.stats, false, state.detected);
     });
 
     toggleBtn.addEventListener('click', () => {
@@ -161,7 +161,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     return eventName;
   }
 
-  function updateUI(isEnabled, logs, extreme, stats, showRefreshWarning = false) {
+  const detectedRow = document.getElementById('detected-row');
+  const detectedText = document.getElementById('detected-text');
+  const detectedHosts = document.getElementById('detected-hosts');
+
+  function renderDetected(detected) {
+    if (!detected || !detected.count) { detectedRow.hidden = true; return; }
+    detectedRow.hidden = false;
+    detectedText.textContent = chrome.i18n.getMessage('popupDetectedSites', [String(detected.count)]);
+    const hosts = detected.hosts || [];
+    const shown = hosts.slice(0, 5).join(' · ');
+    const extra = hosts.length > 5 ? ` +${hosts.length - 5}` : '';
+    detectedHosts.textContent = shown + extra;
+    detectedHosts.title = hosts.join('\n');
+  }
+
+  function updateUI(isEnabled, logs, extreme, stats, showRefreshWarning = false, detected) {
     const statusWarn = document.getElementById('status-warn');
     if (statusWarn) statusWarn.remove();
 
@@ -195,6 +210,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     extremeToggle.checked = !!extreme;
 
     renderStats(stats);
+    if (detected !== undefined) renderDetected(detected);
 
     // A seção de log só aparece quando existem bloqueios registrados
     const logContainer = document.querySelector('.log-container');

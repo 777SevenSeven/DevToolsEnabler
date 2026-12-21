@@ -26,6 +26,9 @@
   "popupToggleAria": {
     "message": "Activer ou désactiver la protection des outils de développement sur ce site"
   },
+  "popupDetectedSites": {
+    "message": "$1 site(s) détecté(s) qui bloquent les outils de développement"
+  },
   "popupLogTitle": {
     "message": "Tentatives récentes :"
   },

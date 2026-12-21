@@ -26,6 +26,9 @@
   "popupToggleAria": {
     "message": "इस साइट के लिए डेवलपर टूल सुरक्षा चालू या बंद करें"
   },
+  "popupDetectedSites": {
+    "message": "$1 साइट(ें) मिलीं जो डेवलपर टूल ब्लॉक करती हैं"
+  },
   "popupLogTitle": {
     "message": "हाल के प्रयास:"
   },
