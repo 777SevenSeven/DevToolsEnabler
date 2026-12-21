@@ -178,10 +178,13 @@
     "message": "Novidades"
   },
   "popupTelemetryLabel": {
-    "message": "Estatísticas anônimas de uso"
+    "message": "Estatísticas"
   },
   "popupTelemetryNote": {
     "message": "desligadas por padrão - só nomes de eventos"
+  },
+  "popupTelemetryDismiss": {
+    "message": "Dispensar"
   },
   "popupPrivacyLink": {
     "message": "Política de privacidade"

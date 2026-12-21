@@ -178,10 +178,13 @@
     "message": "क्या नया है?"
   },
   "popupTelemetryLabel": {
-    "message": "गुमनाम उपयोग आंकड़े"
+    "message": "आंकड़े"
   },
   "popupTelemetryNote": {
     "message": "डिफ़ॉल्ट रूप से बंद - केवल इवेंट नाम"
+  },
+  "popupTelemetryDismiss": {
+    "message": "छिपाएं"
   },
   "popupPrivacyLink": {
     "message": "गोपनीयता नीति"

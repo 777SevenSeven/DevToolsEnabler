@@ -260,10 +260,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   const data = await chrome.storage.local.get(['onboardingCompleted', 'lastSeenVersion', 'blockStats', 'reviewCtaDismissed', 'telemetryConsent', 'prevVersionRating']);
   const firstRun = !data.onboardingCompleted;
 
-  // Telemetry consent — shown until the user decides, in BOTH modes.
-  // (onboardingCompleted is marked on every load, so gating on firstRun
-  // would permanently hide the prompt from anyone who closed the tab early.)
-  if (data.telemetryConsent === undefined) {
+  // Telemetry consent — shown until stats are ON, in BOTH modes. This page is
+  // also the re-enable surface: users who dismissed the popup prompt or said
+  // "no" get asked again here on the next visit/update.
+  if (data.telemetryConsent !== true) {
     $('consent-section').hidden = false;
     const consentDone = (granted) => {
       const box = $('consent-section');

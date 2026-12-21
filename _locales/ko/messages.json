@@ -178,10 +178,13 @@
     "message": "새로운 소식"
   },
   "popupTelemetryLabel": {
-    "message": "익명 사용 통계"
+    "message": "통계"
   },
   "popupTelemetryNote": {
     "message": "기본 비활성화 - 이벤트 이름만"
+  },
+  "popupTelemetryDismiss": {
+    "message": "숨기기"
   },
   "popupPrivacyLink": {
     "message": "개인정보 처리방침"

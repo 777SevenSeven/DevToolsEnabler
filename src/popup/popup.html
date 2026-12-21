@@ -39,13 +39,12 @@
       <button id="stats-reset" class="stats-reset" data-i18n="statsReset">Reset</button>
     </div>
 
-    <div class="privacy-row">
+    <div id="privacy-row" class="privacy-row" hidden>
       <label class="privacy-label">
         <input type="checkbox" id="telemetry-toggle">
-        <span data-i18n="popupTelemetryLabel">Anonymous usage stats</span>
+        <span data-i18n="popupTelemetryLabel">Stats</span>
       </label>
-      <span class="privacy-note" data-i18n="popupTelemetryNote">off by default · event names only</span>
-      <a id="privacy-link" class="privacy-link" href="https://777sevenseven.github.io/DevToolsEnabler/privacy/" target="_blank" rel="noopener noreferrer" data-i18n="popupPrivacyLink">Privacy policy</a>
+      <button id="telemetry-dismiss" class="privacy-dismiss" type="button" aria-label="Dismiss" data-i18n-aria="popupTelemetryDismiss">×</button>
     </div>
 
     <footer class="popup-footer">

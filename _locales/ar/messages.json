@@ -178,10 +178,13 @@
     "message": "ما الجديد؟"
   },
   "popupTelemetryLabel": {
-    "message": "إحصاءات استخدام مجهولة"
+    "message": "إحصاءات"
   },
   "popupTelemetryNote": {
     "message": "معطلة افتراضيًا - أسماء الأحداث فقط"
+  },
+  "popupTelemetryDismiss": {
+    "message": "إخفاء"
   },
   "popupPrivacyLink": {
     "message": "سياسة الخصوصية"
