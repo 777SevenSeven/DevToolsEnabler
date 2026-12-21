@@ -49,7 +49,7 @@ checks:
     evidence: "MP payload verified live: client_id digits.digits, events[{name,params{version,browser,locale,rating,detail},timestamp_micros}]; zero URLs/hostnames/content; consent gate verified — endpoint alone sends nothing (e2e proves posts.length===0 pre-consent)"
   functional_qa:
     status: "PASS"
-    evidence: "Browser-Extension-QA 2026-12-21: devtools-enabler.spec.js 10/10 × chromium+firefox+edge = 30/30; auto-mode.spec.js 24/24 ×3 browsers; onboarding-check.cjs green (rate widget, header chips, zero console errors); telemetry-check.cjs green (real /mp/collect hits); mp-check.mjs green"
+    evidence: "Browser-Extension-QA 2026-12-21: devtools-enabler.spec.js 10/10 × chromium+firefox+edge = 30/30; auto-mode.spec.js 24/24 ×3 browsers; onboarding-check.cjs green; telemetry-check.cjs green; mp-check.mjs green; popup-privacy-check.mjs green (toggle reflects/writes consent, privacy page renders 10 sections)"
   regression:
     status: "PASS"
     evidence: "30/30 lifecycle + 24/24 auto-mode on all 3 channels after delta; stale dormancy assertions updated to consent-gate contract (documented, privacy assertions preserved)"
@@ -76,7 +76,7 @@ checks:
     evidence: "listings + data-safety forms predate telemetry — MUST be updated (see check 14); what's-new copy may mention rating widget/lifecycle improvements"
   privacy_disclosure:
     status: "FAIL"
-    evidence: "privacy policy + CWS/Edge/AMO data-safety forms still declare 'no data collection' — FALSE once this ships with built-in MP telemetry (opt-in, but still collection). CRITICAL check → blocks submission"
+    evidence: "privacy policy page drafted at docs/privacy/index.html (EN/PT/ES, LGPD-aware) + popup consent-revocation toggle shipped (LGPD art. 8 §5) — BUT: (a) GitHub Pages must be enabled for /DevToolsEnabler/privacy/ URL to resolve, (b) CWS/Edge/AMO data-safety forms still declare 'no data collection' — FALSE once this ships. CRITICAL check → blocks submission"
   release_freeze:
     status: "PASS"
     evidence: "no freeze declared; branch log shows only feature work since v8.8.0 submission"

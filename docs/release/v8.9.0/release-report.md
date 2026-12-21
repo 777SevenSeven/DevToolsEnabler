@@ -19,12 +19,21 @@
 
 ## Blocking condition (check 14 — CRITICAL)
 
-Privacy policy and all three store data-safety forms still declare **"no data collection"** — false once built-in MP telemetry ships (even opt-in). Owner: André. Required before submission:
+Privacy policy page exists (`docs/privacy/index.html`, EN/PT/ES) and the popup now has a consent-revocation toggle (LGPD art. 8 §5). Still blocking submission:
 
-1. Update privacy policy (GitHub Pages / linked URL) — disclose anonymous event names + counts, opt-in consent, GA4 as processor
-2. CWS data-safety form → declare analytics collection (event names/counts, no PII, no URLs)
-3. Edge + AMO equivalents
+1. **Enable GitHub Pages** on `777SevenSeven/DevToolsEnabler` (`/docs` → main) so `https://777sevenseven.github.io/DevToolsEnabler/privacy/` resolves — the popup links there
+2. Point store privacy-policy URLs at that page (CWS privacy tab, AMO, Edge)
+3. **Data-safety forms** on all three stores → declare analytics collection (draft copy below)
 4. Optionally register GA4 custom dimensions (`version`, `browser`, `locale`, `rating`, `detail`)
+
+### Data-safety draft (for store forms)
+
+- **Data collected**: Analytics — event names and counts (install, page views, rating, link clicks), app version, browser type, UI language, anonymous random client ID, timestamps
+- **Purpose**: Product improvement (feature usage, localization quality)
+- **Linked to user**: No — anonymous, unlinkable by design
+- **Shared with third parties**: Google Analytics 4 (Google LLC, USA) — Measurement Protocol
+- **Consent**: Off by default; explicit opt-in during onboarding; revocable anytime in popup
+- **No collection of**: URLs, browsing history, page content, personal info, cookies
 
 ## Rollback
 
