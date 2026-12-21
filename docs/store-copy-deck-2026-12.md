@@ -1,6 +1,6 @@
 # Store Copy Deck — DevToolsEnabler — 2026-12-13
 
-> ⚠️ **SUPERSEDED (privacy sections)** — the "no data collection / no telemetry" claims below are stale as of 2026-12-21 (anonymous aggregate counters now ship). Use `store-disclosure-update-2026-12-21.md` for all privacy/disclosure copy. Everything else in this deck still applies.
+> ⚠️ **PRIVACY SECTIONS UPDATED 2026-12-21** — descriptions now declare anonymous aggregate counters (not "no data collection") and document auto-mode + managed sites. For data-safety form answers use `store-disclosure-update-2026-12-21.md`.
 
 **Skill:** `/store-optimization` · **Inputs:** `multilingual-seo-ptBR-2026-12.md` + `discoverability-review.md` (EN golden phrases)
 **Status:** DRAFT — awaiting owner approval before `/distribution-automation` entry. Verify character limits in each dashboard before publishing (limits noted are conservative approximations).
@@ -16,9 +16,9 @@ DevTools Enabler: Unblock F12 & Inspect Element
 
 **Summary** (≤132):
 ```
-Inspect element not working? Restore F12, right-click and DevTools on sites that block them — per tab, private, no data collection.
+Inspect element not working? Auto-detects sites that block F12, right-click & DevTools — restores them per site. Private, open source.
 ```
-*(124 chars)*
+*(126 chars)*
 
 **Description** (structure: problem → solution → features → permissions → privacy):
 ```markdown
@@ -37,13 +37,15 @@ DevTools Enabler restores them — per tab, with one click.
 
 ## How it works
 
-Click the extension icon on any tab → protections activate (the tab reloads once). Click again → the site behaves normally. Nothing runs in the background until you enable it.
+A lightweight observer passively detects pages that block developer tools. **Auto-protect** (on by default) activates protection automatically — no click needed. Prefer manual control? Toggle it off in the popup.
 
-Manifest V3 · ~12 KB · permissions: scripting, activeTab, storage — the minimum needed for per-tab injection.
+Per-site control lives in **Managed sites**: enable or remove protection per domain, plus an Extreme mode for stubborn sites. The popup also shows how many sites were detected blocking DevTools while protection stayed off.
+
+Manifest V3 · ~12 KB · permissions: scripting, activeTab, storage + host access — the minimum needed to detect restrictive pages and inject per-site protection.
 
 ## Privacy
 
-Local-first. No browsing data collected, no accounts, no telemetry. Works on Chrome, Edge and Firefox.
+Local-first. No accounts, no browsing data, no URLs or identifiers collected. Only anonymous aggregate counters (installs, protections delivered, rating) are sent — no consent needed, nothing linkable to you. Full policy: https://777sevenseven.github.io/DevToolsEnabler/privacy/
 
 [Source code on GitHub](https://github.com/777SevenSeven/DevToolsEnabler)
 ```
@@ -57,7 +59,7 @@ DevTools Enabler: Ative F12 e Inspecionar Elemento
 
 **Summary** (≤132):
 ```
-Não consegue inspecionar elemento? Restaure F12, clique direito e DevTools em sites que bloqueiam — por aba, privado, sem coleta de dados.
+Não consegue inspecionar elemento? Detecta sites que bloqueiam F12, clique direito e DevTools — restaura por site. Privado, open source.
 ```
 *(~127 chars)*
 
@@ -78,13 +80,15 @@ O DevTools Enabler restaura tudo — por aba, com um clique.
 
 ## Como funciona
 
-Clique no ícone da extensão em qualquer aba → as proteções ativam (a aba recarrega uma vez). Clique de novo → o site volta ao normal. Nada roda em segundo plano até você ativar.
+Um observer leve detecta passivamente páginas que bloqueiam ferramentas de desenvolvedor. O **Auto-protect** (ligado por padrão) ativa a proteção automaticamente — sem clique. Prefere controle manual? Desative no popup.
 
-Manifest V3 · ~12 KB · permissões: scripting, activeTab, storage — o mínimo para injeção por aba.
+O controle por site fica em **Sites gerenciados**: ative ou remova a proteção por domínio, além do modo Extreme para sites difíceis. O popup também mostra quantos sites foram detectados bloqueando DevTools com a proteção desligada.
+
+Manifest V3 · ~12 KB · permissões: scripting, activeTab, storage + acesso a hosts — o mínimo para detectar páginas restritivas e injetar proteção por site.
 
 ## Privacidade
 
-Local-first. Nenhum dado de navegação coletado, sem contas, sem telemetria. Funciona no Chrome, Edge e Firefox.
+Local-first. Sem contas, sem dados de navegação, sem URLs ou identificadores coletados. Apenas contadores anônimos agregados (instalações, proteções entregues, avaliações) são enviados — sem consentimento necessário, nada vinculado a você. Política completa: https://777sevenseven.github.io/DevToolsEnabler/privacy/
 
 [Código-fonte no GitHub](https://github.com/777SevenSeven/DevToolsEnabler)
 ```
@@ -106,9 +110,9 @@ Same descriptions. **Tags:** `devtools`, `f12`, `inspect element`, `developer to
 ## Compliance checklist
 
 - [ ] No keyword stuffing — each term appears where it truthfully describes function
-- [ ] Permissions justified in description (`debugger` explained)
-- [ ] No misleading claims — "per tab", "no data collection" are accurate
-- [ ] Version parity: store still shows old version, repo is v8.6 — **publish current package first**
+- [ ] Permissions justified in description (`<all_urls>` host access explained: passive detection + per-site injection)
+- [ ] No misleading claims — "auto-protect", "per site", "anonymous counters" are accurate
+- [ ] Version parity: stores show v8.8.0 max — **publish v8.9.0 package first**
 - [ ] Screenshots current and captioned
 - [ ] pt-BR reviewed by native speaker (owner) before publish
 - [ ] GitHub link live and matching store version
