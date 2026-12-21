@@ -244,47 +244,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // LGPD: telemetry consent must be revocable as easily as it was granted.
-  // The row is a discreet opt-in prompt — × dismisses it (persisted), and the
-  // what's-new/onboarding page is where the user re-enables it later. When
-  // stats ARE active the row stays visible and × is hidden: the off-switch
-  // for active collection can't be dismissible.
-  const privacyRow = document.getElementById('privacy-row');
-  const telemetryToggle = document.getElementById('telemetry-toggle');
-  const telemetryDismiss = document.getElementById('telemetry-dismiss');
-  if (privacyRow && telemetryToggle) {
-    chrome.storage.local.get(['telemetryConsent', 'telemetryRowDismissed'], (d) => {
-      const consent = d.telemetryConsent === true;
-      telemetryToggle.checked = consent;
-      const dismissible = !consent;
-      if (telemetryDismiss) telemetryDismiss.hidden = !dismissible;
-      privacyRow.hidden = !!d.telemetryRowDismissed && !consent;
-    });
-    telemetryToggle.addEventListener('change', () => {
-      const granted = telemetryToggle.checked;
-      // × only exists while stats are OFF — granting makes the row a control
-      // (revoke path), revoking makes it a dismissible prompt again
-      if (telemetryDismiss) telemetryDismiss.hidden = granted;
-      if (granted) privacyRow.hidden = false;
-      chrome.storage.local.set({ telemetryConsent: granted }, () => {
-        if (granted) chrome.storage.local.set({ telemetryRowDismissed: false });
-        try {
-          const p = chrome.runtime.sendMessage({
-            action: 'TRACK_EVENT',
-            event: granted ? 'telemetry_consent_granted' : 'telemetry_consent_declined'
-          });
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        } catch (e) {}
-      });
-    });
-    if (telemetryDismiss) {
-      telemetryDismiss.addEventListener('click', () => {
-        privacyRow.hidden = true;
-        chrome.storage.local.set({ telemetryRowDismissed: true });
-      });
-    }
-  }
-
   const whatsNewBtn = document.getElementById('whats-new-link');
   const whatsNewModal = document.getElementById('whatsnew-modal');
   if (whatsNewBtn && whatsNewModal) {

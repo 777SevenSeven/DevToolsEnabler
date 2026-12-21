@@ -139,7 +139,7 @@
     "message": "DevTools Enabler restores access to the <strong>tools sites block</strong> — it works <em>alongside</em> the DevTools you already know."
   },
   "obPrivacyNote": {
-    "message": "Protection runs <strong>locally</strong> in your browser. <strong>No data leaves your device</strong> — telemetry stays off unless you configure a collector."
+    "message": "Protection runs <strong>locally</strong> in your browser. The only data ever sent is <strong>anonymous counters</strong> (install/update, protections delivered, rating) — <strong>no IDs, no URLs, no usage tracking</strong>."
   },
   "obGitHub": {
     "message": "GitHubのソースコード"

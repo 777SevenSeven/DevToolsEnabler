@@ -44,7 +44,7 @@
 <div class="wrap">
   <div class="topbar"></div>
   <h1 id="title">Privacy Policy</h1>
-  <p class="sub" id="sub">DevTools Enabler — last updated: December 21, 2026 · version 1.0</p>
+  <p class="sub" id="sub">DevTools Enabler — last updated: December 21, 2026 · version 2.0</p>
   <nav class="lang-switch" aria-label="Language">
     <a href="?lang=en" id="ln-en">English</a>
     <a href="?lang=pt" id="ln-pt">Português</a>
@@ -58,20 +58,21 @@
 var STR = {
 en: {
   title: 'Privacy Policy',
-  sub: 'DevTools Enabler — last updated: December 21, 2026 · version 1.0',
+  sub: 'DevTools Enabler — last updated: December 21, 2026 · version 2.0',
   s1: 'Who we are', s1b: 'DevTools Enabler is a browser extension published by André Antonio ("we", "us"). This policy explains what data the extension processes, why, and the rights you have over it. Contact: <a class="contact" href="mailto:andredev33@gmail.com">andredev33@gmail.com</a>.',
   s2: 'Data we collect', s2b: 'The extension works <strong>locally</strong>: it restores blocked browser features (DevTools, context menus, copy) on sites that try to disable them. Everything it does to protect you happens inside your browser.',
-  s2c: 'If — and only if — you explicitly enable anonymous usage statistics during onboarding (or later in the popup), we collect:',
+  s2c: 'We collect only <strong>anonymous aggregate counters</strong> — no consent or opt-in is needed because the data cannot identify anyone:',
   list: [
-    'Event names and counts (e.g., install, page shown, rating chosen, store link clicked)',
+    'Extension installed / updated (event counts)',
+    'Aggregate count of DevTools protections delivered',
+    'Aggregate distribution of the previous version\'s star rating',
     'App version, browser type and UI language',
-    'An anonymous random client ID generated on your device',
     'Event timestamps'
   ],
-  s2d: 'We <strong>never</strong> collect: URLs or website addresses you visit, page content, form data, keystrokes, account information, or anything that identifies you personally.',
-  s3: 'How the data is used', s3b: 'The statistics exist solely to help improve the extension — which features matter, which languages need work, whether the onboarding flow is understood. Data is sent to <strong>Google Analytics 4</strong> (Google LLC, USA) via the Measurement Protocol and viewed only in aggregate form.',
-  s4: 'Legal basis & consent', s4b: 'Processing is based on <strong>your explicit consent</strong> (LGPD art. 7, I; GDPR art. 6(1)(a)). Statistics are <strong>off by default</strong> and are only sent after you opt in. You can revoke consent at any time via the toggle in the extension popup — revocation is as easy as granting it. Revoking stops all future transmission immediately.',
-  s5: 'Storage & international transfer', s5b: 'The anonymous client ID is stored only in your browser\'s local extension storage — it never leaves your device except inside the anonymous analytics payload described above. Analytics data is transferred to Google\'s servers in the United States, under Google\'s own terms of service and data processing terms.',
+  s2d: 'We <strong>never</strong> collect: URLs or website addresses you visit, page content, form data, keystrokes, account information, usage sessions or per-user activity, or any persistent identifier. There is <strong>no user ID, no fingerprint and no tracking across sessions</strong>.',
+  s3: 'How the data is used', s3b: 'The counters exist solely to help improve the extension — install/update trends, whether the core protection delivers value, and rating distribution per release. Data is sent to <strong>Google Analytics 4</strong> (Google LLC, USA) via the Measurement Protocol and viewed only in aggregate form.',
+  s4: 'Legal basis', s4b: 'These statistics are <strong>anonymous aggregate counters</strong>: each batch is sent with a random client ID generated fresh per transmission and never stored on your device, so events cannot be linked to each other or to you. Anonymous data that cannot identify a person is outside the scope of the LGPD and GDPR — which is why no consent prompt is shown. If we ever add any feature that processes personal data, this policy will be updated and consent will be requested before it activates.',
+  s5: 'Storage & international transfer', s5b: 'The analytics channel stores <strong>nothing</strong> on your device — no identifier, no history, no queue that survives as personal data. Analytics data is transferred to Google\'s servers in the United States, under Google\'s own terms of service and data processing terms.',
   s6: 'Retention', s6b: 'Raw event data is retained according to the retention setting configured in our Google Analytics 4 property. Aggregated reports are kept as long as needed for product improvement. Because events carry no identity, individual records cannot be singled out.',
   s7: 'Cookies', s7b: 'The extension sets <strong>no cookies</strong>. The analytics channel does not use cookies or browser fingerprinting.',
   s8: 'Your rights', s8b: 'Under the LGPD (and GDPR, where applicable) you may request access, correction, deletion, portability or information about processing of your personal data. Because analytics data is anonymous and unlinkable to any individual, there are no personal records to retrieve or delete — this is by design. For any privacy question or request, contact <a class="contact" href="mailto:andredev33@gmail.com">andredev33@gmail.com</a>. You may also lodge a complaint with the ANPD (Brazil) or your local data protection authority.',
@@ -81,20 +82,21 @@ en: {
 },
 pt: {
   title: 'Política de Privacidade',
-  sub: 'DevTools Enabler — última atualização: 21 de dezembro de 2026 · versão 1.0',
+  sub: 'DevTools Enabler — última atualização: 21 de dezembro de 2026 · versão 2.0',
   s1: 'Quem somos', s1b: 'DevTools Enabler é uma extensão de navegador publicada por André Antonio ("nós"). Esta política explica quais dados a extensão trata, por quê, e quais são os seus direitos sobre eles. Contato: <a class="contact" href="mailto:andredev33@gmail.com">andredev33@gmail.com</a>.',
   s2: 'Dados que coletamos', s2b: 'A extensão funciona <strong>localmente</strong>: ela restaura recursos do navegador bloqueados (DevTools, menus de contexto, cópia) em sites que tentam desabilitá-los. Tudo o que ela faz para proteger você acontece dentro do seu navegador.',
-  s2c: 'Se — e somente se — você ativar explicitamente as estatísticas anônimas de uso durante a integração inicial (ou depois, no popup), coletamos:',
+  s2c: 'Coletamos apenas <strong>contadores anônimos agregados</strong> — não é preciso consentimento porque os dados não identificam ninguém:',
   list: [
-    'Nomes e contagens de eventos (ex.: instalação, página exibida, avaliação escolhida, clique em link da loja)',
+    'Extensão instalada / atualizada (contagem de eventos)',
+    'Contagem agregada de proteções de DevTools entregues',
+    'Distribuição agregada da avaliação por estrelas da versão anterior',
     'Versão do app, tipo de navegador e idioma da interface',
-    'Um ID de cliente anônimo e aleatório gerado no seu dispositivo',
     'Horários dos eventos'
   ],
-  s2d: 'Nós <strong>nunca</strong> coletamos: URLs ou endereços de sites visitados, conteúdo de páginas, dados de formulários, teclas digitadas, informações de conta, ou qualquer dado que identifique você pessoalmente.',
-  s3: 'Como os dados são usados', s3b: 'As estatísticas existem apenas para ajudar a melhorar a extensão — quais recursos importam, quais idiomas precisam de trabalho, se o fluxo de integração é compreendido. Os dados são enviados ao <strong>Google Analytics 4</strong> (Google LLC, EUA) via Measurement Protocol e visualizados apenas de forma agregada.',
-  s4: 'Base legal e consentimento', s4b: 'O tratamento é baseado no <strong>seu consentimento explícito</strong> (LGPD art. 7º, I). As estatísticas ficam <strong>desligadas por padrão</strong> e só são enviadas após você optar por ativar. Você pode revogar o consentimento a qualquer momento pelo botão no popup da extensão — a revogação é tão fácil quanto a concessão. Revogar interrompe imediatamente qualquer transmissão futura.',
-  s5: 'Armazenamento e transferência internacional', s5b: 'O ID de cliente anônimo fica armazenado apenas no armazenamento local da extensão no seu navegador — ele nunca sai do seu dispositivo exceto dentro do payload anônimo de analytics descrito acima. Os dados de analytics são transferidos para servidores do Google nos Estados Unidos, conforme os termos de serviço e de tratamento de dados do próprio Google.',
+  s2d: 'Nós <strong>nunca</strong> coletamos: URLs ou endereços de sites visitados, conteúdo de páginas, dados de formulários, teclas digitadas, informações de conta, sessões de uso ou atividade por usuário, nem qualquer identificador persistente. <strong>Não existe ID de usuário, fingerprint ou rastreamento entre sessões</strong>.',
+  s3: 'Como os dados são usados', s3b: 'Os contadores existem apenas para ajudar a melhorar a extensão — tendências de instalação/atualização, se a proteção principal entrega valor e a distribuição de notas por versão. Os dados são enviados ao <strong>Google Analytics 4</strong> (Google LLC, EUA) via Measurement Protocol e visualizados apenas de forma agregada.',
+  s4: 'Base legal', s4b: 'Essas estatísticas são <strong>contadores anônimos agregados</strong>: cada lote é enviado com um ID de cliente aleatório gerado na hora e nunca armazenado no seu dispositivo, de modo que os eventos não podem ser vinculados entre si nem a você. Dados anônimos que não identificam uma pessoa estão fora do escopo da LGPD e do GDPR — por isso nenhum pedido de consentimento é exibido. Se algum dia adicionarmos um recurso que trate dados pessoais, esta política será atualizada e o consentimento será solicitado antes da ativação.',
+  s5: 'Armazenamento e transferência internacional', s5b: 'O canal de analytics <strong>não armazena nada</strong> no seu dispositivo — sem identificador, sem histórico, sem fila persistente de dados pessoais. Os dados de analytics são transferidos para servidores do Google nos Estados Unidos, conforme os termos de serviço e de tratamento de dados do próprio Google.',
   s6: 'Retenção', s6b: 'Os dados brutos de eventos são retidos conforme a configuração de retenção definida na nossa propriedade do Google Analytics 4. Relatórios agregados são mantidos enquanto necessários para melhoria do produto. Como os eventos não carregam identidade, registros individuais não podem ser isolados.',
   s7: 'Cookies', s7b: 'A extensão <strong>não usa cookies</strong>. O canal de analytics não utiliza cookies nem fingerprinting de navegador.',
   s8: 'Seus direitos', s8b: 'Nos termos da LGPD (e do GDPR, quando aplicável) você pode solicitar acesso, correção, eliminação, portabilidade ou informações sobre o tratamento dos seus dados pessoais. Como os dados de analytics são anônimos e não podem ser vinculados a nenhum indivíduo, não existem registros pessoais para consultar ou excluir — isso é intencional. Para qualquer dúvida ou solicitação de privacidade, contate <a class="contact" href="mailto:andredev33@gmail.com">andredev33@gmail.com</a>. Você também pode registrar reclamação junto à ANPD.',
@@ -104,20 +106,21 @@ pt: {
 },
 es: {
   title: 'Política de Privacidad',
-  sub: 'DevTools Enabler — última actualización: 21 de diciembre de 2026 · versión 1.0',
+  sub: 'DevTools Enabler — última actualización: 21 de diciembre de 2026 · versión 2.0',
   s1: 'Quiénes somos', s1b: 'DevTools Enabler es una extensión de navegador publicada por André Antonio ("nosotros"). Esta política explica qué datos trata la extensión, por qué, y cuáles son tus derechos sobre ellos. Contacto: <a class="contact" href="mailto:andredev33@gmail.com">andredev33@gmail.com</a>.',
   s2: 'Datos que recopilamos', s2b: 'La extensión funciona <strong>localmente</strong>: restaura funciones del navegador bloqueadas (DevTools, menús contextuales, copia) en sitios que intentan deshabilitarlas. Todo lo que hace para protegerte ocurre dentro de tu navegador.',
-  s2c: 'Si — y solo si — activas explícitamente las estadísticas anónimas de uso durante la incorporación (o después, en el popup), recopilamos:',
+  s2c: 'Recopilamos solo <strong>contadores anónimos agregados</strong> — no se necesita consentimiento porque los datos no identifican a nadie:',
   list: [
-    'Nombres y conteos de eventos (p. ej., instalación, página mostrada, valoración elegida, clic en enlace de tienda)',
+    'Extensión instalada / actualizada (conteo de eventos)',
+    'Conteo agregado de protecciones de DevTools entregadas',
+    'Distribución agregada de la valoración por estrellas de la versión anterior',
     'Versión de la app, tipo de navegador e idioma de la interfaz',
-    'Un ID de cliente anónimo y aleatorio generado en tu dispositivo',
     'Marcas de tiempo de los eventos'
   ],
-  s2d: 'Nunca recopilamos: URLs o direcciones de sitios visitados, contenido de páginas, datos de formularios, pulsaciones de teclas, información de cuenta, ni nada que te identifique personalmente.',
-  s3: 'Cómo se usan los datos', s3b: 'Las estadísticas existen únicamente para ayudar a mejorar la extensión — qué funciones importan, qué idiomas necesitan trabajo, si el flujo de incorporación se entiende. Los datos se envían a <strong>Google Analytics 4</strong> (Google LLC, EE. UU.) mediante Measurement Protocol y se consultan solo de forma agregada.',
-  s4: 'Base legal y consentimiento', s4b: 'El tratamiento se basa en <strong>tu consentimiento explícito</strong> (LGPD art. 7, I; RGPD art. 6(1)(a)). Las estadísticas están <strong>desactivadas por defecto</strong> y solo se envían tras tu activación. Puedes revocar el consentimiento en cualquier momento desde el popup de la extensión — revocar es tan fácil como otorgar. La revocación detiene toda transmisión futura de inmediato.',
-  s5: 'Almacenamiento y transferencia internacional', s5b: 'El ID de cliente anónimo se almacena solo en el almacenamiento local de la extensión en tu navegador — nunca sale de tu dispositivo salvo dentro del payload anónimo de analítica descrito. Los datos de analítica se transfieren a servidores de Google en Estados Unidos, conforme a los términos de servicio y de tratamiento de datos de Google.',
+  s2d: 'Nunca recopilamos: URLs o direcciones de sitios visitados, contenido de páginas, datos de formularios, pulsaciones de teclas, información de cuenta, sesiones de uso o actividad por usuario, ni ningún identificador persistente. <strong>No existe ID de usuario, huella digital ni rastreo entre sesiones</strong>.',
+  s3: 'Cómo se usan los datos', s3b: 'Los contadores existen únicamente para ayudar a mejorar la extensión — tendencias de instalación/actualización, si la protección principal aporta valor y la distribución de valoraciones por versión. Los datos se envían a <strong>Google Analytics 4</strong> (Google LLC, EE. UU.) mediante Measurement Protocol y se consultan solo de forma agregada.',
+  s4: 'Base legal', s4b: 'Estas estadísticas son <strong>contadores anónimos agregados</strong>: cada lote se envía con un ID de cliente aleatorio generado en el momento y nunca almacenado en tu dispositivo, por lo que los eventos no pueden vincularse entre sí ni contigo. Los datos anónimos que no identifican a una persona están fuera del alcance de la LGPD y el RGPD — por eso no se muestra ningún pedido de consentimiento. Si alguna vez añadimos una función que trate datos personales, esta política se actualizará y se solicitará consentimiento antes de activarla.',
+  s5: 'Almacenamiento y transferencia internacional', s5b: 'El canal de analítica <strong>no almacena nada</strong> en tu dispositivo — sin identificador, sin historial, sin cola persistente de datos personales. Los datos de analítica se transfieren a servidores de Google en Estados Unidos, conforme a los términos de servicio y de tratamiento de datos de Google.',
   s6: 'Retención', s6b: 'Los datos brutos de eventos se conservan según la configuración de retención de nuestra propiedad de Google Analytics 4. Los informes agregados se mantienen mientras sean necesarios para mejorar el producto. Como los eventos no contienen identidad, los registros individuales no pueden aislarse.',
   s7: 'Cookies', s7b: 'La extensión <strong>no usa cookies</strong>. El canal de analítica no utiliza cookies ni fingerprinting del navegador.',
   s8: 'Tus derechos', s8b: 'Según la LGPD (y el RGPD cuando aplique) puedes solicitar acceso, rectificación, supresión, portabilidad o información sobre el tratamiento de tus datos personales. Como los datos de analítica son anónimos y no pueden vincularse a ninguna persona, no existen registros personales que consultar o eliminar — es intencional. Para cualquier duda o solicitud de privacidad, contacta <a class="contact" href="mailto:andredev33@gmail.com">andredev33@gmail.com</a>. También puedes presentar una reclamación ante la autoridad de protección de datos de tu país.',

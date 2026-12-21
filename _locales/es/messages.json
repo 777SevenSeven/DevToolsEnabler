@@ -139,7 +139,7 @@
     "message": "DevTools Enabler restaura el acceso a las <strong>herramientas que los sitios bloquean</strong> — funciona <em>junto</em> con el DevTools que ya conoces."
   },
   "obPrivacyNote": {
-    "message": "La protección funciona <strong>localmente</strong> en tu navegador. <strong>Ningún dato sale de tu dispositivo</strong> — la telemetría permanece desactivada salvo que configures un recolector."
+    "message": "La protección funciona <strong>localmente</strong> en tu navegador. Los únicos datos enviados son <strong>contadores anónimos</strong> (instalación/actualización, protecciones entregadas, valoración) — <strong>sin IDs, sin URLs, sin rastreo de uso</strong>."
   },
   "obGitHub": {
     "message": "Código fuente lanzado en Github"

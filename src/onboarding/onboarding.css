@@ -97,7 +97,7 @@ body {
   .page { padding-bottom: 20px; }
   .navbar { padding: 8px 0; margin-bottom: 4px; }
   section { margin: 16px 0; }
-  .community-band, .rate-card, .consent-box, .release-entry, .thanks {
+  .community-band, .rate-card, .release-entry, .thanks {
     padding: 12px 16px;
   }
   .steps { gap: 10px; }
@@ -147,8 +147,8 @@ h2 { font-size: 1.3rem; margin: 0 0 16px; }
 .steps p { margin: 0; color: var(--muted); font-size: 1rem; }
 /* Realces em textos de corpo (data-i18n-html): termos-chave em negrito accent,
    atalhos de teclado com estilo kbd, ênfases em itálico */
-.steps strong, .privacy strong, .consent-box strong { color: var(--accent-text); font-weight: 700; }
-.steps em, .privacy em, .consent-box em { font-style: italic; }
+.steps strong, .privacy strong { color: var(--accent-text); font-weight: 700; }
+.steps em, .privacy em { font-style: italic; }
 kbd {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -161,27 +161,6 @@ kbd {
   color: var(--fg);
 }
 .privacy { color: var(--muted); font-size: 0.85rem; text-align: center; }
-.consent-box {
-  margin-top: 18px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px 24px;
-  transition: opacity 0.35s ease;
-}
-.consent-box.consent-bye { opacity: 0; }
-.consent-done {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-weight: 600;
-  color: var(--accent-text);
-}
-.consent-done.muted { color: var(--muted); }
-.consent-done svg { flex-shrink: 0; }
-.consent-box h2 { font-size: 1rem; margin-bottom: 6px; }
-.consent-box p { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
 /* "O que mudou" é a seção principal da página — scroll interno com
    histórico completo de versões, versão atual destacada */
 .release-notes {
@@ -376,12 +355,6 @@ kbd {
 .btn-primary:active { transform: translateY(1px); }
 .btn-ghost:hover { background: var(--card); border-color: var(--accent-text); }
 .btn-ghost:active { background: var(--border); transform: translateY(1px); }
-/* Consent CTA: verde — "permitir" positivo, azul já é o accent da página */
-#consent-yes, #consent-no { display: inline-flex; align-items: center; gap: 8px; }
-#consent-yes svg, #consent-no svg { flex-shrink: 0; }
-#consent-yes { background: #1a7f37; border-color: #1a7f37; }
-#consent-yes:hover { background: #166f2e; }
-#consent-yes:active { background: #125c26; transform: translateY(1px); }
 .btn-ghost { background: transparent; color: var(--fg); }
 .btn-primary:focus-visible, .btn-ghost:focus-visible {
   outline: 2px solid var(--accent);

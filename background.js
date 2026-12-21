@@ -1,11 +1,13 @@
 // =========================================================================
-// TELEMETRY — privacy-first, opt-in via configurable endpoint
+// TELEMETRY — anonymous aggregate counters only (LGPD-safe by design)
 // =========================================================================
-// Events are queued locally and only transmitted if the user grants consent.
-// Destination defaults to the built-in GA4 Measurement Protocol endpoint;
-// a custom `telemetryEndpoint` in storage.local overrides it. No URLs,
-// hostnames, page content or persistent user identifiers are ever sent —
-// only an anonymous random ID created on first flush.
+// Only lifecycle/product counters are sent: install, update, value delivered,
+// version rating. NO per-user events, NO persistent identifier — the GA4
+// client_id is generated fresh per flush batch, so events are unlinkable
+// anonymous statistics (outside LGPD personal-data scope). Destination
+// defaults to the built-in GA4 Measurement Protocol endpoint; a custom
+// `telemetryEndpoint` in storage.local overrides it. No URLs, hostnames,
+// page content or identifiers are ever sent.
 const TELEMETRY_MAX_QUEUE = 100;
 const TELEMETRY_FLUSH_AT = 10;
 
@@ -16,19 +18,14 @@ const TELEMETRY_FLUSH_AT = 10;
 // storage.local overrides this entirely.
 const GA4_MP_URL = 'https://www.google-analytics.com/mp/collect?measurement_id=G-7Q5S6HEQ46&api_secret=-aOelbE1TiKV3kVJRdlVsw';
 
-let _telemetry = { endpoint: null, provider: null, consent: false, id: null, queue: [], unblockPending: 0 };
+let _telemetry = { endpoint: null, provider: null, queue: [], unblockPending: 0 };
 
 async function telemetryInit() {
-  const data = await chrome.storage.local.get(['telemetryEndpoint', 'telemetryId', 'telemetryQueue', 'telemetryConsent']);
-  _telemetry.consent = data.telemetryConsent === true;
-  _telemetry.id = data.telemetryId || null;
-  // Migrate legacy UUID ids — GA4 drops hits whose cid isn't "<digits>.<digits>".
-  if (_telemetry.id && !/^\d+\.\d+$/.test(_telemetry.id)) {
-    _telemetry.id = null;
-    await chrome.storage.local.remove('telemetryId');
-  }
+  const data = await chrome.storage.local.get(['telemetryEndpoint', 'telemetryQueue']);
   _telemetry.queue = Array.isArray(data.telemetryQueue) ? data.telemetryQueue.slice(-TELEMETRY_MAX_QUEUE) : [];
   _telemetry.unblockPending = 0;
+  // One-time cleanup of the retired consent/id model
+  chrome.storage.local.remove(['telemetryId', 'telemetryConsent', 'telemetryRowDismissed']).catch(() => {});
 
   if (typeof data.telemetryEndpoint === 'string' && data.telemetryEndpoint) {
     _telemetry.endpoint = data.telemetryEndpoint;
@@ -49,14 +46,9 @@ function telemetryBaseProps() {
 }
 
 async function telemetryTrack(event, extraProps) {
-  // Always enqueue locally (cap) — nothing leaves the device until the user
-  // grants consent AND an endpoint/provider is configured. Pre-consent events
-  // (e.g. extension_installed) flush once consent is given.
-  if (!_telemetry.id) {
-    // GA4 client_id format: "<digits>.<digits>" — bare UUIDs are silently dropped.
-    _telemetry.id = `${Date.now()}.${Math.floor(Math.random() * 1e10)}`;
-    await chrome.storage.local.set({ telemetryId: _telemetry.id });
-  }
+  // Anonymous counters only — events queue locally (cap) and flush to the
+  // endpoint. No consent gate: payloads carry no identifier, so they are
+  // anonymous aggregate statistics, not personal data.
   _telemetry.queue.push({
     e: String(event).slice(0, 50),
     t: Date.now(),
@@ -104,12 +96,14 @@ async function telemetrySendGeneric(endpoint, id, events) {
 }
 
 async function telemetryFlush() {
-  if (!_telemetry.endpoint || !_telemetry.consent || !_telemetry.queue.length) return;
+  if (!_telemetry.endpoint || !_telemetry.queue.length) return;
   const batch = _telemetry.queue.splice(0, _telemetry.queue.length);
   await chrome.storage.local.set({ telemetryQueue: _telemetry.queue });
 
+  // Fresh random client_id per batch — events are unlinkable by design.
+  const batchId = `${Date.now()}.${Math.floor(Math.random() * 1e10)}`;
   try {
-    await telemetrySendGeneric(_telemetry.endpoint, _telemetry.id, batch);
+    await telemetrySendGeneric(_telemetry.endpoint, batchId, batch);
   } catch (e) {
     // Network failures are silent — requeue a capped tail for next flush
     _telemetry.queue = batch.concat(_telemetry.queue).slice(-TELEMETRY_MAX_QUEUE);
@@ -363,7 +357,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         // Ação manual explícita sempre vence o bloqueio de auto-ativação
         await clearAutoBlocked(hostname);
         const extreme = await isExtremeEnabled(hostname);
-        telemetryTrack('extension_activated');
         chrome.tabs.reload(tabId, () => {
           sendResponse({ success: true });
         });
@@ -441,7 +434,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         await chrome.action.setBadgeBackgroundColor({ color: '#f59e0b', tabId });
       } catch (e) {}
       await injectProtection(tabId, extreme);
-      telemetryTrack('auto_activated', { n: Math.min(total, 1000) });
       sendResponse({ success: true });
     })();
     return true; // Async
@@ -474,7 +466,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message.action === "TRACK_EVENT") {
     const event = typeof message.event === 'string' ? message.event.slice(0, 50) : '';
-    const allowed = ['onboarding_shown', 'onboarding_completed', 'whats_new_viewed', 'review_cta_shown', 'review_cta_clicked', 'page_dismissed', 'telemetry_consent_granted', 'telemetry_consent_declined', 'prev_version_rating', 'store_chip_clicked', 'creator_link_clicked'];
+    // Anonymous counters only — page-view/clickstream events are rejected here.
+    const allowed = ['prev_version_rating'];
     if (allowed.includes(event)) {
       // Whitelisted props only: n = numeric (rating), s = short string
       // (store/channel). Anything else is dropped before queuing.
@@ -571,7 +564,11 @@ async function refreshUninstallUrl() {
 // Inicializa a limpeza de sessão ao instalar e abre a página de lifecycle
 chrome.runtime.onInstalled.addListener((details) => {
   chrome.storage.session.set({ tabLogs: {} });
-  telemetryTrack('extension_installed').then(() => telemetryFlush());
+  // Lifecycle counters: install vs update (browser self-updates are noise)
+  if (details.reason === 'install' || details.reason === 'update') {
+    telemetryTrack(details.reason === 'install' ? 'extension_installed' : 'extension_updated')
+      .then(() => telemetryFlush());
+  }
   refreshUninstallUrl();
 
   if (details.reason === 'install') {
@@ -601,7 +598,7 @@ chrome.runtime.onStartup.addListener(refreshUninstallUrl);
 
 // Re-read config if the endpoint is set/changed at runtime
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && (changes.telemetryEndpoint || changes.telemetryConsent)) {
+  if (area === 'local' && changes.telemetryEndpoint) {
     telemetryInit().then(() => telemetryFlush());
   }
 });

@@ -262,39 +262,6 @@ body {
   margin-inline-start: 8px;
 }
 
-/* Discreet opt-in prompt — collapses away via ×; re-enabled from what's-new */
-.privacy-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-.privacy-row[hidden] { display: none; } /* display:flex would override [hidden] */
-.privacy-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 10px;
-  color: var(--text-muted, #8b949e);
-  cursor: pointer;
-  opacity: 0.8;
-}
-.privacy-label input { accent-color: #4493f8; cursor: pointer; }
-.privacy-dismiss {
-  margin-inline-start: auto;
-  background: none;
-  border: none;
-  color: var(--text-muted, #8b949e);
-  font-size: 13px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 2px 5px;
-  opacity: 0.6;
-}
-.privacy-dismiss:hover { color: #fff; opacity: 1; }
-.privacy-dismiss:focus-visible { outline: 2px solid #4493f8; outline-offset: 1px; border-radius: 3px; }
-
 .popup-footer {
   padding: 8px 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);

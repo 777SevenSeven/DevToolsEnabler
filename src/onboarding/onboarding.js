@@ -257,37 +257,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('hero-icon').src = chrome.runtime.getURL('src/icons/IconeON-128.png');
   $('version-label').textContent = 'v' + manifest.version;
 
-  const data = await chrome.storage.local.get(['onboardingCompleted', 'lastSeenVersion', 'blockStats', 'reviewCtaDismissed', 'telemetryConsent', 'prevVersionRating']);
+  const data = await chrome.storage.local.get(['onboardingCompleted', 'lastSeenVersion', 'blockStats', 'reviewCtaDismissed', 'prevVersionRating']);
   const firstRun = !data.onboardingCompleted;
-
-  // Telemetry consent — shown until stats are ON, in BOTH modes. This page is
-  // also the re-enable surface: users who dismissed the popup prompt or said
-  // "no" get asked again here on the next visit/update.
-  if (data.telemetryConsent !== true) {
-    $('consent-section').hidden = false;
-    const consentDone = (granted) => {
-      const box = $('consent-section');
-      const actions = box.querySelector('.review-actions');
-      if (actions) actions.remove();
-      const p = document.createElement('p');
-      p.className = 'consent-done' + (granted ? '' : ' muted');
-      p.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${granted ? 'M20 6 9 17l-5-5' : 'M18 6 6 18M6 6l12 12'}"/></svg><span></span>`;
-      p.querySelector('span').textContent = t(granted ? 'consentDoneYes' : 'consentDoneNo');
-      box.appendChild(p);
-      setTimeout(() => box.classList.add('consent-bye'), 1100);
-      setTimeout(() => { box.hidden = true; }, 1500);
-    };
-    $('consent-yes').addEventListener('click', async () => {
-      await chrome.storage.local.set({ telemetryConsent: true });
-      consentDone(true);
-      trackEvent('telemetry_consent_granted');
-    });
-    $('consent-no').addEventListener('click', async () => {
-      await chrome.storage.local.set({ telemetryConsent: false });
-      consentDone(false);
-      trackEvent('telemetry_consent_declined');
-    });
-  }
   const hasUpdate = data.lastSeenVersion !== manifest.version;
   const mode = firstRun ? 'onboarding' : 'whatsnew';
 
@@ -370,7 +341,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         trackEvent('prev_version_rating', { n: selected });
       });
     });
-    storeLink.addEventListener('click', () => trackEvent('review_cta_clicked'));
     rateCard.hidden = false;
   }
 
@@ -379,18 +349,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('email-link').href = 'mailto:andredev33@gmail.com';
   const storeLink = $('feedback-store');
   storeLink.href = STORE_REVIEW_URLS[await detectStore()];
-  storeLink.addEventListener('click', () => trackEvent('review_cta_clicked'));
 
-  // Click telemetry: store chips + creator links, so the dev sees which
-  // channels actually drive engagement.
-  document.querySelectorAll('.store-chip[data-store]').forEach(a => {
-    a.addEventListener('click', () => trackEvent('store_chip_clicked', { s: a.dataset.store }));
-  });
-  document.querySelectorAll('.link-chip[data-channel]').forEach(a => {
-    a.addEventListener('click', () => trackEvent('creator_link_clicked', { s: a.dataset.channel }));
-  });
-
-  // Mark seen + telemetry
+  // Mark seen
   await chrome.storage.local.set({ onboardingCompleted: true, lastSeenVersion: manifest.version });
-  trackEvent(mode === 'onboarding' ? 'onboarding_shown' : 'whats_new_viewed');
 });

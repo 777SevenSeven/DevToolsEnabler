@@ -135,7 +135,7 @@ Weekly active users grew steadily through 2026 on Chrome (~73 → ~79 WAU over t
 
 ## Privacy, permissions & limitations
 
-**Privacy:** no accounts, no page content, no URLs or hostnames ever leave the device. Anonymous usage stats (event names + counts + version/browser/locale) are **off by default** and only transmitted after explicit in-product consent — sent to Google Analytics 4 via Measurement Protocol with an anonymous random client ID. Store data-safety disclosures are being updated to match (pending release gate). Details: [`docs/product-analytics.md`](docs/product-analytics.md).
+**Privacy:** no accounts, no page content, no URLs or hostnames ever leave the device. Telemetry is limited to **anonymous aggregate counters** — install/update events, total protections delivered, previous-version rating distribution, and app version/browser/locale — sent to Google Analytics 4 via Measurement Protocol. There is **no user ID, no persistent identifier, no consent prompt and no usage tracking**; each batch uses a random client ID generated on the fly, so events cannot be linked to anyone. Details: [`docs/product-analytics.md`](docs/product-analytics.md) and the public [privacy policy](docs/privacy/index.html).
 
 **Permissions** (minimal set): `scripting`, `activeTab`, `storage` + `host_permissions: <all_urls>` — required for per-site script injection and persisted preferences.
 

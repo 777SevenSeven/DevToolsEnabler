@@ -139,7 +139,7 @@
     "message": "DevTools Enabler는 사이트가 차단하는 <strong>도구에 대한 접근</strong>을 복원합니다 — 이미 알고 있는 DevTools와 <em>함께</em> 작동합니다."
   },
   "obPrivacyNote": {
-    "message": "보호는 브라우저에서 <strong>로컬로</strong> 실행됩니다. <strong>어떤 데이터도 기기를 떠나지 않습니다</strong> — 수집기를 설정하지 않는 한 텔레메트리는 꺼져 있습니다."
+    "message": "보호는 브라우저에서 <strong>로컬로</strong> 실행됩니다. 전송되는 유일한 데이터는 <strong>익명 카운터</strong>(설치/업데이트, 제공된 보호, 평가)입니다 — <strong>ID 없음, URL 없음, 사용량 추적 없음</strong>."
   },
   "obGitHub": {
     "message": "GitHub의 소스 코드"
