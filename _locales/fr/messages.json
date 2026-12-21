@@ -233,5 +233,59 @@
   },
   "consentNo": {
     "message": "Non merci"
+  },
+  "wuKicker": {
+    "message": "MISE À JOUR DU PRODUIT"
+  },
+  "wuTagline": {
+    "message": "Plus de contrôle, plus de portée — et une communauté en pleine croissance."
+  },
+  "wuReachTitle": {
+    "message": "Le produit touche de plus en plus de monde"
+  },
+  "wuStatInstalls": {
+    "message": "téléchargements sur le Chrome Web Store"
+  },
+  "wuStatWeekly": {
+    "message": "utilisateurs hebdomadaires toutes boutiques"
+  },
+  "wuStatCountries": {
+    "message": "pays"
+  },
+  "wuStatStores": {
+    "message": "boutiques et annuaires"
+  },
+  "wuCountriesTitle": {
+    "message": "Principaux pays"
+  },
+  "wuPlatformsTitle": {
+    "message": "Plateformes"
+  },
+  "wuSoftonicTitle": {
+    "message": "Désormais sur Softonic"
+  },
+  "wuSoftonicText": {
+    "message": "DevTools Enabler a été évalué et référencé sur Softonic, une plateforme internationale de découverte de logiciels — avec une couverture éditoriale en plusieurs langues."
+  },
+  "wuSoftonicCta": {
+    "message": "Lire l'avis"
+  },
+  "wuChangesTitle": {
+    "message": "Ce qui a changé"
+  },
+  "wuThanks": {
+    "message": "Merci de faire partie de l'aventure. Chaque installation, avis et suggestion façonne la suite du projet."
+  },
+  "roleCommunity": {
+    "message": "Communauté"
+  },
+  "wuMetricNote": {
+    "message": "Les utilisateurs actifs hebdomadaires ne racontent pas toute l'histoire : DevTools Enabler est un outil qu'on utilise puis qu'on quitte — on l'active quand on en a besoin, puis on continue. Les téléchargements et les retours quand un site bloque à nouveau montrent le vrai impact."
+  },
+  "wuCommunityMsg": {
+    "message": "Nous grandissons grâce aux développeurs, chercheurs en sécurité et designers et étudiants qui utilisent notre outil. Merci beaucoup — je suis un dev solo qui corrige sans cesse les problèmes et améliore DevTools Enabler. Tout retour est le bienvenu."
+  },
+  "wuCommunityCta": {
+    "message": "Rejoindre le Discord"
   }
 }

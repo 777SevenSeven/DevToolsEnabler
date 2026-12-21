@@ -233,5 +233,59 @@
   },
   "consentNo": {
     "message": "나중에"
+  },
+  "wuKicker": {
+    "message": "제품 업데이트"
+  },
+  "wuTagline": {
+    "message": "더 많은 제어, 더 넓은 도달 — 그리고 계속 성장하는 커뮤니티."
+  },
+  "wuReachTitle": {
+    "message": "제품이 점점 더 멀리 퍼지고 있습니다"
+  },
+  "wuStatInstalls": {
+    "message": "Chrome Web Store 다운로드"
+  },
+  "wuStatWeekly": {
+    "message": "전체 스토어 주간 사용자"
+  },
+  "wuStatCountries": {
+    "message": "국가"
+  },
+  "wuStatStores": {
+    "message": "스토어 및 디렉터리"
+  },
+  "wuCountriesTitle": {
+    "message": "주요 국가"
+  },
+  "wuPlatformsTitle": {
+    "message": "플랫폼"
+  },
+  "wuSoftonicTitle": {
+    "message": "Softonic에도 등록"
+  },
+  "wuSoftonicText": {
+    "message": "DevTools Enabler가 국제 소프트웨어 발견 플랫폼 Softonic에 리뷰와 함께 등록되었습니다 — 여러 언어로 편집 기사가 제공됩니다."
+  },
+  "wuSoftonicCta": {
+    "message": "리뷰 읽기"
+  },
+  "wuChangesTitle": {
+    "message": "변경 사항"
+  },
+  "wuThanks": {
+    "message": "함께해 주셔서 감사합니다. 모든 설치, 리뷰, 제안이 프로젝트의 다음 단계를 만들어갑니다."
+  },
+  "roleCommunity": {
+    "message": "커뮤니티"
+  },
+  "wuMetricNote": {
+    "message": "주간 활성 사용자는 전체 이야기를 말해주지 않습니다: DevTools Enabler는 필요할 때 켜고 끝내는 도구입니다. 다운로드 수와 사이트가 다시 막힐 때 돌아오는 사용자가 진짜 영향을 보여줍니다."
+  },
+  "wuCommunityMsg": {
+    "message": "우리 도구를 사용하는 개발자, 보안 연구원, 디자이너와 학생들 덕분에 성장하고 있습니다. 정말 감사합니다 — 저는 문제를 계속 수정하고 DevTools Enabler를 개선하는 솔로 개발자입니다. 어떤 피드백이든 환영합니다."
+  },
+  "wuCommunityCta": {
+    "message": "Discord 참여하기"
   }
 }

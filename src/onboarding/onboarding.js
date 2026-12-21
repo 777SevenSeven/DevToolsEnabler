@@ -116,6 +116,72 @@ function renderGlobalStats(metrics) {
   }
 }
 
+// Product-update community band — real figures from metrics.json
+// (store analytics exports, see docs/market-report-2026-12.md).
+function renderCommunityBand(metrics) {
+  if (!metrics) return;
+  const band = $('community-band');
+  const stats = $('community-stats');
+  let rendered = 0;
+  const mk = (num, lbl) => {
+    const c = document.createElement('div');
+    c.className = 'stat-card';
+    c.innerHTML = `<div class="num">${num}</div><div class="lbl">${lbl}</div>`;
+    stats.appendChild(c);
+    rendered++;
+  };
+  if (typeof metrics.chromeInstalls === 'number') {
+    mk(metrics.chromeInstalls.toLocaleString() + '+', t('wuStatInstalls'));
+  }
+  if (typeof metrics.weeklyUsers === 'number') {
+    mk('~' + metrics.weeklyUsers.toLocaleString(), t('wuStatWeekly'));
+  }
+  if (Array.isArray(metrics.countries) && metrics.countries.length) {
+    mk(metrics.countries.length + '+', t('wuStatCountries'));
+  }
+  if (Array.isArray(metrics.platforms) && metrics.platforms.length) {
+    mk('4', t('wuStatStores'));
+  }
+  if (!rendered) { band.hidden = true; return; }
+  band.hidden = false;
+
+  // Country chips — flag image (flagcdn) + ISO code; img removed on error
+  const cc = $('country-chips');
+  cc.innerHTML = '';
+  for (const code of (metrics.countries || [])) {
+    const chip = document.createElement('span');
+    chip.className = 'flag-chip';
+    const img = document.createElement('img');
+    img.src = `https://flagcdn.com/w40/${code.toLowerCase()}.png`;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.onerror = () => img.remove();
+    const label = document.createElement('b');
+    label.textContent = code;
+    chip.appendChild(img);
+    chip.appendChild(label);
+    cc.appendChild(chip);
+  }
+
+  // Platform chips
+  const oc = $('os-chips');
+  oc.innerHTML = '';
+  for (const name of (metrics.platforms || [])) {
+    const chip = document.createElement('span');
+    chip.className = 'os-chip';
+    chip.textContent = name;
+    oc.appendChild(chip);
+  }
+  if (metrics.osNote) {
+    $('os-note').textContent = metrics.osNote;
+    $('os-note').hidden = false;
+  }
+  if (metrics.asOf) {
+    $('metrics-asof-band').textContent = t('metricsAsOf', [metrics.asOf]);
+    $('metrics-asof-band').hidden = false;
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = t(el.getAttribute('data-i18n'));
@@ -160,8 +226,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderReleaseNotes(notes, uiLang === 'pt-br' ? 'pt_BR' : uiLang.split('-')[0], manifest.version);
   }
 
+  const metrics = await fetchJson('metrics.json');
+  if (mode === 'whatsnew') {
+    $('softonic-card').hidden = false;
+    renderCommunityBand(metrics);
+  }
   renderYourStats(data.blockStats);
-  renderGlobalStats(await fetchJson('metrics.json'));
+  renderGlobalStats(metrics);
 
   // Review CTA: hidden if dismissed; secondary on first run (no value yet)
   if (!data.reviewCtaDismissed && $('stats-section').hidden === false) {

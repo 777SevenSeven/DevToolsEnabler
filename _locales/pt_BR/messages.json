@@ -233,5 +233,59 @@
   },
   "consentNo": {
     "message": "Agora não"
+  },
+  "wuKicker": {
+    "message": "ATUALIZAÇÃO DO PRODUTO"
+  },
+  "wuTagline": {
+    "message": "Mais controle, mais alcance — e uma comunidade que não para de crescer."
+  },
+  "wuReachTitle": {
+    "message": "O produto está chegando mais longe"
+  },
+  "wuStatInstalls": {
+    "message": "downloads na Chrome Web Store"
+  },
+  "wuStatWeekly": {
+    "message": "usuários semanais entre as lojas"
+  },
+  "wuStatCountries": {
+    "message": "países"
+  },
+  "wuStatStores": {
+    "message": "lojas e diretórios"
+  },
+  "wuCountriesTitle": {
+    "message": "Principais países"
+  },
+  "wuPlatformsTitle": {
+    "message": "Plataformas"
+  },
+  "wuSoftonicTitle": {
+    "message": "Agora na Softonic"
+  },
+  "wuSoftonicText": {
+    "message": "O DevTools Enabler foi avaliado e listado na Softonic, uma plataforma internacional de descoberta de software — com cobertura editorial em vários idiomas."
+  },
+  "wuSoftonicCta": {
+    "message": "Ler a avaliação"
+  },
+  "wuChangesTitle": {
+    "message": "O que mudou"
+  },
+  "wuThanks": {
+    "message": "Obrigado por fazer parte disso. Cada instalação, avaliação e sugestão ajuda a moldar os próximos passos do projeto."
+  },
+  "roleCommunity": {
+    "message": "Comunidade"
+  },
+  "wuMetricNote": {
+    "message": "Usuários ativos semanais não contam a história toda: o DevTools Enabler é uma ferramenta de usar e seguir — a pessoa ativa quando precisa e depois segue a vida. Downloads e o retorno quando um site bloqueia de novo é que mostram o impacto real."
+  },
+  "wuCommunityMsg": {
+    "message": "Estamos crescendo graças aos desenvolvedores, pesquisadores de segurança e designers e estudantes que usam a nossa ferramenta. Muito obrigado — sou um dev solo, sempre corrigindo problemas e melhorando o DevTools Enabler. Qualquer feedback será bem-vindo."
+  },
+  "wuCommunityCta": {
+    "message": "Participe do Discord"
   }
 }

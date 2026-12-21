@@ -233,5 +233,59 @@
   },
   "consentNo": {
     "message": "अभी नहीं"
+  },
+  "wuKicker": {
+    "message": "प्रोडक्ट अपडेट"
+  },
+  "wuTagline": {
+    "message": "अधिक नियंत्रण, अधिक पहुँच — और एक बढ़ता हुआ समुदाय।"
+  },
+  "wuReachTitle": {
+    "message": "प्रोडक्ट अब और भी दूर तक पहुँच रहा है"
+  },
+  "wuStatInstalls": {
+    "message": "Chrome Web Store डाउनलोड"
+  },
+  "wuStatWeekly": {
+    "message": "सभी स्टोर पर साप्ताहिक उपयोगकर्ता"
+  },
+  "wuStatCountries": {
+    "message": "देश"
+  },
+  "wuStatStores": {
+    "message": "स्टोर और डायरेक्टरी"
+  },
+  "wuCountriesTitle": {
+    "message": "शीर्ष देश"
+  },
+  "wuPlatformsTitle": {
+    "message": "प्लेटफ़ॉर्म"
+  },
+  "wuSoftonicTitle": {
+    "message": "अब Softonic पर"
+  },
+  "wuSoftonicText": {
+    "message": "DevTools Enabler की समीक्षा Softonic पर प्रकाशित हुई — एक अंतरराष्ट्रीय सॉफ़्टवेयर डिस्कवरी प्लेटफ़ॉर्म — कई भाषाओं में संपादकीय कवरेज के साथ।"
+  },
+  "wuSoftonicCta": {
+    "message": "समीक्षा पढ़ें"
+  },
+  "wuChangesTitle": {
+    "message": "क्या बदला"
+  },
+  "wuThanks": {
+    "message": "इसका हिस्सा बनने के लिए धन्यवाद। हर इंस्टॉल, समीक्षा और सुझाव प्रोजेक्ट के अगले कदमों को आकार देता है।"
+  },
+  "roleCommunity": {
+    "message": "समुदाय"
+  },
+  "wuMetricNote": {
+    "message": "साप्ताहिक सक्रिय उपयोगकर्ता पूरी कहानी नहीं बताते: DevTools Enabler एक ऐसा टूल है जिसे ज़रूरत पड़ने पर ऑन करें और आगे बढ़ें — डाउनलोड और फिर से आने की आदत असली असर दिखाती है।"
+  },
+  "wuCommunityMsg": {
+    "message": "हम उन डेवलपर्स, सिक्योरिटी रिसर्चर्स और डिज़ाइनरों व छात्रों की वजह से बढ़ रहे हैं जो हमारा टूल इस्तेमाल करते हैं। बहुत-बहुत धन्यवाद — मैं एक सोलो डेवलपर हूँ जो लगातार समस्याएँ ठीक करता और DevTools Enabler को बेहतर करता हूँ। कोई भी फीडबैक स्वागत योग्य है।"
+  },
+  "wuCommunityCta": {
+    "message": "Discord से जुड़ें"
   }
 }

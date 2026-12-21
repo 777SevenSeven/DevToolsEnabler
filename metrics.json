@@ -1,5 +1,8 @@
 {
-  "asOf": "2026-12-13",
-  "weeklyUsers": null,
-  "valueDelivered30d": null
+  "asOf": "2026-12",
+  "chromeInstalls": 1800,
+  "weeklyUsers": 93,
+  "countries": ["US", "BR", "IN", "VN", "ES", "CN", "IE", "KR", "JP", "FI"],
+  "platforms": ["Windows", "macOS", "Linux", "ChromeOS"],
+  "osNote": "OS share measured on Firefox Add-ons public stats (~80% Windows, ~20% Linux)."
 }

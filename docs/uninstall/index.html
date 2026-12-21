@@ -17,8 +17,23 @@
   }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    max-width: 520px; width: 100%; padding: 32px;
+    max-width: 760px; width: 100%; padding: 36px;
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 36px; align-items: center;
   }
+  .mascot-side { display: flex; align-items: center; justify-content: center; }
+  .mascot {
+    display: block; width: 100%; max-height: 260px; object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,.4));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .mascot { animation: none; } }
+  .survey-side { min-width: 0; }
+  .meta { grid-column: 1 / -1; }
   h1 { font-size: 1.35rem; margin-bottom: 8px; }
   .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
   fieldset { border: none; margin-bottom: 16px; }
@@ -49,11 +64,19 @@
   .thanks h2 { color: var(--accent); margin-bottom: 8px; }
   .thanks p { color: var(--muted); font-size: 0.9rem; }
   .meta { margin-top: 20px; font-size: 0.75rem; color: var(--muted); text-align: center; }
+  @media (max-width: 680px) {
+    .card { grid-template-columns: 1fr; gap: 20px; padding: 24px; }
+    .mascot { max-height: 170px; }
+  }
   .hidden { display: none; }
 </style>
 </head>
 <body>
 <div class="card">
+  <div class="mascot-side">
+    <img class="mascot" src="mascot.png" alt="" aria-hidden="true">
+  </div>
+  <div class="survey-side">
   <div id="survey">
     <h1 data-i18n="title">We're sorry to see you go</h1>
     <p class="sub" data-i18n="sub">DevTools Enabler didn't work out? Help us improve — it takes 10 seconds.</p>
@@ -76,6 +99,7 @@
   <div id="done" class="thanks hidden">
     <h2 data-i18n="thanksTitle">Thank you!</h2>
     <p data-i18n="thanksText">Your feedback helps us make DevTools Enabler better for everyone.</p>
+  </div>
   </div>
 
   <p class="meta" id="meta"></p>

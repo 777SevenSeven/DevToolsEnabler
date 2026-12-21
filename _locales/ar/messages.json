@@ -233,5 +233,59 @@
   },
   "consentNo": {
     "message": "لا، شكرًا"
+  },
+  "wuKicker": {
+    "message": "تحديث المنتج"
+  },
+  "wuTagline": {
+    "message": "تحكم أكبر، ووصول أوسع — ومجتمع ينمو باستمرار."
+  },
+  "wuReachTitle": {
+    "message": "المنتج يصل إلى المزيد من الناس"
+  },
+  "wuStatInstalls": {
+    "message": "تنزيلات من Chrome Web Store"
+  },
+  "wuStatWeekly": {
+    "message": "مستخدمون أسبوعيون عبر المتاجر"
+  },
+  "wuStatCountries": {
+    "message": "دول"
+  },
+  "wuStatStores": {
+    "message": "متاجر ودلائل"
+  },
+  "wuCountriesTitle": {
+    "message": "أبرز الدول"
+  },
+  "wuPlatformsTitle": {
+    "message": "المنصات"
+  },
+  "wuSoftonicTitle": {
+    "message": "الآن على Softonic"
+  },
+  "wuSoftonicText": {
+    "message": "تمت مراجعة DevTools Enabler وإدراجه على Softonic، وهي منصة دولية لاكتشاف البرامج — مع تغطية تحريرية بعدة لغات."
+  },
+  "wuSoftonicCta": {
+    "message": "اقرأ التقييم"
+  },
+  "wuChangesTitle": {
+    "message": "ما الذي تغيّر"
+  },
+  "wuThanks": {
+    "message": "شكرًا لكونك جزءًا من هذا. كل تثبيت وتقييم واقتراح يساعد في تشكيل الخطوات التالية للمشروع."
+  },
+  "roleCommunity": {
+    "message": "المجتمع"
+  },
+  "wuMetricNote": {
+    "message": "المستخدمون النشطون أسبوعيًا لا يروون القصة كاملة: DevTools Enabler أداة تُستخدم عند الحاجة ثم تُترك — يُفعّلها المستخدم عند الحاجة ثم يكمل يومه. التنزيلات والعودة عند حظر الموقع مرة أخرى هي ما يُظهر الأثر الحقيقي."
+  },
+  "wuCommunityMsg": {
+    "message": "ننمو بفضل المطورين وباحثي الأمن والمصممين والطلاب الذين يستخدمون أداتنا. شكرًا جزيلًا — أنا مطور مستقل أصلح المشاكل وأطوّر DevTools Enabler باستمرار. أي ملاحظات مرحب بها."
+  },
+  "wuCommunityCta": {
+    "message": "انضم إلى Discord"
   }
 }
