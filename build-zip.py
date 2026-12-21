@@ -1,12 +1,12 @@
 import zipfile, os, hashlib, json, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VERSION = '8.9.1'
+VERSION = '8.9.2'
 OUT = os.path.join(ROOT, 'dist', f'devtools-enabler-{VERSION}.zip')
 AMO_OUT = os.path.join(ROOT, 'dist', f'devtools-enabler-{VERSION}-amo.zip')
 
 INCLUDE = ['manifest.json', 'background.js', 'inject.js', 'isolated.js',
-           'release-notes.json', 'metrics.json']
+           'observer.js', 'release-notes.json', 'metrics.json']
 DIRS = ['src', '_locales']
 
 def collect():

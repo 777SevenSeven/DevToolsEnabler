@@ -18,5 +18,10 @@
     "date": "2026-12-21",
     "en": "[added] Chinese (Simplified) store listing + locale pack (zh_CN) — Chrome Web Store language parity.",
     "pt_BR": "[added] Listagem e pacote de idioma Chinês (Simplificado) (zh_CN) — paridade de idiomas na Chrome Web Store."
+  },
+  "8.9.2": {
+    "date": "2026-12-21",
+    "en": "[fixed] Packaging fix: restored observer.js in release builds — auto-protect detection works as documented.",
+    "pt_BR": "[fixed] Correção de empacotamento: observer.js restaurado nos builds de release — a detecção do auto-protect funciona conforme documentado."
   }
 }
