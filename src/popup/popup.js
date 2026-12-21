@@ -6,12 +6,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     el.innerHTML = chrome.i18n.getMessage(el.getAttribute('data-i18n-html'));
   });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    el.setAttribute('aria-label', chrome.i18n.getMessage(el.getAttribute('data-i18n-aria')));
+  });
 
   const uiLang = (chrome.i18n.getUILanguage() || 'pt-BR').toLowerCase();
   document.documentElement.lang = uiLang;
   document.documentElement.dir = uiLang.startsWith('ar') ? 'rtl' : 'ltr';
 
-  const domainName = document.getElementById('domain-name');
   const activityLog = document.getElementById('activity-log');
   const toggleBtn = document.getElementById('toggle-site-btn');
   const confirmBox = document.getElementById('confirm-reload');
@@ -101,8 +103,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       currentHostname = new URL(tab.url).hostname.replace(/^www\./, "");
     } catch(e) {}
 
-    domainName.textContent = currentHostname;
-
     sendMessage({ action: "GET_STATE", tabId: currentTabId, hostname: currentHostname }, (state) => {
       if (!state) return;
       currentEnabled = !!state.enabled;
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         warn.style.color = '#94a3b8';
         warn.style.marginTop = '8px';
         warn.textContent = chrome.i18n.getMessage("popupRefreshWarning");
-        document.querySelector('.domain').appendChild(warn);
+        document.querySelector('.main-container').prepend(warn);
       }
     }
 
@@ -196,29 +196,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     renderStats(stats);
 
+    // A seção de log só aparece quando existem bloqueios registrados
+    const logContainer = document.querySelector('.log-container');
+    if (!isEnabled || !logs || logs.length === 0) {
+      if (logContainer) logContainer.hidden = true;
+      return;
+    }
+    if (logContainer) logContainer.hidden = false;
+
     activityLog.innerHTML = '';
-    const logTitle = document.querySelector('.log-title');
-
-    if (!isEnabled) {
-      if (logTitle) logTitle.style.display = 'none';
-      const emptyDiv = document.createElement('div');
-      emptyDiv.className = 'empty-log';
-      emptyDiv.style.lineHeight = '1.5';
-      emptyDiv.style.marginTop = '8px';
-      emptyDiv.textContent = chrome.i18n.getMessage("popupEmptyLogDisabled");
-      activityLog.appendChild(emptyDiv);
-      return;
-    }
-
-    if (logTitle) logTitle.style.display = 'block';
-
-    if (!logs || logs.length === 0) {
-      const emptyDiv = document.createElement('div');
-      emptyDiv.className = 'empty-log';
-      emptyDiv.textContent = chrome.i18n.getMessage("popupEmptyLogWaiting");
-      activityLog.appendChild(emptyDiv);
-      return;
-    }
 
     // O log mais recente no topo
     const reversedLogs = [...logs].reverse();
@@ -259,10 +245,32 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const whatsNewBtn = document.getElementById('whats-new-link');
-  if (whatsNewBtn) {
-    whatsNewBtn.addEventListener('click', () => {
+  const whatsNewModal = document.getElementById('whatsnew-modal');
+  if (whatsNewBtn && whatsNewModal) {
+    const whatsNewYes = document.getElementById('whatsnew-yes');
+    const whatsNewNo = document.getElementById('whatsnew-no');
+
+    const openWhatsNew = () => {
       chrome.tabs.create({ url: chrome.runtime.getURL('src/onboarding/onboarding.html') });
       window.close();
+    };
+    const showModal = () => {
+      whatsNewModal.hidden = false;
+      whatsNewYes.focus();
+    };
+    const hideModal = () => {
+      whatsNewModal.hidden = true;
+      whatsNewBtn.focus();
+    };
+
+    whatsNewBtn.addEventListener('click', showModal);
+    whatsNewYes.addEventListener('click', openWhatsNew);
+    whatsNewNo.addEventListener('click', hideModal);
+    whatsNewModal.addEventListener('click', (e) => {
+      if (e.target === whatsNewModal) hideModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !whatsNewModal.hidden) hideModal();
     });
   }
 });

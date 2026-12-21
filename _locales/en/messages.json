@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "Cancel"
   },
+  "confirmWhatsNewMessage": {
+    "message": "Open the what's-new page? It opens in a new tab."
+  },
+  "confirmWhatsNewOpen": {
+    "message": "Open"
+  },
   "extremeModeLabel": {
     "message": "Extreme mode"
   },
@@ -112,28 +118,28 @@
     "message": "Welcome to DevTools Enabler"
   },
   "obWelcomeSub": {
-    "message": "Restore the browser tools that websites try to block."
+    "message": "Restore the <strong>browser tools</strong> that sites try to block."
   },
   "obStep1T": {
-    "message": "Pick a protected site"
+    "message": "Automatic protection"
   },
   "obStep1D": {
-    "message": "Open any website and click the DevTools Enabler icon in the toolbar."
+    "message": "When a site blocks <kbd>F12</kbd>, <strong>right-click</strong>, <strong>copy</strong> or <strong>text selection</strong>, the extension detects it and <strong>restores access</strong> — <em>no setup needed</em>."
   },
   "obStep2T": {
-    "message": "Turn protection on"
+    "message": "You are in control"
   },
   "obStep2D": {
-    "message": "Flip the switch for that site and reload the page when asked."
+    "message": "Click the <strong>extension icon</strong> on any tab to see what was blocked and toggle protection for that site."
   },
   "obStep3T": {
-    "message": "DevTools are back"
+    "message": "It does not replace DevTools"
   },
   "obStep3D": {
-    "message": "F12, right-click menus, copy and paste work again on that site."
+    "message": "DevTools Enabler restores access to the <strong>tools sites block</strong> — it works <em>alongside</em> the DevTools you already know."
   },
   "obPrivacyNote": {
-    "message": "Protection runs locally in your browser. No data leaves your device — telemetry is off unless you configure a collector."
+    "message": "Protection runs <strong>locally</strong> in your browser. The only data ever sent is <strong>anonymous counters</strong> (install/update, protections delivered, rating) — <strong>no IDs, no URLs, no usage tracking</strong>."
   },
   "obGitHub": {
     "message": "Source code on GitHub"
@@ -168,19 +174,142 @@
   "metricsAsOf": {
     "message": "Global stats as of $1"
   },
-  "reviewTitle": {
-    "message": "Enjoying DevTools Enabler?"
-  },
-  "reviewText": {
-    "message": "A quick review on the store helps other developers find it. It takes less than a minute."
-  },
-  "reviewButton": {
-    "message": "Rate it"
-  },
-  "reviewLater": {
-    "message": "Maybe later"
-  },
   "popupWhatsNew": {
     "message": "What's new"
+  },
+  "popupTelemetryLabel": {
+    "message": "Usage stats"
+  },
+  "popupTelemetryNote": {
+    "message": "off by default - event names only"
+  },
+  "popupTelemetryDismiss": {
+    "message": "Dismiss"
+  },
+  "popupPrivacyLink": {
+    "message": "Privacy policy"
+  },
+  "connectTitle": {
+    "message": "Connect with the creator"
+  },
+  "roleProject": {
+    "message": "Project"
+  },
+  "roleDeveloper": {
+    "message": "Developer"
+  },
+  "roleContact": {
+    "message": "Contact"
+  },
+  "connectEmail": {
+    "message": "Email"
+  },
+  "availableOn": {
+    "message": "Available on"
+  },
+  "verifiedPublisher": {
+    "message": "Verified publisher on Edge Add-ons and Softonic."
+  },
+  "feedbackTitle": {
+    "message": "Found a bug or have a suggestion?"
+  },
+  "feedbackText": {
+    "message": "Found a bug or have a suggestion? Your feedback helps <strong>improve DevTools Enabler</strong>. If you find a bug or have an idea, let the developer know!"
+  },
+  "feedbackReview": {
+    "message": "Leave a review on your extension store"
+  },
+  "consentTitle": {
+    "message": "Help improve DevTools Enabler"
+  },
+  "consentText": {
+    "message": "Allow <strong>anonymous usage stats</strong> — event names and counts only, <strong>never URLs, sites or content</strong> — to help improve the extension. You can <strong>change this anytime</strong>."
+  },
+  "consentYes": {
+    "message": "Share anonymous stats"
+  },
+  "consentNo": {
+    "message": "No thanks"
+  },
+  "consentDoneYes": {
+    "message": "Thanks! Anonymous stats are on."
+  },
+  "consentDoneNo": {
+    "message": "No problem — no stats will be collected."
+  },
+  "wuReachTitle": {
+    "message": "We're reaching further"
+  },
+  "wuStatInstalls": {
+    "message": "Chrome Web Store downloads"
+  },
+  "wuStatWeekly": {
+    "message": "weekly users across stores"
+  },
+  "wuStatCountries": {
+    "message": "countries"
+  },
+  "wuStatStores": {
+    "message": "stores & directories"
+  },
+  "wuSoftonicTitle": {
+    "message": "Now on Softonic"
+  },
+  "wuSoftonicText": {
+    "message": "DevTools Enabler was reviewed and listed on Softonic, an international software discovery platform — with editorial coverage in multiple languages."
+  },
+  "wuSoftonicCta": {
+    "message": "Read the review"
+  },
+  "wuChangesTitle": {
+    "message": "What's changed"
+  },
+  "wuThanks": {
+    "message": "Thank you for being part of this. Every install, review and suggestion shapes what comes next."
+  },
+  "roleCommunity": {
+    "message": "Community"
+  },
+  "wuMetricNote": {
+    "message": "Weekly active users isn't the whole story: DevTools Enabler is a use-it-and-go tool — people enable it when they need it, then move on. Downloads and coming back when a site blocks them again tell the real story."
+  },
+  "wuCommunityMsg": {
+    "message": "We're growing thanks to developers, security researchers, and designers & students who rely on this tool. Thank you — I'm a solo dev constantly fixing issues and improving DevTools Enabler. Any feedback is welcome."
+  },
+  "wuCommunityCta": {
+    "message": "Join us on Discord"
+  },
+  "wuRateTitle": {
+    "message": "Used the previous version?"
+  },
+  "wuRateText": {
+    "message": "Tap a star — your rating goes <strong>straight to the developer</strong> and shapes the next update."
+  },
+  "skipToContent": {
+    "message": "Skip to content"
+  },
+  "wuRateThanks": {
+    "message": "Thanks! Rating recorded."
+  },
+  "wuRateStore": {
+    "message": "Prefer the store page? Review there →"
+  },
+  "wuCurrentVersion": {
+    "message": "current version"
+  },
+  "feedbackStore": {
+    "message": "Leave a review on the store →"
+  },
+  "rnAdded": {
+    "message": "Added"
+  },
+  "rnFixed": {
+    "message": "Fixed"
+  },
+  "rnChanged": {
+    "message": "Changed"
+  },
+  "rnOther": {
+    "message": "Other"
   }
 }

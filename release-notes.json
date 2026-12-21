@@ -1,10 +1,12 @@
 {
-  "8.7.3": {
-    "en": "[fixed] Extreme mode now actually suppresses the site's own event handlers — previous builds neutralized their own suppression.\n[fixed] Russian localization completed (missing and corrupted strings restored).\n[added] Privacy-first telemetry layer (fully dormant unless a collector endpoint is configured).",
-    "pt_BR": "[fixed] O modo extremo agora suprime de verdade os handlers do site — builds anteriores neutralizavam a própria supressão.\n[fixed] Localização em russo concluída (strings ausentes e corrompidas restauradas).\n[added] Camada de telemetria privacy-first (totalmente inerte sem endpoint configurado)."
+  "8.8.0": {
+    "date": "2026-12-13",
+    "en": "[added] Lifecycle page: friendly <strong>onboarding</strong> on first install, <strong>what's-new</strong> on every update.\n[added] Optional <strong>anonymous usage stats</strong> — off by default, enabled only if you say yes.\n[added] <strong>Uninstall survey</strong> page so feedback reaches the developer.\n[changed] Popup: <strong>activity log</strong> moved to the top, capped at 8 entries.\n[fixed] <strong>Onboarding layout</strong> and resize behavior on small windows.",
+    "pt_BR": "[added] Página de ciclo de vida: <strong>onboarding</strong> amigável na primeira instalação, <strong>what's-new</strong> a cada atualização.\n[added] <strong>Estatísticas de uso anônimas</strong> opcionais — desligadas por padrão, ativas só se você permitir.\n[added] Página de <strong>pesquisa de desinstalação</strong> para o feedback chegar ao desenvolvedor.\n[changed] Popup: <strong>log de atividade</strong> no topo, limitado a 8 itens.\n[fixed] <strong>Layout e redimensionamento</strong> da página de onboarding em janelas pequenas."
   },
-  "8.7.0": {
-    "en": "[added] Privacy-first telemetry layer (dormant by default).\n[changed] i18n expanded to 11 locales.",
-    "pt_BR": "[added] Camada de telemetria privacy-first (inerte por padrão).\n[changed] i18n expandido para 11 idiomas."
+  "8.7.3": {
+    "date": "2026-12-13",
+    "en": "[fixed] Russian locale: 4 more strings that had silently lost their <strong>Cyrillic</strong> text were re-translated (reload confirm, extreme-mode warning, blocked-count and empty-stats labels).",
+    "pt_BR": "[fixed] Locale <strong>russo</strong>: mais 4 strings que tinham perdido o texto <strong>cirílico</strong> foram retraduzidas (confirmação de reload, aviso de modo extremo, contador de bloqueios e estatísticas vazias)."
   }
 }

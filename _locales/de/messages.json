@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "Abbrechen"
   },
+  "confirmWhatsNewMessage": {
+    "message": "Neuigkeiten-Seite öffnen? Sie wird in einem neuen Tab geöffnet."
+  },
+  "confirmWhatsNewOpen": {
+    "message": "Öffnen"
+  },
   "extremeModeLabel": {
     "message": "Extremmodus"
   },
@@ -112,28 +118,28 @@
     "message": "Willkommen bei DevTools Enabler"
   },
   "obWelcomeSub": {
-    "message": "Stellen Sie die Browser-Tools wieder her, die Websites zu blockieren versuchen."
+    "message": "Stelle die <strong>Browser-Werkzeuge</strong> wieder her, die Websites blockieren wollen."
   },
   "obStep1T": {
-    "message": "Wähle eine geschützte Website aus"
+    "message": "Automatischer Schutz"
   },
   "obStep1D": {
-    "message": "Öffnen Sie eine beliebige Website und klicken Sie in der Symbolleiste auf das Symbol „DevTools Enabler“."
+    "message": "Wenn eine Website <kbd>F12</kbd>, <strong>Rechtsklick</strong>, <strong>Kopieren</strong> oder <strong>Textauswahl</strong> blockiert, erkennt die Erweiterung es und <strong>stellt den Zugriff wieder her</strong> — <em>ohne Einrichtung</em>."
   },
   "obStep2T": {
-    "message": "Schutz aktivieren"
+    "message": "Du hast die Kontrolle"
   },
   "obStep2D": {
-    "message": "Schalten Sie den Schalter für diese Website um und laden Sie die Seite neu, wenn Sie dazu aufgefordert werden."
+    "message": "Klicke auf das <strong>Erweiterungssymbol</strong> in einem beliebigen Tab, um zu sehen, was blockiert wurde, und den Schutz der Website ein- oder auszuschalten."
   },
   "obStep3T": {
-    "message": "Die Entwicklertools sind zurück"
+    "message": "Ersetzt nicht die DevTools"
   },
   "obStep3D": {
-    "message": "F12, Kontextmenüs, Kopieren und Einfügen funktionieren auf dieser Website wieder."
+    "message": "DevTools Enabler stellt den Zugriff auf die <strong>von Websites blockierten Werkzeuge</strong> wieder her — es funktioniert <em>zusammen</em> mit dem DevTools, das du bereits kennst."
   },
   "obPrivacyNote": {
-    "message": "Der Schutz wird lokal in Ihrem Browser ausgeführt. Es verlassen keine Daten Ihr Gerät – die Telemetrie ist deaktiviert, es sei denn, Sie konfigurieren einen Sammler."
+    "message": "Der Schutz läuft <strong>lokal</strong> in deinem Browser. Die einzigen gesendeten Daten sind <strong>anonyme Zähler</strong> (Installation/Update, geleistete Schutzmaßnahmen, Bewertung) — <strong>keine IDs, keine URLs, kein Nutzungs-Tracking</strong>."
   },
   "obGitHub": {
     "message": "Sieh den Quellcode auf GitHub"
@@ -168,19 +174,142 @@
   "metricsAsOf": {
     "message": "Globale Statistiken ab dem $1"
   },
-  "reviewTitle": {
-    "message": "Gefällt Ihnen der DevTools Enabler?"
-  },
-  "reviewText": {
-    "message": "Eine kurze Bewertung im Store hilft anderen Entwicklern, ihn zu finden. Es dauert weniger als eine Minute."
-  },
-  "reviewButton": {
-    "message": "Bewertung abgeben"
-  },
-  "reviewLater": {
-    "message": "Vielleicht später"
-  },
   "popupWhatsNew": {
     "message": "Was ist neu"
+  },
+  "popupTelemetryLabel": {
+    "message": "Statistiken"
+  },
+  "popupTelemetryNote": {
+    "message": "standardmäßig aus - nur Ereignisnamen"
+  },
+  "popupTelemetryDismiss": {
+    "message": "Ausblenden"
+  },
+  "popupPrivacyLink": {
+    "message": "Datenschutzerklärung"
+  },
+  "connectTitle": {
+    "message": "Mit dem Entwickler verbinden"
+  },
+  "roleProject": {
+    "message": "Projekt"
+  },
+  "roleDeveloper": {
+    "message": "Entwickler"
+  },
+  "roleContact": {
+    "message": "Kontakt"
+  },
+  "connectEmail": {
+    "message": "E-Mail"
+  },
+  "availableOn": {
+    "message": "Verfügbar auf"
+  },
+  "verifiedPublisher": {
+    "message": "Verifizierter Herausgeber bei Edge Add-ons und Softonic."
+  },
+  "feedbackTitle": {
+    "message": "Fehler gefunden oder Vorschlag?"
+  },
+  "feedbackText": {
+    "message": "Einen Bug gefunden oder einen Vorschlag? Dein Feedback hilft, <strong>DevTools Enabler zu verbessern</strong>. Melde Fehler oder Ideen dem Entwickler."
+  },
+  "feedbackReview": {
+    "message": "Bewertung im Store hinterlassen"
+  },
+  "consentTitle": {
+    "message": "Hilf mit, DevTools Enabler zu verbessern"
+  },
+  "consentText": {
+    "message": "<strong>Anonyme Nutzungsstatistiken</strong> erlauben — nur Ereignisnamen und Zähler, <strong>nie URLs, Websites oder Inhalte</strong> — um die Erweiterung zu verbessern. Du kannst das <strong>jederzeit ändern</strong>."
+  },
+  "consentYes": {
+    "message": "Anonyme Statistiken teilen"
+  },
+  "consentNo": {
+    "message": "Nein danke"
+  },
+  "consentDoneYes": {
+    "message": "Danke! Anonyme Statistiken sind an."
+  },
+  "consentDoneNo": {
+    "message": "Kein Problem — es werden keine Statistiken erhoben."
+  },
+  "wuReachTitle": {
+    "message": "Wir erreichen mehr Menschen"
+  },
+  "wuStatInstalls": {
+    "message": "Downloads im Chrome Web Store"
+  },
+  "wuStatWeekly": {
+    "message": "wöchentliche Nutzer über alle Stores"
+  },
+  "wuStatCountries": {
+    "message": "Länder"
+  },
+  "wuStatStores": {
+    "message": "Stores & Verzeichnisse"
+  },
+  "wuSoftonicTitle": {
+    "message": "Jetzt auf Softonic"
+  },
+  "wuSoftonicText": {
+    "message": "DevTools Enabler wurde auf Softonic bewertet und gelistet — einer internationalen Software-Entdeckungsplattform — mit redaktionellen Bewertungen in mehreren Sprachen."
+  },
+  "wuSoftonicCta": {
+    "message": "Bewertung lesen"
+  },
+  "wuChangesTitle": {
+    "message": "Was sich geändert hat"
+  },
+  "wuThanks": {
+    "message": "Danke, dass du Teil davon bist. Jede Installation, Bewertung und jeder Vorschlag prägt die nächsten Schritte des Projekts."
+  },
+  "roleCommunity": {
+    "message": "Community"
+  },
+  "wuMetricNote": {
+    "message": "Wöchentliche aktive Nutzer erzählen nicht die ganze Geschichte: DevTools Enabler ist ein Tool für den Moment — man aktiviert es, wenn man es braucht, und macht weiter. Downloads und die Rückkehr, wenn eine Seite wieder blockiert, zeigen die echte Wirkung."
+  },
+  "wuCommunityMsg": {
+    "message": "Wir wachsen dank Entwicklerinnen und Entwicklern, Sicherheitsforschenden sowie Designerinnen und Studierenden, die unser Tool nutzen. Vielen Dank — ich bin ein Solo-Dev, der ständig Fehler behebt und DevTools Enabler verbessert. Jedes Feedback ist willkommen."
+  },
+  "wuCommunityCta": {
+    "message": "Discord beitreten"
+  },
+  "wuRateTitle": {
+    "message": "Vorherige Version genutzt?"
+  },
+  "wuRateText": {
+    "message": "Tippe auf einen Stern — deine Bewertung geht <strong>direkt an den Entwickler</strong> und prägt das nächste Update."
+  },
+  "skipToContent": {
+    "message": "Zum Inhalt springen"
+  },
+  "wuRateThanks": {
+    "message": "Danke! Bewertung gespeichert."
+  },
+  "wuRateStore": {
+    "message": "Lieber die Store-Seite? Dort bewerten →"
+  },
+  "wuCurrentVersion": {
+    "message": "aktuelle Version"
+  },
+  "feedbackStore": {
+    "message": "Im Store bewerten →"
+  },
+  "rnAdded": {
+    "message": "Hinzugefügt"
+  },
+  "rnFixed": {
+    "message": "Behoben"
+  },
+  "rnChanged": {
+    "message": "Geändert"
+  },
+  "rnOther": {
+    "message": "Sonstiges"
   }
 }

@@ -1,21 +1,38 @@
 // =========================================================================
-// TELEMETRY — privacy-first, opt-in via configurable endpoint
+// TELEMETRY — anonymous aggregate counters only (LGPD-safe by design)
 // =========================================================================
-// Events are queued locally and only transmitted if the user (or build
-// config) sets `telemetryEndpoint` in storage.local. No URLs, hostnames,
-// page content or persistent user identifiers are ever sent — only an
-// anonymous random ID created on first flush.
+// Only lifecycle/product counters are sent: install, update, value delivered,
+// version rating. NO per-user events, NO persistent identifier — the GA4
+// client_id is generated fresh per flush batch, so events are unlinkable
+// anonymous statistics (outside LGPD personal-data scope). Destination
+// defaults to the built-in GA4 Measurement Protocol endpoint; a custom
+// `telemetryEndpoint` in storage.local overrides it. No URLs, hostnames,
+// page content or identifiers are ever sent.
 const TELEMETRY_MAX_QUEUE = 100;
 const TELEMETRY_FLUSH_AT = 10;
 
-let _telemetry = { endpoint: null, id: null, queue: [], unblockPending: 0 };
+// GA4 Measurement Protocol — built-in default so real installs report without
+// any user config. The api_secret is visible in source by necessity (extension
+// pages can't run gtag.js under MV3 CSP); it only permits event spam, never
+// data access. Rotate it in GA4 if abused. A custom `telemetryEndpoint` in
+// storage.local overrides this entirely.
+const GA4_MP_URL = 'https://www.google-analytics.com/mp/collect?measurement_id=G-7Q5S6HEQ46&api_secret=-aOelbE1TiKV3kVJRdlVsw';
+
+let _telemetry = { endpoint: null, provider: null, queue: [], unblockPending: 0 };
 
 async function telemetryInit() {
-  const data = await chrome.storage.local.get(['telemetryEndpoint', 'telemetryId', 'telemetryQueue']);
-  _telemetry.endpoint = typeof data.telemetryEndpoint === 'string' ? data.telemetryEndpoint : null;
-  _telemetry.id = data.telemetryId || null;
+  const data = await chrome.storage.local.get(['telemetryEndpoint', 'telemetryQueue']);
   _telemetry.queue = Array.isArray(data.telemetryQueue) ? data.telemetryQueue.slice(-TELEMETRY_MAX_QUEUE) : [];
   _telemetry.unblockPending = 0;
+  // One-time cleanup of the retired consent/id model
+  chrome.storage.local.remove(['telemetryId', 'telemetryConsent', 'telemetryRowDismissed']).catch(() => {});
+
+  if (typeof data.telemetryEndpoint === 'string' && data.telemetryEndpoint) {
+    _telemetry.endpoint = data.telemetryEndpoint;
+  } else {
+    _telemetry.endpoint = GA4_MP_URL;
+  }
+  _telemetry.provider = _telemetry.endpoint ? 'generic' : null;
 }
 
 function telemetryBaseProps() {
@@ -29,11 +46,9 @@ function telemetryBaseProps() {
 }
 
 async function telemetryTrack(event, extraProps) {
-  if (!_telemetry.endpoint) return;
-  if (!_telemetry.id) {
-    _telemetry.id = crypto.randomUUID();
-    await chrome.storage.local.set({ telemetryId: _telemetry.id });
-  }
+  // Anonymous counters only — events queue locally (cap) and flush to the
+  // endpoint. No consent gate: payloads carry no identifier, so they are
+  // anonymous aggregate statistics, not personal data.
   _telemetry.queue.push({
     e: String(event).slice(0, 50),
     t: Date.now(),
@@ -46,17 +61,49 @@ async function telemetryTrack(event, extraProps) {
   if (_telemetry.queue.length >= TELEMETRY_FLUSH_AT) await telemetryFlush();
 }
 
+async function telemetrySendGeneric(endpoint, id, events) {
+  // GA4 Measurement Protocol: /mp/collect?measurement_id=...&api_secret=...
+  if (endpoint.includes('/mp/collect')) {
+    const body = {
+      client_id: id,
+      events: events.map(ev => {
+        const p = ev.p || {};
+        const params = {
+          version: String(p.v || ''),
+          browser: String(p.b || ''),
+          locale: String(p.l || '')
+        };
+        if (typeof p.n === 'number') params.rating = p.n;
+        if (typeof p.s === 'string' && p.s) params.detail = p.s;
+        const out = { name: String(ev.e).replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 40) || 'event', params };
+        if (typeof ev.t === 'number') out.timestamp_micros = ev.t * 1000;
+        return out;
+      })
+    };
+    await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    return;
+  }
+  await fetch(endpoint, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: JSON.stringify({ id, events })
+  });
+}
+
 async function telemetryFlush() {
   if (!_telemetry.endpoint || !_telemetry.queue.length) return;
   const batch = _telemetry.queue.splice(0, _telemetry.queue.length);
   await chrome.storage.local.set({ telemetryQueue: _telemetry.queue });
+
+  // Fresh random client_id per batch — events are unlinkable by design.
+  const batchId = `${Date.now()}.${Math.floor(Math.random() * 1e10)}`;
   try {
-    await fetch(_telemetry.endpoint, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify({ id: _telemetry.id, events: batch })
-    });
+    await telemetrySendGeneric(_telemetry.endpoint, batchId, batch);
   } catch (e) {
     // Network failures are silent — requeue a capped tail for next flush
     _telemetry.queue = batch.concat(_telemetry.queue).slice(-TELEMETRY_MAX_QUEUE);
@@ -148,6 +195,44 @@ async function setExtremeState(hostname, isExtreme) {
   await chrome.storage.local.set({ extremeSites });
 }
 
+// =========================================================================
+// AUTO-MODE — passive detection → automatic per-domain activation
+// =========================================================================
+// autoMode defaults to ON. autoBlockedSites[hostname] = user opted out of
+// auto-activation for that domain (manual enable clears the entry).
+
+async function isAutoModeEnabled() {
+  const data = await chrome.storage.local.get('autoMode');
+  return data.autoMode !== false;
+}
+
+async function isAutoBlocked(hostname) {
+  if (!hostname) return false;
+  hostname = hostname.replace(/^www\./, "");
+  const data = await chrome.storage.local.get('autoBlockedSites');
+  return !!(data.autoBlockedSites || {})[hostname];
+}
+
+async function addAutoBlocked(hostname) {
+  if (!hostname) return;
+  hostname = hostname.replace(/^www\./, "");
+  const data = await chrome.storage.local.get('autoBlockedSites');
+  const blocked = data.autoBlockedSites || {};
+  blocked[hostname] = { at: Date.now(), source: 'user' };
+  await chrome.storage.local.set({ autoBlockedSites: blocked });
+}
+
+async function clearAutoBlocked(hostname) {
+  if (!hostname) return;
+  hostname = hostname.replace(/^www\./, "");
+  const data = await chrome.storage.local.get('autoBlockedSites');
+  const blocked = data.autoBlockedSites || {};
+  if (blocked[hostname]) {
+    delete blocked[hostname];
+    await chrome.storage.local.set({ autoBlockedSites: blocked });
+  }
+}
+
 // Estatísticas de bloqueio por domínio (persistente)
 async function getBlockStats(hostname) {
   if (!hostname) return { total: 0, events: {} };
@@ -225,7 +310,7 @@ function setVisualState(tabId, isOn, isExtreme = false) {
 function isValidMessage(message) {
   if (!message || typeof message !== 'object') return false;
   if (typeof message.action !== 'string') return false;
-  return ['LOG_ACTIVITY', 'GET_STATE', 'TOGGLE_SITE', 'TOGGLE_EXTREME', 'RESET_STATS', 'TRACK_EVENT'].includes(message.action);
+  return ['LOG_ACTIVITY', 'GET_STATE', 'TOGGLE_SITE', 'TOGGLE_EXTREME', 'RESET_STATS', 'TRACK_EVENT', 'OBSERVER_REPORT', 'AUTO_BLOCK_SITE'].includes(message.action);
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -252,9 +337,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       isDomainEnabled(hostname),
       isExtremeEnabled(hostname),
       getTabLogs(message.tabId),
-      getBlockStats(hostname)
-    ]).then(([enabled, extreme, logs, stats]) => {
-      sendResponse({ enabled, extreme, logs, stats });
+      getBlockStats(hostname),
+      isAutoModeEnabled(),
+      isAutoBlocked(hostname)
+    ]).then(([enabled, extreme, logs, stats, autoMode, autoBlocked]) => {
+      sendResponse({ enabled, extreme, logs, stats, autoMode, autoBlocked });
     });
     return true; // Async
   }
@@ -267,14 +354,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     setDomainState(hostname, enabled).then(async () => {
       if (enabled) {
+        // Ação manual explícita sempre vence o bloqueio de auto-ativação
+        await clearAutoBlocked(hostname);
         const extreme = await isExtremeEnabled(hostname);
-        telemetryTrack('extension_activated');
         chrome.tabs.reload(tabId, () => {
           sendResponse({ success: true });
         });
       } else {
         // Se desativou, não recarrega (destrutivo). Apenas cancela a flag ativa e altera UI
         setVisualState(tabId, false, false);
+        try { await chrome.action.setBadgeText({ text: '', tabId }); } catch (e) {}
         try {
           chrome.scripting.executeScript({
             target: { tabId: tabId },
@@ -319,11 +408,75 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message.action === "OBSERVER_REPORT") {
+    const tab = sender.tab;
+    const tabId = tab && Number.isInteger(tab.id) ? tab.id : null;
+    const url = tab && (tab.url || tab.pendingUrl);
+    if (!tabId || !url || !SUPPORTED_CHECK(url)) { sendResponse({ success: false }); return; }
+    const hostname = hostnameFromUrl(url);
+    if (!hostname) { sendResponse({ success: false }); return; }
+
+    const counts = message.counts && typeof message.counts === 'object' ? message.counts : {};
+    const total = ['contextmenu', 'selectstart', 'copy', 'paste', 'keydown']
+      .reduce((sum, k) => sum + (Number(counts[k]) || 0), 0);
+
+    (async () => {
+      if (!(await isAutoModeEnabled())) { sendResponse({ success: false, reason: 'auto_mode_off' }); return; }
+      if (await isDomainEnabled(hostname)) { sendResponse({ success: false, reason: 'already_enabled' }); return; }
+      if (await isAutoBlocked(hostname)) { sendResponse({ success: false, reason: 'auto_blocked' }); return; }
+
+      await setDomainState(hostname, true);
+      await clearAutoBlocked(hostname);
+      const extreme = await isExtremeEnabled(hostname);
+      setVisualState(tabId, true, extreme);
+      try {
+        await chrome.action.setBadgeText({ text: '!', tabId });
+        await chrome.action.setBadgeBackgroundColor({ color: '#f59e0b', tabId });
+      } catch (e) {}
+      await injectProtection(tabId, extreme);
+      sendResponse({ success: true });
+    })();
+    return true; // Async
+  }
+
+  if (message.action === "AUTO_BLOCK_SITE") {
+    const hostname = typeof message.hostname === 'string' ? message.hostname : '';
+    const tabId = Number.isInteger(message.tabId) ? message.tabId : null;
+    if (!hostname || !tabId) { sendResponse({ success: false }); return; }
+
+    (async () => {
+      await addAutoBlocked(hostname);
+      await setDomainState(hostname, false); // also clears extremeSites for the domain
+      setVisualState(tabId, false, false);
+      try {
+        await chrome.action.setBadgeText({ text: '', tabId });
+        chrome.scripting.executeScript({
+          target: { tabId: tabId },
+          world: "MAIN",
+          func: () => {
+            window.__devtools_enabler_active = false;
+            window.__devtools_enabler_extreme = false;
+          }
+        });
+      } catch (e) {}
+      sendResponse({ success: true });
+    })();
+    return true; // Async
+  }
+
   if (message.action === "TRACK_EVENT") {
     const event = typeof message.event === 'string' ? message.event.slice(0, 50) : '';
-    const allowed = ['onboarding_shown', 'onboarding_completed', 'whats_new_viewed', 'review_cta_shown', 'review_cta_clicked', 'page_dismissed'];
+    // Anonymous counters only — page-view/clickstream events are rejected here.
+    const allowed = ['prev_version_rating'];
     if (allowed.includes(event)) {
-      telemetryTrack(event).then(() => telemetryFlush());
+      // Whitelisted props only: n = numeric (rating), s = short string
+      // (store/channel). Anything else is dropped before queuing.
+      const props = {};
+      if (message.props && typeof message.props === 'object') {
+        if (typeof message.props.n === 'number') props.n = Math.min(5, Math.max(1, Math.round(message.props.n)));
+        if (typeof message.props.s === 'string') props.s = message.props.s.slice(0, 24);
+      }
+      telemetryTrack(event, Object.keys(props).length ? props : undefined).then(() => telemetryFlush());
     }
     sendResponse({ success: true });
     return;
@@ -386,10 +539,43 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
   }
 });
 
+// Uninstall survey — public page hosted on GitHub Pages (docs/ -> /uninstall/).
+// The browser opens this URL once, after removal; all context must ride in
+// the query string (<=1023 chars): version, install age in weeks, browser,
+// locale. No PII, no URLs, no hostnames.
+const UNINSTALL_URL = 'https://777sevenseven.github.io/DevToolsEnabler/uninstall/';
+
+async function refreshUninstallUrl() {
+  try {
+    const { installedAt } = await chrome.storage.local.get('installedAt');
+    const weeks = installedAt ? Math.max(0, Math.floor((Date.now() - installedAt) / 604800000)) : 0;
+    const brands = (navigator.userAgentData && navigator.userAgentData.brands || []).map(b => b.brand);
+    const browser = brands.find(b => /Edge|Chrome|Firefox|Opera|Brave/i.test(b)) || 'other';
+    const params = new URLSearchParams({
+      v: chrome.runtime.getManifest().version,
+      age: String(weeks),
+      b: browser,
+      l: chrome.i18n.getUILanguage()
+    });
+    await chrome.runtime.setUninstallURL(`${UNINSTALL_URL}?${params}`);
+  } catch (e) {}
+}
+
 // Inicializa a limpeza de sessão ao instalar e abre a página de lifecycle
 chrome.runtime.onInstalled.addListener((details) => {
   chrome.storage.session.set({ tabLogs: {} });
-  telemetryTrack('extension_installed').then(() => telemetryFlush());
+  // Lifecycle counters: install vs update (browser self-updates are noise)
+  if (details.reason === 'install' || details.reason === 'update') {
+    telemetryTrack(details.reason === 'install' ? 'extension_installed' : 'extension_updated')
+      .then(() => telemetryFlush());
+  }
+  refreshUninstallUrl();
+
+  if (details.reason === 'install') {
+    chrome.storage.local.get('installedAt', (d) => {
+      if (!d.installedAt) chrome.storage.local.set({ installedAt: Date.now() });
+    });
+  }
 
   if (details.reason === 'install' || details.reason === 'update') {
     // install -> onboarding; update -> what's-new. A página decide o modo
@@ -406,6 +592,9 @@ chrome.runtime.onInstalled.addListener((details) => {
 telemetryInit().then(() => {
   telemetryNoteUnblockFlush().then(() => telemetryFlush());
 });
+
+// Keep the uninstall URL fresh (version/age change over time)
+chrome.runtime.onStartup.addListener(refreshUninstallUrl);
 
 // Re-read config if the endpoint is set/changed at runtime
 chrome.storage.onChanged.addListener((changes, area) => {

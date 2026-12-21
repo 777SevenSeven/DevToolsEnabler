@@ -1,5 +1,7 @@
 # Store Copy Deck — DevToolsEnabler — 2026-12-13
 
+> ⚠️ **SUPERSEDED (privacy sections)** — the "no data collection / no telemetry" claims below are stale as of 2026-12-21 (anonymous aggregate counters now ship). Use `store-disclosure-update-2026-12-21.md` for all privacy/disclosure copy. Everything else in this deck still applies.
+
 **Skill:** `/store-optimization` · **Inputs:** `multilingual-seo-ptBR-2026-12.md` + `discoverability-review.md` (EN golden phrases)
 **Status:** DRAFT — awaiting owner approval before `/distribution-automation` entry. Verify character limits in each dashboard before publishing (limits noted are conservative approximations).
 

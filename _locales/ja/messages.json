@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "キャンセル"
   },
+  "confirmWhatsNewMessage": {
+    "message": "新着情報ページを開きますか？新しいタブで開きます。"
+  },
+  "confirmWhatsNewOpen": {
+    "message": "開く"
+  },
   "extremeModeLabel": {
     "message": "エクストリームモード"
   },
@@ -112,28 +118,28 @@
     "message": "DevTools Enablerへようこそ"
   },
   "obWelcomeSub": {
-    "message": "ウェブサイトがブロックしようとするブラウザツールを復元します。"
+    "message": "Restore the <strong>browser tools</strong> that sites try to block."
   },
   "obStep1T": {
-    "message": "保護されたサイトを選択する"
+    "message": "自動保護"
   },
   "obStep1D": {
-    "message": "任意のウェブサイトを開き、ツールバーのDevTools Enablerアイコンをクリックします。"
+    "message": "When a site blocks <kbd>F12</kbd>, <strong>right-click</strong>, <strong>copy</strong> or <strong>text selection</strong>, the extension detects it and <strong>restores access</strong> — <em>no setup needed</em>."
   },
   "obStep2T": {
-    "message": "保護をオンにする"
+    "message": "コントロールはあなたに"
   },
   "obStep2D": {
-    "message": "該当するサイトのスイッチを切り替え、求められたらページを再読み込みします。"
+    "message": "Click the <strong>extension icon</strong> on any tab to see what was blocked and toggle protection for that site."
   },
   "obStep3T": {
-    "message": "DevToolsが復活"
+    "message": "DevToolsの代替ではありません"
   },
   "obStep3D": {
-    "message": "F12、右クリックメニュー、コピーと貼り付けがそのサイトで再び機能します。"
+    "message": "DevTools Enabler restores access to the <strong>tools sites block</strong> — it works <em>alongside</em> the DevTools you already know."
   },
   "obPrivacyNote": {
-    "message": "保護はブラウザ内でローカルに実行されます。データはデバイスから送信されません。コレクターを設定しない限り、テレメトリはオフになっています。"
+    "message": "Protection runs <strong>locally</strong> in your browser. The only data ever sent is <strong>anonymous counters</strong> (install/update, protections delivered, rating) — <strong>no IDs, no URLs, no usage tracking</strong>."
   },
   "obGitHub": {
     "message": "GitHubのソースコード"
@@ -168,19 +174,142 @@
   "metricsAsOf": {
     "message": "$1時点のグローバル統計"
   },
-  "reviewTitle": {
-    "message": "DevTools Enablerをお楽しみいただいていますか？"
-  },
-  "reviewText": {
-    "message": "ストアに簡単なレビューを投稿すると、他の開発者がストアを見つけやすくなります。1分もかかりません。"
-  },
-  "reviewButton": {
-    "message": "評価する"
-  },
-  "reviewLater": {
-    "message": "後で"
-  },
   "popupWhatsNew": {
     "message": "▼更新情報"
+  },
+  "popupTelemetryLabel": {
+    "message": "Usage stats"
+  },
+  "popupTelemetryNote": {
+    "message": "off by default - event names only"
+  },
+  "popupTelemetryDismiss": {
+    "message": "Dismiss"
+  },
+  "popupPrivacyLink": {
+    "message": "Privacy policy"
+  },
+  "connectTitle": {
+    "message": "クリエイターとつながる"
+  },
+  "roleProject": {
+    "message": "プロジェクト"
+  },
+  "roleDeveloper": {
+    "message": "開発者"
+  },
+  "roleContact": {
+    "message": "連絡先"
+  },
+  "connectEmail": {
+    "message": "メール"
+  },
+  "availableOn": {
+    "message": "対応ストア"
+  },
+  "verifiedPublisher": {
+    "message": "Edge Add-onsとSoftonicで認証済みパブリッシャー。"
+  },
+  "feedbackTitle": {
+    "message": "バグやご提案はありますか？"
+  },
+  "feedbackText": {
+    "message": "Found a bug or have a suggestion? Your feedback helps <strong>improve DevTools Enabler</strong>. If you find a bug or have an idea, let the developer know!"
+  },
+  "feedbackReview": {
+    "message": "ストアでレビューを書く"
+  },
+  "consentTitle": {
+    "message": "DevTools Enablerの改善にご協力ください"
+  },
+  "consentText": {
+    "message": "Allow <strong>anonymous usage stats</strong> — event names and counts only, <strong>never URLs, sites or content</strong> — to help improve the extension. You can <strong>change this anytime</strong>."
+  },
+  "consentYes": {
+    "message": "統計を共有する"
+  },
+  "consentNo": {
+    "message": "今はしない"
+  },
+  "consentDoneYes": {
+    "message": "Thanks! Anonymous stats are on."
+  },
+  "consentDoneNo": {
+    "message": "No problem - no stats will be collected."
+  },
+  "wuReachTitle": {
+    "message": "We're reaching further"
+  },
+  "wuStatInstalls": {
+    "message": "Chrome Web Store downloads"
+  },
+  "wuStatWeekly": {
+    "message": "weekly users across stores"
+  },
+  "wuStatCountries": {
+    "message": "countries"
+  },
+  "wuStatStores": {
+    "message": "stores & directories"
+  },
+  "wuSoftonicTitle": {
+    "message": "Now on Softonic"
+  },
+  "wuSoftonicText": {
+    "message": "DevTools Enabler was reviewed and listed on Softonic, an international software discovery platform — with editorial coverage in multiple languages."
+  },
+  "wuSoftonicCta": {
+    "message": "Read the review"
+  },
+  "wuChangesTitle": {
+    "message": "What's changed"
+  },
+  "wuThanks": {
+    "message": "Thank you for being part of this. Every install, review and suggestion shapes what comes next."
+  },
+  "roleCommunity": {
+    "message": "Community"
+  },
+  "wuMetricNote": {
+    "message": "Weekly active users isn't the whole story: DevTools Enabler is a use-it-and-go tool — people enable it when they need it, then move on. Downloads and coming back when a site blocks them again tell the real story."
+  },
+  "wuCommunityMsg": {
+    "message": "We're growing thanks to developers, security researchers, and designers & students who rely on this tool. Thank you — I'm a solo dev constantly fixing issues and improving DevTools Enabler. Any feedback is welcome."
+  },
+  "wuCommunityCta": {
+    "message": "Join us on Discord"
+  },
+  "wuRateTitle": {
+    "message": "Used the previous version?"
+  },
+  "wuRateText": {
+    "message": "Tap a star — your rating goes <strong>straight to the developer</strong> and shapes the next update."
+  },
+  "skipToContent": {
+    "message": "Skip to content"
+  },
+  "wuRateThanks": {
+    "message": "Thanks! Rating recorded."
+  },
+  "wuRateStore": {
+    "message": "Prefer the store page? Review there →"
+  },
+  "wuCurrentVersion": {
+    "message": "current version"
+  },
+  "feedbackStore": {
+    "message": "Leave a review on the store →"
+  },
+  "rnAdded": {
+    "message": "Added"
+  },
+  "rnFixed": {
+    "message": "Fixed"
+  },
+  "rnChanged": {
+    "message": "Changed"
+  },
+  "rnOther": {
+    "message": "Other"
   }
 }

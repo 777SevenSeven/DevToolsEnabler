@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "إلغاء"
   },
+  "confirmWhatsNewMessage": {
+    "message": "فتح صفحة الجديد؟ سيتم فتحها في علامة تبويب جديدة."
+  },
+  "confirmWhatsNewOpen": {
+    "message": "فتح"
+  },
   "extremeModeLabel": {
     "message": "الوضع المتطرف"
   },
@@ -112,28 +118,28 @@
     "message": "مرحبًا بك في أداة تمكين DevTools"
   },
   "obWelcomeSub": {
-    "message": "استعادة أدوات المتصفح التي تحاول مواقع الويب حظرها."
+    "message": "استعد <strong>أدوات المتصفح</strong> التي تحاول المواقع حظرها."
   },
   "obStep1T": {
-    "message": "اختر موقعًا محميًا"
+    "message": "حماية تلقائية"
   },
   "obStep1D": {
-    "message": "افتح أي موقع ويب وانقر على أيقونة تمكين أدوات المطور في شريط الأدوات."
+    "message": "عندما يحظر موقع ما <kbd>F12</kbd> أو <strong>النقر بزر الماوس الأيمن</strong> أو <strong>النسخ</strong> أو <strong>تحديد النص</strong>، يكتشف الامتداد ذلك و<strong>يستعيد الوصول</strong> — <em>دون أي إعداد</em>."
   },
   "obStep2T": {
-    "message": "تشغيل الحماية"
+    "message": "أنت المتحكم"
   },
   "obStep2D": {
-    "message": "قم بتبديل المفتاح لهذا الموقع وأعد تحميل الصفحة عند الطلب."
+    "message": "انقر على <strong>أيقونة الامتداد</strong> في أي علامة تبويب لترى ما تم حظره وتفعيل حماية الموقع أو إيقافها."
   },
   "obStep3T": {
-    "message": "عادت أدوات المطورين"
+    "message": "لا يحل محل DevTools"
   },
   "obStep3D": {
-    "message": "يعمل مفتاح F12 والقوائم التي تظهر عند النقر بزر الماوس الأيمن والنسخ واللصق مرة أخرى على هذا الموقع."
+    "message": "يستعيد DevTools Enabler الوصول إلى <strong>الأدوات التي تحظرها المواقع</strong> — يعمل <em>بالتوازي</em> مع أدوات المطور التي تعرفها بالفعل."
   },
   "obPrivacyNote": {
-    "message": "تعمل الحماية محليًا في متصفحك. لا تخرج أي بيانات من جهازك — يكون القياس عن بُعد متوقفًا ما لم تقم بتكوين أداة جمع."
+    "message": "تعمل الحماية <strong>محليًا</strong> في متصفحك. البيانات الوحيدة المرسلة هي <strong>عدّادات مجهولة</strong> (التثبيت/التحديث، الحمايات المقدمة، التقييم) — <strong>بدون معرّفات أو روابط أو تتبع للاستخدام</strong>."
   },
   "obGitHub": {
     "message": "الرمز المصدر على GitHub"
@@ -168,19 +174,142 @@
   "metricsAsOf": {
     "message": "الإحصائيات العالمية اعتبارًا من $1"
   },
-  "reviewTitle": {
-    "message": "هل تستمتع باستخدام أداة تمكين DevTools؟"
-  },
-  "reviewText": {
-    "message": "يساعد تقييم سريع على المتجر المطورين الآخرين في العثور عليه. يستغرق الأمر أقل من دقيقة."
-  },
-  "reviewButton": {
-    "message": "أضف تقييم"
-  },
-  "reviewLater": {
-    "message": "ربما لاحقًا"
-  },
   "popupWhatsNew": {
     "message": "ما الجديد؟"
+  },
+  "popupTelemetryLabel": {
+    "message": "إحصاءات"
+  },
+  "popupTelemetryNote": {
+    "message": "معطلة افتراضيًا - أسماء الأحداث فقط"
+  },
+  "popupTelemetryDismiss": {
+    "message": "إخفاء"
+  },
+  "popupPrivacyLink": {
+    "message": "سياسة الخصوصية"
+  },
+  "connectTitle": {
+    "message": "تواصل مع المنشئ"
+  },
+  "roleProject": {
+    "message": "المشروع"
+  },
+  "roleDeveloper": {
+    "message": "المطوّر"
+  },
+  "roleContact": {
+    "message": "التواصل"
+  },
+  "connectEmail": {
+    "message": "البريد الإلكتروني"
+  },
+  "availableOn": {
+    "message": "متوفر على"
+  },
+  "verifiedPublisher": {
+    "message": "ناشر موثّق على Edge Add-ons وSoftonic."
+  },
+  "feedbackTitle": {
+    "message": "وجدت خطأً أو لديك اقتراح؟"
+  },
+  "feedbackText": {
+    "message": "وجدت خطأً أو لديك اقتراح؟ ملاحظاتك تساعد في <strong>تحسين DevTools Enabler</strong>. أخبر المطوّر بالأخطاء والأفكار."
+  },
+  "feedbackReview": {
+    "message": "اترك تقييمًا في المتجر"
+  },
+  "consentTitle": {
+    "message": "ساعد في تحسين DevTools Enabler"
+  },
+  "consentText": {
+    "message": "السماح بـ<strong>إحصاءات استخدام مجهولة</strong> — أسماء أحداث وعددها فقط، <strong>ولا URLs أو مواقع أو محتوى أبدًا</strong> — للمساعدة في تحسين الامتداد. يمكنك <strong>تغيير ذلك في أي وقت</strong>."
+  },
+  "consentYes": {
+    "message": "مشاركة الإحصاءات"
+  },
+  "consentNo": {
+    "message": "لا، شكرًا"
+  },
+  "consentDoneYes": {
+    "message": "شكرًا! تم تفعيل الإحصاءات المجهولة."
+  },
+  "consentDoneNo": {
+    "message": "لا مشكلة — لن يتم جمع أي إحصاءات."
+  },
+  "wuReachTitle": {
+    "message": "نصل إلى جمهور أوسع"
+  },
+  "wuStatInstalls": {
+    "message": "تنزيلات من Chrome Web Store"
+  },
+  "wuStatWeekly": {
+    "message": "مستخدمون أسبوعيون عبر المتاجر"
+  },
+  "wuStatCountries": {
+    "message": "دول"
+  },
+  "wuStatStores": {
+    "message": "متاجر ودلائل"
+  },
+  "wuSoftonicTitle": {
+    "message": "الآن على Softonic"
+  },
+  "wuSoftonicText": {
+    "message": "تمت مراجعة DevTools Enabler وإدراجه على Softonic، وهي منصة دولية لاكتشاف البرامج — مع تغطية تحريرية بعدة لغات."
+  },
+  "wuSoftonicCta": {
+    "message": "اقرأ التقييم"
+  },
+  "wuChangesTitle": {
+    "message": "ما الذي تغيّر"
+  },
+  "wuThanks": {
+    "message": "شكرًا لكونك جزءًا من هذا. كل تثبيت وتقييم واقتراح يساعد في تشكيل الخطوات التالية للمشروع."
+  },
+  "roleCommunity": {
+    "message": "المجتمع"
+  },
+  "wuMetricNote": {
+    "message": "المستخدمون النشطون أسبوعيًا لا يروون القصة كاملة: DevTools Enabler أداة تُستخدم عند الحاجة ثم تُترك — يُفعّلها المستخدم عند الحاجة ثم يكمل يومه. التنزيلات والعودة عند حظر الموقع مرة أخرى هي ما يُظهر الأثر الحقيقي."
+  },
+  "wuCommunityMsg": {
+    "message": "ننمو بفضل المطورين وباحثي الأمن والمصممين والطلاب الذين يستخدمون أداتنا. شكرًا جزيلًا — أنا مطور مستقل أصلح المشاكل وأطوّر DevTools Enabler باستمرار. أي ملاحظات مرحب بها."
+  },
+  "wuCommunityCta": {
+    "message": "انضم إلى Discord"
+  },
+  "wuRateTitle": {
+    "message": "هل استخدمت الإصدار السابق؟"
+  },
+  "wuRateText": {
+    "message": "اضغط على نجمة — تقييمك يصل <strong>مباشرة إلى المطوّر</strong> ويشكّل التحديث القادم."
+  },
+  "skipToContent": {
+    "message": "تخطَّ إلى المحتوى"
+  },
+  "wuRateThanks": {
+    "message": "شكرًا! تم تسجيل التقييم."
+  },
+  "wuRateStore": {
+    "message": "تريد التقييم على صفحة المتجر بدلاً من ذلك"
+  },
+  "wuCurrentVersion": {
+    "message": "الإصدار الحالي"
+  },
+  "feedbackStore": {
+    "message": "قيّم في المتجر ←"
+  },
+  "rnAdded": {
+    "message": "إضافة"
+  },
+  "rnFixed": {
+    "message": "إصلاح"
+  },
+  "rnChanged": {
+    "message": "تغيير"
+  },
+  "rnOther": {
+    "message": "أخرى"
   }
 }

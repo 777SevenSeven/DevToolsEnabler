@@ -13,7 +13,10 @@
   </header>
 
   <div class="main-container">
-    <div class="domain" id="domain-name">...</div>
+    <div class="log-container" hidden>
+      <div class="log-title" data-i18n="popupLogTitle">Recent attempts:</div>
+      <div id="activity-log" aria-live="polite"></div>
+    </div>
 
     <div id="confirm-reload" class="confirm-box" hidden>
       <p class="confirm-text" data-i18n="confirmReloadMessage">Turning protection ON reloads this page. Continue?</p>
@@ -36,16 +39,19 @@
       <button id="stats-reset" class="stats-reset" data-i18n="statsReset">Reset</button>
     </div>
 
-    <div class="log-container">
-      <div class="log-title" data-i18n="popupLogTitle">Recent attempts:</div>
-      <div id="activity-log" aria-live="polite">
-        <div class="empty-log" data-i18n="popupEmptyLogWaiting">Aguardando a primeira tentativa de bloqueio...</div>
-      </div>
-    </div>
-
     <footer class="popup-footer">
       <button id="whats-new-link" class="link-btn" data-i18n="popupWhatsNew">What's new</button>
     </footer>
+  </div>
+
+  <div id="whatsnew-modal" class="modal-overlay" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="whatsnew-modal-text">
+      <p id="whatsnew-modal-text" class="modal-text" data-i18n="confirmWhatsNewMessage">Open the what's-new page?</p>
+      <div class="confirm-actions">
+        <button id="whatsnew-no" class="btn-ghost" data-i18n="confirmReloadCancel">Cancel</button>
+        <button id="whatsnew-yes" class="btn-primary" data-i18n="confirmWhatsNewOpen">Open</button>
+      </div>
+    </div>
   </div>
 
   <script src="popup.js"></script>

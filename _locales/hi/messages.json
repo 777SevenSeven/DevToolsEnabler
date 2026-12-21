@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "रद्द करें"
   },
+  "confirmWhatsNewMessage": {
+    "message": "नया क्या है पेज खोलें? यह एक नए टैब में खुलेगा।"
+  },
+  "confirmWhatsNewOpen": {
+    "message": "खोलें"
+  },
   "extremeModeLabel": {
     "message": "एक्सट्रीम मोड"
   },
@@ -112,28 +118,28 @@
     "message": "DevTools Enabler में आपका स्वागत है"
   },
   "obWelcomeSub": {
-    "message": "वे ब्राउज़र टूल रिस्टोर करें, जिन्हें वेबसाइटें ब्लॉक करने की कोशिश करती हैं।"
+    "message": "उन <strong>ब्राउज़र टूल्स</strong> को वापस लाएं जिन्हें साइटें ब्लॉक करने की कोशिश करती हैं।"
   },
   "obStep1T": {
-    "message": "कोई सुरक्षित साइट चुनें"
+    "message": "स्वचालित सुरक्षा"
   },
   "obStep1D": {
-    "message": "कोई भी वेबसाइट खोलें और टूलबार में DevTools Enabler आइकन पर क्लिक करें।"
+    "message": "जब कोई साइट <kbd>F12</kbd>, <strong>राइट-क्लिक</strong>, <strong>कॉपी</strong> या <strong>टेक्स्ट सिलेक्शन</strong> ब्लॉक करती है, तो एक्सटेंशन इसे पहचानकर <strong>एक्सेस बहाल</strong> करता है — <em>बिना किसी सेटअप के</em>।"
   },
   "obStep2T": {
-    "message": "सुरक्षा चालू करें"
+    "message": "नियंत्रण आपके पास"
   },
   "obStep2D": {
-    "message": "उस साइट के लिए स्विच फ़्लिप करें और जब कहा जाए तो पेज को फिर से लोड करें।"
+    "message": "किसी भी टैब में <strong>एक्सटेंशन आइकन</strong> पर क्लिक करें और देखें क्या ब्लॉक हुआ, साथ ही उस साइट की सुरक्षा चालू या बंद करें।"
   },
   "obStep3T": {
-    "message": "DevTools वापस आ गए हैं"
+    "message": "DevTools की जगह नहीं लेता"
   },
   "obStep3D": {
-    "message": "उस साइट पर F12, राइट-क्लिक मेन्यू, कॉपी और पेस्ट फिर से काम करने लगेंगे।"
+    "message": "DevTools Enabler उन <strong>टूल्स तक एक्सेस</strong> बहाल करता है जिन्हें साइटें ब्लॉक करती हैं — यह आपके परिचित DevTools के <em>साथ</em> काम करता है।"
   },
   "obPrivacyNote": {
-    "message": "प्रोटेक्शन आपके ब्राउज़र में लोकल रूप से चलता है। आपके डिवाइस से कोई भी डेटा बाहर नहीं जाता — जब तक आप कोई कलेक्टर कॉन्फ़िगर नहीं करते, तब तक टेलीमेट्री बंद रहती है।"
+    "message": "सुरक्षा आपके ब्राउज़र में <strong>लोकली</strong> चलती है। भेजा जाने वाला एकमात्र डेटा <strong>अनाम काउंटर्स</strong> है (इंस्टॉल/अपडेट, दी गई सुरक्षा, रेटिंग) — <strong>कोई ID नहीं, कोई URL नहीं, कोई उपयोग-ट्रैकिंग नहीं</strong>।"
   },
   "obGitHub": {
     "message": "GitHub पर सोर्स कोड"
@@ -168,19 +174,142 @@
   "metricsAsOf": {
     "message": "$1 तक के ग्लोबल आँकड़े"
   },
-  "reviewTitle": {
-    "message": "क्या आपको DevTools Enabler पसंद आ रहा है?"
-  },
-  "reviewText": {
-    "message": "स्टोर पर एक छोटी-सी समीक्षा करने से दूसरे डेवलपर्स को इसे ढूँढने में मदद मिलती है। इसमें एक मिनट से भी कम समय लगता है।"
-  },
-  "reviewButton": {
-    "message": "इसे रेट करें:"
-  },
-  "reviewLater": {
-    "message": "फिर से न दिखाएँ"
-  },
   "popupWhatsNew": {
     "message": "क्या नया है?"
+  },
+  "popupTelemetryLabel": {
+    "message": "आंकड़े"
+  },
+  "popupTelemetryNote": {
+    "message": "डिफ़ॉल्ट रूप से बंद - केवल इवेंट नाम"
+  },
+  "popupTelemetryDismiss": {
+    "message": "छिपाएं"
+  },
+  "popupPrivacyLink": {
+    "message": "गोपनीयता नीति"
+  },
+  "connectTitle": {
+    "message": "निर्माता से जुड़ें"
+  },
+  "roleProject": {
+    "message": "प्रोजेक्ट"
+  },
+  "roleDeveloper": {
+    "message": "डेवलपर"
+  },
+  "roleContact": {
+    "message": "संपर्क"
+  },
+  "connectEmail": {
+    "message": "ईमेल"
+  },
+  "availableOn": {
+    "message": "इन पर उपलब्ध"
+  },
+  "verifiedPublisher": {
+    "message": "Edge Add-ons और Softonic पर सत्यापित प्रकाशक।"
+  },
+  "feedbackTitle": {
+    "message": "कोई बग मिला या सुझाव है?"
+  },
+  "feedbackText": {
+    "message": "कोई बग मिला या सुझाव है? आपकी प्रतिक्रिया <strong>DevTools Enabler को बेहतर</strong> बनाने में मदद करती है। बग या आइडिया डेवलपर को बताएं!"
+  },
+  "feedbackReview": {
+    "message": "एक्सटेंशन स्टोर पर समीक्षा दें"
+  },
+  "consentTitle": {
+    "message": "DevTools Enabler को बेहतर बनाने में मदद करें"
+  },
+  "consentText": {
+    "message": "<strong>गुमनाम उपयोग आंकड़े</strong> की अनुमति दें — केवल इवेंट नाम और गिनती, <strong>कभी नहीं URLs, साइटें या कंटेंट</strong> — एक्सटेंशन सुधारने में मदद के लिए। आप इसे <strong>कभी भी बदल सकते हैं</strong>।"
+  },
+  "consentYes": {
+    "message": "अनाम आंकड़े साझा करें"
+  },
+  "consentNo": {
+    "message": "अभी नहीं"
+  },
+  "consentDoneYes": {
+    "message": "धन्यवाद! गुमनाम आंकड़े चालू हैं।"
+  },
+  "consentDoneNo": {
+    "message": "कोई बात नहीं — कोई आंकड़ा एकत्र नहीं किया जाएगा।"
+  },
+  "wuReachTitle": {
+    "message": "हम अधिक लोगों तक पहुँच रहे हैं"
+  },
+  "wuStatInstalls": {
+    "message": "Chrome Web Store डाउनलोड"
+  },
+  "wuStatWeekly": {
+    "message": "सभी स्टोर पर साप्ताहिक उपयोगकर्ता"
+  },
+  "wuStatCountries": {
+    "message": "देश"
+  },
+  "wuStatStores": {
+    "message": "स्टोर और डायरेक्टरी"
+  },
+  "wuSoftonicTitle": {
+    "message": "अब Softonic पर"
+  },
+  "wuSoftonicText": {
+    "message": "DevTools Enabler की समीक्षा Softonic पर प्रकाशित हुई — एक अंतरराष्ट्रीय सॉफ़्टवेयर डिस्कवरी प्लेटफ़ॉर्म — कई भाषाओं में संपादकीय कवरेज के साथ।"
+  },
+  "wuSoftonicCta": {
+    "message": "समीक्षा पढ़ें"
+  },
+  "wuChangesTitle": {
+    "message": "क्या बदला"
+  },
+  "wuThanks": {
+    "message": "इसका हिस्सा बनने के लिए धन्यवाद। हर इंस्टॉल, समीक्षा और सुझाव प्रोजेक्ट के अगले कदमों को आकार देता है।"
+  },
+  "roleCommunity": {
+    "message": "समुदाय"
+  },
+  "wuMetricNote": {
+    "message": "साप्ताहिक सक्रिय उपयोगकर्ता पूरी कहानी नहीं बताते: DevTools Enabler एक ऐसा टूल है जिसे ज़रूरत पड़ने पर ऑन करें और आगे बढ़ें — डाउनलोड और फिर से आने की आदत असली असर दिखाती है।"
+  },
+  "wuCommunityMsg": {
+    "message": "हम उन डेवलपर्स, सिक्योरिटी रिसर्चर्स और डिज़ाइनरों व छात्रों की वजह से बढ़ रहे हैं जो हमारा टूल इस्तेमाल करते हैं। बहुत-बहुत धन्यवाद — मैं एक सोलो डेवलपर हूँ जो लगातार समस्याएँ ठीक करता और DevTools Enabler को बेहतर करता हूँ। कोई भी फीडबैक स्वागत योग्य है।"
+  },
+  "wuCommunityCta": {
+    "message": "Discord से जुड़ें"
+  },
+  "wuRateTitle": {
+    "message": "क्या आपने पिछला वर्शन इस्तेमाल किया?"
+  },
+  "wuRateText": {
+    "message": "एक स्टार पर टैप करें — आपकी रेटिंग <strong>सीधे डेवलपर तक</strong> जाती है और अगले अपडेट को आकार देती है।"
+  },
+  "skipToContent": {
+    "message": "सामग्री पर जाएँ"
+  },
+  "wuRateThanks": {
+    "message": "धन्यवाद! रेटिंग दर्ज हो गई।"
+  },
+  "wuRateStore": {
+    "message": "स्टोर पेज पर रिव्यू करें →"
+  },
+  "wuCurrentVersion": {
+    "message": "वर्तमान संस्करण"
+  },
+  "feedbackStore": {
+    "message": "स्टोर पर रिव्यू करें →"
+  },
+  "rnAdded": {
+    "message": "जोड़ा गया"
+  },
+  "rnFixed": {
+    "message": "ठीक किया गया"
+  },
+  "rnChanged": {
+    "message": "बदला गया"
+  },
+  "rnOther": {
+    "message": "अन्य"
   }
 }

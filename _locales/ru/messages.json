@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "Отмена"
   },
+  "confirmWhatsNewMessage": {
+    "message": "Открыть страницу новинок? Она откроется в новой вкладке."
+  },
+  "confirmWhatsNewOpen": {
+    "message": "Открыть"
+  },
   "extremeModeLabel": {
     "message": "Экстремальный режим"
   },
@@ -112,28 +118,28 @@
     "message": "Добро пожаловать в DevTools Enabler"
   },
   "obWelcomeSub": {
-    "message": "Восстановите инструменты браузера, которые сайты пытаются заблокировать."
+    "message": "Восстановите <strong>инструменты браузера</strong>, которые сайты пытаются заблокировать."
   },
   "obStep1T": {
-    "message": "Выберите защищенный сайт"
+    "message": "Автоматическая защита"
   },
   "obStep1D": {
-    "message": "Откройте любой веб-сайт и нажмите значок DevTools Enabler на панели инструментов."
+    "message": "Когда сайт блокирует <kbd>F12</kbd>, <strong>правый клик</strong>, <strong>копирование</strong> или <strong>выделение текста</strong>, расширение распознаёт это и <strong>восстанавливает доступ</strong> — <em>без настройки</em>."
   },
   "obStep2T": {
-    "message": "\"Включить защиту\""
+    "message": "Вы управляете"
   },
   "obStep2D": {
-    "message": "Переключите переключатель для этого сайта и перезагрузите страницу, когда появится соответствующий запрос."
+    "message": "Нажмите на <strong>иконку расширения</strong> на любой вкладке, чтобы увидеть, что было заблокировано, и включить или выключить защиту сайта."
   },
   "obStep3T": {
-    "message": "Инструменты разработчика снова доступны"
+    "message": "Не заменяет DevTools"
   },
   "obStep3D": {
-    "message": "На этом сайте снова работают F12, контекстные меню, функции копирования и вставки."
+    "message": "DevTools Enabler восстанавливает доступ к <strong>инструментам, которые блокируют сайты</strong> — он работает <em>вместе</em> с DevTools, который вы уже знаете."
   },
   "obPrivacyNote": {
-    "message": "Защита работает локально в вашем браузере. С вашего устройства не передаются никакие данные — телеметрия отключена, если вы не настроите сборщик данных."
+    "message": "Защита работает <strong>локально</strong> в вашем браузере. Единственные отправляемые данные — <strong>анонимные счётчики</strong> (установка/обновление, число защит, оценка) — <strong>без ID, без URL, без отслеживания использования</strong>."
   },
   "obGitHub": {
     "message": "Исходный код на GitHub"
@@ -168,19 +174,142 @@
   "metricsAsOf": {
     "message": "Глобальная статистика по состоянию на $1"
   },
-  "reviewTitle": {
-    "message": "Вам нравится DevTools Enabler?"
-  },
-  "reviewText": {
-    "message": "Краткий отзыв в магазине поможет другим разработчикам найти его. Это займет меньше минуты."
-  },
-  "reviewButton": {
-    "message": "Оцените это"
-  },
-  "reviewLater": {
-    "message": "Может быть позже"
-  },
   "popupWhatsNew": {
     "message": "Что нового"
+  },
+  "popupTelemetryLabel": {
+    "message": "Usage stats"
+  },
+  "popupTelemetryNote": {
+    "message": "off by default - event names only"
+  },
+  "popupTelemetryDismiss": {
+    "message": "Dismiss"
+  },
+  "popupPrivacyLink": {
+    "message": "Privacy policy"
+  },
+  "connectTitle": {
+    "message": "Связаться с автором"
+  },
+  "roleProject": {
+    "message": "Проект"
+  },
+  "roleDeveloper": {
+    "message": "Разработчик"
+  },
+  "roleContact": {
+    "message": "Контакт"
+  },
+  "connectEmail": {
+    "message": "Email"
+  },
+  "availableOn": {
+    "message": "Доступно в"
+  },
+  "verifiedPublisher": {
+    "message": "Подтверждённый издатель в Edge Add-ons и Softonic."
+  },
+  "feedbackTitle": {
+    "message": "Нашли ошибку или есть предложение?"
+  },
+  "feedbackText": {
+    "message": "Нашли ошибку или есть предложение? Ваш отзыв помогает <strong>улучшить DevTools Enabler</strong>. Сообщайте о багах и идеях разработчику."
+  },
+  "feedbackReview": {
+    "message": "Оставить отзыв в магазине"
+  },
+  "consentTitle": {
+    "message": "Помогите улучшить DevTools Enabler"
+  },
+  "consentText": {
+    "message": "Разрешить <strong>анонимную статистику использования</strong> — только имена событий и счётчики, <strong>никогда URL, сайты или контент</strong> — чтобы помочь улучшить расширение. Вы можете <strong>изменить это в любой момент</strong>."
+  },
+  "consentYes": {
+    "message": "Делиться статистикой"
+  },
+  "consentNo": {
+    "message": "Нет, спасибо"
+  },
+  "consentDoneYes": {
+    "message": "Thanks! Anonymous stats are on."
+  },
+  "consentDoneNo": {
+    "message": "No problem - no stats will be collected."
+  },
+  "wuReachTitle": {
+    "message": "We're reaching further"
+  },
+  "wuStatInstalls": {
+    "message": "скачиваний в Chrome Web Store"
+  },
+  "wuStatWeekly": {
+    "message": "пользователей в неделю по всем магазинам"
+  },
+  "wuStatCountries": {
+    "message": "стран"
+  },
+  "wuStatStores": {
+    "message": "магазинов и каталогов"
+  },
+  "wuSoftonicTitle": {
+    "message": "Теперь на Softonic"
+  },
+  "wuSoftonicText": {
+    "message": "DevTools Enabler прошёл рецензию и был опубликован на Softonic — международной платформе для поиска программного обеспечения — с редакционными обзорами на нескольких языках."
+  },
+  "wuSoftonicCta": {
+    "message": "Читать обзор"
+  },
+  "wuChangesTitle": {
+    "message": "Что изменилось"
+  },
+  "wuThanks": {
+    "message": "Спасибо, что вы с нами. Каждая установка, отзыв и предложение формируют следующие шаги проекта."
+  },
+  "roleCommunity": {
+    "message": "Сообщество"
+  },
+  "wuMetricNote": {
+    "message": "Еженедельные активные пользователи не рассказывают всей истории: DevTools Enabler — инструмент «включил и пошёл» — люди активируют его, когда нужно, и живут дальше. Загрузки и возвращения, когда сайт снова что-то блокирует, показывают реальное влияние."
+  },
+  "wuCommunityMsg": {
+    "message": "Мы растём благодаря разработчикам, исследователям безопасности, а также дизайнерам и студентам, которые пользуются нашим инструментом. Огромное спасибо — я соло-разработчик, постоянно исправляю проблемы и улучшаю DevTools Enabler. Любая обратная связь приветствуется."
+  },
+  "wuCommunityCta": {
+    "message": "Присоединиться в Discord"
+  },
+  "wuRateTitle": {
+    "message": "Пользовались предыдущей версией?"
+  },
+  "wuRateText": {
+    "message": "Нажмите на звезду — ваша оценка попадает <strong>сразу к разработчику</strong> и влияет на следующее обновление."
+  },
+  "skipToContent": {
+    "message": "Перейти к содержимому"
+  },
+  "wuRateThanks": {
+    "message": "Thanks! Rating recorded."
+  },
+  "wuRateStore": {
+    "message": "Prefer the store page? Review there →"
+  },
+  "wuCurrentVersion": {
+    "message": "текущая версия"
+  },
+  "feedbackStore": {
+    "message": "Leave a review on the store →"
+  },
+  "rnAdded": {
+    "message": "Добавлено"
+  },
+  "rnFixed": {
+    "message": "Исправлено"
+  },
+  "rnChanged": {
+    "message": "Изменено"
+  },
+  "rnOther": {
+    "message": "Прочее"
   }
 }

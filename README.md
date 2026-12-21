@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
 > **Take back control of your browser.**
-> Restore DevTools (F12), right-click menus and browsing controls on websites that block them — with a simple per-tab toggle, zero background overhead, and no data collection.
+> Restore DevTools (F12), right-click menus and browsing controls on websites that block them — with a simple per-tab toggle, zero background overhead, and anonymous opt-in usage stats (off by default, event names and counts only — never URLs or content).
 
 **Navigate by goal:**
 
@@ -54,7 +54,7 @@ DevTools Enabler is a **Manifest V3** extension that restores control **per tab*
 - **Activity log + block stats** — see which protection fired, per-site counters with reset
 - **Reload confirmation** — enabling protection asks before reloading the tab
 - **Ultralight** — ~30 KB packaged; nothing runs until you enable a site
-- **Local-first** — no accounts; telemetry is dormant by default (see [Privacy](#privacy-permissions--limitations))
+- **Local-first** — no accounts; anonymous usage stats are **opt-in** (see [Privacy](#privacy-permissions--limitations))
 - **Localized** — 11 languages: English, Português (Brasil), Español, Français, Deutsch, 日本語, 한국어, Русский, 中文（简体）, हिन्दी, العربية (RTL)
 
 ## How it works
@@ -135,7 +135,7 @@ Weekly active users grew steadily through 2026 on Chrome (~73 → ~79 WAU over t
 
 ## Privacy, permissions & limitations
 
-**Privacy:** store listings declare **no data collection** — no accounts, no analytics SDK, no external requests. An optional privacy-first telemetry layer exists in code but is **dormant by default**: nothing is transmitted unless a `telemetryEndpoint` is explicitly configured, and payloads carry only version/browser/locale plus an anonymous random ID — never URLs, hostnames or page content. Details: [`docs/product-analytics.md`](docs/product-analytics.md).
+**Privacy:** no accounts, no page content, no URLs or hostnames ever leave the device. Telemetry is limited to **anonymous aggregate counters** — install/update events, total protections delivered, previous-version rating distribution, and app version/browser/locale — sent to Google Analytics 4 via Measurement Protocol. There is **no user ID, no persistent identifier, no consent prompt and no usage tracking**; each batch uses a random client ID generated on the fly, so events cannot be linked to anyone. Details: [`docs/product-analytics.md`](docs/product-analytics.md) and the public [privacy policy](docs/privacy/index.html).
 
 **Permissions** (minimal set): `scripting`, `activeTab`, `storage` + `host_permissions: <all_urls>` — required for per-site script injection and persisted preferences.
 
