@@ -147,7 +147,7 @@ function flagChip(code) {
   const chip = document.createElement('span');
   chip.className = 'flag-chip';
   const img = document.createElement('img');
-  img.src = `https://flagcdn.com/w40/${code.toLowerCase()}.png`;
+  img.src = chrome.runtime.getURL(`src/onboarding/assets/flags/${code.toLowerCase()}.png`);
   img.alt = '';
   img.loading = 'lazy';
   img.onerror = () => img.remove();
@@ -158,9 +158,10 @@ function flagChip(code) {
   return chip;
 }
 
-// Brand icons via cdn.simpleicons.org (Windows/ChromeOS have no slug there —
-// trademark removals — so Windows uses an inline logo and ChromeOS uses the
-// Chrome mark as homage).
+// Brand icons are bundled locally (src/onboarding/assets/os/) — no remote
+// requests, so viewing the page leaks nothing (not even the user's IP) to
+// third-party CDNs. Windows uses an inline logo (trademark removal upstream);
+// ChromeOS uses the Chrome mark as homage.
 const OS_ICONS = { macOS: 'apple', Linux: 'linux', ChromeOS: 'googlechrome' };
 const WINDOWS_SVG = 'M3 5.5 10.4 4.3v7.2H3V5.5zM11.6 4.1 21 3v8.5h-9.4V4.1zM3 12.5h7.4v7.2L3 18.5v-6zM11.6 12.5H21V21l-9.4-1.2v-7.3z';
 
@@ -182,7 +183,7 @@ function osChip(name) {
   const slug = OS_ICONS[name];
   if (slug) {
     const img = document.createElement('img');
-    img.src = `https://cdn.simpleicons.org/${slug}?color=8b949e`;
+    img.src = chrome.runtime.getURL(`src/onboarding/assets/os/${slug}.svg`);
     img.alt = name;
     img.loading = 'lazy';
     img.onerror = () => {
