@@ -445,10 +445,39 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
   }
 });
 
+// Uninstall survey — public page hosted on GitHub Pages (docs/ -> /uninstall/).
+// The browser opens this URL once, after removal; all context must ride in
+// the query string (<=1023 chars): version, install age in weeks, browser,
+// locale. No PII, no URLs, no hostnames.
+const UNINSTALL_URL = 'https://777sevenseven.github.io/DevToolsEnabler/uninstall/';
+
+async function refreshUninstallUrl() {
+  try {
+    const { installedAt } = await chrome.storage.local.get('installedAt');
+    const weeks = installedAt ? Math.max(0, Math.floor((Date.now() - installedAt) / 604800000)) : 0;
+    const brands = (navigator.userAgentData && navigator.userAgentData.brands || []).map(b => b.brand);
+    const browser = brands.find(b => /Edge|Chrome|Firefox|Opera|Brave/i.test(b)) || 'other';
+    const params = new URLSearchParams({
+      v: chrome.runtime.getManifest().version,
+      age: String(weeks),
+      b: browser,
+      l: chrome.i18n.getUILanguage()
+    });
+    await chrome.runtime.setUninstallURL(`${UNINSTALL_URL}?${params}`);
+  } catch (e) {}
+}
+
 // Inicializa a limpeza de sessão ao instalar e abre a página de lifecycle
 chrome.runtime.onInstalled.addListener((details) => {
   chrome.storage.session.set({ tabLogs: {} });
   telemetryTrack('extension_installed').then(() => telemetryFlush());
+  refreshUninstallUrl();
+
+  if (details.reason === 'install') {
+    chrome.storage.local.get('installedAt', (d) => {
+      if (!d.installedAt) chrome.storage.local.set({ installedAt: Date.now() });
+    });
+  }
 
   if (details.reason === 'install' || details.reason === 'update') {
     // install -> onboarding; update -> what's-new. A página decide o modo
@@ -465,6 +494,9 @@ chrome.runtime.onInstalled.addListener((details) => {
 telemetryInit().then(() => {
   telemetryNoteUnblockFlush().then(() => telemetryFlush());
 });
+
+// Keep the uninstall URL fresh (version/age change over time)
+chrome.runtime.onStartup.addListener(refreshUninstallUrl);
 
 // Re-read config if the endpoint is set/changed at runtime
 chrome.storage.onChanged.addListener((changes, area) => {

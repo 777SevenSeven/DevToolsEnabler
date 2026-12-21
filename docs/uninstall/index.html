@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevTools Enabler — Goodbye</title>
+<style>
+  :root {
+    --bg: #0f1117; --card: #181b24; --border: #2a2f3d; --text: #e6e8ee;
+    --muted: #9aa1b2; --accent: #4f8cff; --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    max-width: 520px; width: 100%; padding: 32px;
+  }
+  h1 { font-size: 1.35rem; margin-bottom: 8px; }
+  .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+  fieldset { border: none; margin-bottom: 16px; }
+  legend { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+  .reasons { display: grid; gap: 8px; }
+  label.reason {
+    display: flex; gap: 10px; align-items: flex-start; cursor: pointer;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; font-size: 0.9rem; transition: border-color .15s;
+  }
+  label.reason:hover { border-color: var(--accent); }
+  label.reason input { margin-top: 2px; accent-color: var(--accent); }
+  textarea {
+    width: 100%; min-height: 90px; resize: vertical; margin-top: 4px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); font: inherit; font-size: 0.9rem; padding: 10px 12px;
+  }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  .actions { display: flex; gap: 10px; margin-top: 18px; }
+  button {
+    flex: 1; padding: 11px 16px; border-radius: 8px; border: none;
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .thanks { text-align: center; padding: 24px 0; }
+  .thanks h2 { color: var(--accent); margin-bottom: 8px; }
+  .thanks p { color: var(--muted); font-size: 0.9rem; }
+  .meta { margin-top: 20px; font-size: 0.75rem; color: var(--muted); text-align: center; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="survey">
+    <h1 data-i18n="title">We're sorry to see you go</h1>
+    <p class="sub" data-i18n="sub">DevTools Enabler didn't work out? Help us improve — it takes 10 seconds.</p>
+
+    <form id="survey-form">
+      <fieldset>
+        <legend data-i18n="legend">What made you uninstall? (pick any)</legend>
+        <div class="reasons" id="reasons"></div>
+      </fieldset>
+
+      <textarea id="feedback" data-i18n-ph="ph" placeholder="Anything else? A bug, a missing feature, a suggestion… (optional)"></textarea>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" data-i18n="submit">Send feedback</button>
+        <button type="button" class="btn-ghost" id="skip" data-i18n="skip">Skip</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="done" class="thanks hidden">
+    <h2 data-i18n="thanksTitle">Thank you!</h2>
+    <p data-i18n="thanksText">Your feedback helps us make DevTools Enabler better for everyone.</p>
+  </div>
+
+  <p class="meta" id="meta"></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // --- i18n (EN / PT-BR / ES — auto-detect, fallback EN) ---
+  var STR = {
+    en: {
+      title: "We're sorry to see you go",
+      sub: "DevTools Enabler didn't work out? Help us improve — it takes 10 seconds.",
+      legend: 'What made you uninstall? (pick any)',
+      ph: 'Anything else? A bug, a missing feature, a suggestion… (optional)',
+      submit: 'Send feedback',
+      skip: 'Skip',
+      thanksTitle: 'Thank you!',
+      thanksText: 'Your feedback helps us make DevTools Enabler better for everyone.'
+    },
+    pt: {
+      title: 'Sentimos muito por você partir',
+      sub: 'O DevTools Enabler não funcionou para você? Ajude a melhorar — leva 10 segundos.',
+      legend: 'O que fez você desinstalar? (pode marcar vários)',
+      ph: 'Algo mais? Um bug, um recurso que faltou, uma sugestão… (opcional)',
+      submit: 'Enviar feedback',
+      skip: 'Pular',
+      thanksTitle: 'Obrigado!',
+      thanksText: 'Seu feedback ajuda a melhorar o DevTools Enabler para todo mundo.'
+    },
+    es: {
+      title: 'Lamentamos que te vayas',
+      sub: '¿DevTools Enabler no funcionó para ti? Ayúdanos a mejorar — toma 10 segundos.',
+      legend: '¿Qué te hizo desinstalarlo? (elige los que apliquen)',
+      ph: '¿Algo más? Un error, una función que faltó, una sugerencia… (opcional)',
+      submit: 'Enviar comentarios',
+      skip: 'Omitir',
+      thanksTitle: '¡Gracias!',
+      thanksText: 'Tus comentarios nos ayudan a mejorar DevTools Enabler para todos.'
+    }
+  };
+
+  var REASONS = {
+    en: [
+      ['unexpected', 'It was not what I expected from the description'],
+      ['missing_feature', 'Missing a feature or setting I needed'],
+      ['not_granular', 'Not enough granular configuration options'],
+      ['broke_site', 'It broke a site or caused a compatibility problem'],
+      ['ui', 'The interface was confusing or ugly'],
+      ['language', 'My language was not supported'],
+      ['privacy', 'Privacy or permission concerns'],
+      ['no_longer_needed', 'I no longer need this kind of tool'],
+      ['other', 'Other reason']
+    ],
+    pt: [
+      ['unexpected', 'Não era o que eu esperava pela descrição'],
+      ['missing_feature', 'Faltava um recurso ou configuração que eu precisava'],
+      ['not_granular', 'Pouca configuração granular disponível'],
+      ['broke_site', 'Quebrou um site ou causou problema de compatibilidade'],
+      ['ui', 'A interface era confusa ou feia'],
+      ['language', 'Meu idioma não era suportado'],
+      ['privacy', 'Preocupações com privacidade ou permissões'],
+      ['no_longer_needed', 'Não preciso mais desse tipo de ferramenta'],
+      ['other', 'Outro motivo']
+    ],
+    es: [
+      ['unexpected', 'No era lo que esperaba según la descripción'],
+      ['missing_feature', 'Faltaba una función o ajuste que necesitaba'],
+      ['not_granular', 'Pocas opciones de configuración granular'],
+      ['broke_site', 'Rompió un sitio o causó un problema de compatibilidad'],
+      ['ui', 'La interfaz era confusa o fea'],
+      ['language', 'Mi idioma no estaba soportado'],
+      ['privacy', 'Preocupaciones de privacidad o permisos'],
+      ['no_longer_needed', 'Ya no necesito este tipo de herramienta'],
+      ['other', 'Otro motivo']
+    ]
+  };
+
+  var lang = (navigator.language || 'en').toLowerCase();
+  var L = lang.indexOf('pt') === 0 ? 'pt' : (lang.indexOf('es') === 0 ? 'es' : 'en');
+  var t = STR[L], reasons = REASONS[L];
+
+  document.documentElement.lang = L === 'pt' ? 'pt-BR' : L;
+
+  // --- query context from setUninstallURL (v, age, b, l) ---
+  var q = new URLSearchParams(location.search);
+  var ctx = {
+    v: q.get('v') || '', age: q.get('age') || '', b: q.get('b') || '',
+    l: q.get('l') || navigator.language || ''
+  };
+  document.getElementById('meta').textContent =
+    'v' + ctx.v + ' · ' + ctx.b + ' · ' + ctx.l + (ctx.age !== '' ? ' · ' + ctx.age + 'w' : '');
+
+  // --- render strings + reasons ---
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    el.textContent = t[el.getAttribute('data-i18n')];
+  });
+  var ph = document.querySelector('[data-i18n-ph]');
+  if (ph) ph.placeholder = t.ph;
+
+  var wrap = document.getElementById('reasons');
+  reasons.forEach(function (r) {
+    var lab = document.createElement('label');
+    lab.className = 'reason';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.value = r[0];
+    var span = document.createElement('span');
+    span.textContent = r[1];
+    lab.appendChild(cb); lab.appendChild(span);
+    wrap.appendChild(lab);
+  });
+
+  // --- config: full-fidelity endpoint (optional; set when a collector exists) ---
+  // e.g. a Google Form webhook, Formspree, or Apps Script URL. The free-text
+  // feedback is NEVER sent to GA4 (PII risk) — only structured reason codes.
+  var SURVEY_ENDPOINT = '';
+  var GA4_TID = 'G-7Q5S6HEQ46';
+  var GA4_COLLECT = 'https://www.google-analytics.com/g/collect';
+
+  function sendGa4(codes, hasText) {
+    try {
+      var cid = 'uninstall-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      var params = new URLSearchParams({
+        v: '2', tid: GA4_TID, cid: cid,
+        en: 'uninstall_survey',
+        ep_v: ctx.v, ep_age: ctx.age, ep_b: ctx.b, ep_l: ctx.l,
+        ep_r: codes.join(',').slice(0, 100),
+        ep_t: hasText ? '1' : '0'
+      });
+      fetch(GA4_COLLECT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: params.toString(),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function finish(codes, text) {
+    sendGa4(codes, !!text);
+    if (SURVEY_ENDPOINT && (codes.length || text)) {
+      fetch(SURVEY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reasons: codes, feedback: text, context: ctx }),
+        keepalive: true
+      }).catch(function () {});
+    }
+    document.getElementById('survey').classList.add('hidden');
+    document.getElementById('done').classList.remove('hidden');
+  }
+
+  document.getElementById('survey-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var codes = Array.prototype.map.call(
+      document.querySelectorAll('#reasons input:checked'),
+      function (cb) { return cb.value; }
+    );
+    var text = document.getElementById('feedback').value.trim();
+    finish(codes, text);
+  });
+
+  document.getElementById('skip').addEventListener('click', function () {
+    finish([], '');
+  });
+})();
+</script>
+</body>
+</html>
