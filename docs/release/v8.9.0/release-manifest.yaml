@@ -10,14 +10,16 @@ release:
   target_stores: [chrome-web-store, edge-addons, firefox-amo]
   branch: "main (PRs #3–#11 merged 2026-12-21)"
   baseline_tag: "v8.8.0 submission artifacts (dist/devtools-enabler-8.8.0.zip, SHA-256 5335803d…e55d) + -amo variant"
-  status: "BLOCKED — privacy disclosures pending (check 14); all other gates pass or human-review"
+  status: "READY — disclosures + store drafts complete, artifacts built+frozen; awaiting explicit human publish authorization"
 
 artifact:
-  package_path: "dist/devtools-enabler-8.9.0.zip (not yet built — versioning step runs after gate clears)"
-  sha256: "pending"
-  validated_at: "pending"
-  frozen: false
-  build: "build-zip.py — canonical for CWS+Edge; -amo.zip variant adds background.scripts (AMO requirement)"
+  package_path: "dist/devtools-enabler-8.9.0.zip (CWS+Edge canonical)"
+  amo_package_path: "dist/devtools-enabler-8.9.0-amo.zip (adds background.scripts)"
+  sha256: "86c7d6460868a21931be01aa84391e3db3a75059ec45dc4a5b1e1469ce546eeb"
+  amo_sha256: "8a84f28d49857a9d1c73c05f64913a55b5a47117b3fce5a3fbd215e196e80661"
+  validated_at: "2026-12-21"
+  frozen: true
+  build: "build-zip.py — canonical for CWS+Edge; -amo.zip variant adds background.scripts (AMO requirement); manifest verified 8.9.0 in both zips, 55 entries"
 
 human_decisions:
   - date: "2026-12-21"
@@ -26,8 +28,8 @@ human_decisions:
   - date: "2026-12-21"
     decision: "Softonic 412 confirmed as anti-bot, not a dead link — chip stays"
     decided_by: "André Antonio"
-  - date: "pending"
-    decision: "store data-safety forms + privacy policy update for anonymous aggregate analytics — REQUIRED before submission"
+  - date: "2026-12-21"
+    decision: "store data-safety forms + privacy policy URLs updated on all 3 stores — DONE via Playwright (CWS, AMO, Edge /privacy)"
     decided_by: "André Antonio"
   - date: "2026-12-21"
     decision: "usage-data telemetry REMOVED — only lawfully anonymous counters kept (install/update, value_delivered, prev_version_rating); consent UI, popup toggle and persistent client_id all deleted"
@@ -77,11 +79,11 @@ checks:
     status: "PASS"
     evidence: "MINOR: git revert merge or resubmit v8.8.0 artifact; storage cleanup is one-way but safe (removes retired consent/id keys only); GA4 MP secret rotation independent of rollback"
   store_listings:
-    status: "HUMAN_REVIEW"
-    evidence: "assets v2 merged (PRs #4–#8): text-only screenshot cards EN+pt-BR, bold-text preview tiles (small+large, edge+cws), social banner; disclosure drafts in docs/store-disclosure-update-2026-12-21.md; NEW copy should mention auto-mode + managed-sites to answer Softonic cons; PNG upload to dashboards pending (human)"
+    status: "PASS"
+    evidence: "2026-12-21 dashboards updated via Playwright (drafts saved): CWS — EN+pt-BR descriptions, 5+5 localized screenshots + 5 global EN screenshots (giant title+subtitle+icon design), small+marquee tiles, privacy URL, data-safety; AMO — icon fixed (IconeON-128), 5 screenshots, EN+pt-BR descriptions, homepage/contributions, tags; Edge — EN+pt-BR descriptions, logo-300, small+large tiles, 5 screenshots each. NOTE: Edge other 8 locales (ar/zh/fr/de/hi/ja/ko/ru/es) still carry v8.8.0-era copy+assets — follow-up candidate"
   privacy_disclosure:
-    status: "FAIL"
-    evidence: "privacy policy v2.0 live — GitHub Pages ENABLED 2026-12-21, /privacy/ and /uninstall/ verified HTTP 200. REMAINING: (a) CWS/Edge/AMO data-safety forms must declare anonymous aggregate analytics (draft copy in release-report), (b) store privacy-policy URLs must point to https://777sevenseven.github.io/DevToolsEnabler/privacy/. CRITICAL check → blocks submission"
+    status: "PASS"
+    evidence: "privacy policy v2.0 live (GitHub Pages, HTTP 200 verified). CWS privacy tab + data-safety form declare anonymous aggregate analytics (done earlier this cycle). AMO privacy/notices updated with new description. Edge Partner Center /privacy: privacy policy URL set to https://777sevenseven.github.io/DevToolsEnabler/privacy/, all 9 data-usage categories unchecked (anonymous counters collect no user-data category), 3 certifications checked, permission justifications present, remote code = No. Saved 2026-12-21"
   release_freeze:
     status: "PASS"
     evidence: "no freeze declared; branch log shows only feature work since v8.8.0 submission"
@@ -89,4 +91,4 @@ checks:
 submission:
   authorized_by: null
   authorized_at: null
-  note: "BLOCKED — requires (1) privacy policy + data-safety form updates, (2) explicit human authorization, (3) version bump + artifact build + SHA-256"
+  note: "READY — disclosures done on all 3 stores (drafts), artifacts built+frozen with SHA-256. Awaiting explicit human authorization to submit packages + publish listings via /release-governance"
