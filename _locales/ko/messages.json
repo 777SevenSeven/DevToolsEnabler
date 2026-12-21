@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "취소"
   },
+  "confirmWhatsNewMessage": {
+    "message": "새 소식 페이지를 여시겠습니까? 새 탭에서 열립니다."
+  },
+  "confirmWhatsNewOpen": {
+    "message": "열기"
+  },
   "extremeModeLabel": {
     "message": "익스트림 모드"
   },

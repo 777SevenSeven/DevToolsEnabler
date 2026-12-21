@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "रद्द करें"
   },
+  "confirmWhatsNewMessage": {
+    "message": "नया क्या है पेज खोलें? यह एक नए टैब में खुलेगा।"
+  },
+  "confirmWhatsNewOpen": {
+    "message": "खोलें"
+  },
   "extremeModeLabel": {
     "message": "एक्सट्रीम मोड"
   },

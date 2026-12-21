@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "Abbrechen"
   },
+  "confirmWhatsNewMessage": {
+    "message": "Neuigkeiten-Seite öffnen? Sie wird in einem neuen Tab geöffnet."
+  },
+  "confirmWhatsNewOpen": {
+    "message": "Öffnen"
+  },
   "extremeModeLabel": {
     "message": "Extremmodus"
   },

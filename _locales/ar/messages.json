@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "إلغاء"
   },
+  "confirmWhatsNewMessage": {
+    "message": "فتح صفحة الجديد؟ سيتم فتحها في علامة تبويب جديدة."
+  },
+  "confirmWhatsNewOpen": {
+    "message": "فتح"
+  },
   "extremeModeLabel": {
     "message": "الوضع المتطرف"
   },

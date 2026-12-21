@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "Cancel"
   },
+  "confirmWhatsNewMessage": {
+    "message": "Open the what's-new page? It opens in a new tab."
+  },
+  "confirmWhatsNewOpen": {
+    "message": "Open"
+  },
   "extremeModeLabel": {
     "message": "Extreme mode"
   },

@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "Отмена"
   },
+  "confirmWhatsNewMessage": {
+    "message": "Открыть страницу новинок? Она откроется в новой вкладке."
+  },
+  "confirmWhatsNewOpen": {
+    "message": "Открыть"
+  },
   "extremeModeLabel": {
     "message": "Экстремальный режим"
   },
