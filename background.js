@@ -148,6 +148,44 @@ async function setExtremeState(hostname, isExtreme) {
   await chrome.storage.local.set({ extremeSites });
 }
 
+// =========================================================================
+// AUTO-MODE — passive detection → automatic per-domain activation
+// =========================================================================
+// autoMode defaults to ON. autoBlockedSites[hostname] = user opted out of
+// auto-activation for that domain (manual enable clears the entry).
+
+async function isAutoModeEnabled() {
+  const data = await chrome.storage.local.get('autoMode');
+  return data.autoMode !== false;
+}
+
+async function isAutoBlocked(hostname) {
+  if (!hostname) return false;
+  hostname = hostname.replace(/^www\./, "");
+  const data = await chrome.storage.local.get('autoBlockedSites');
+  return !!(data.autoBlockedSites || {})[hostname];
+}
+
+async function addAutoBlocked(hostname) {
+  if (!hostname) return;
+  hostname = hostname.replace(/^www\./, "");
+  const data = await chrome.storage.local.get('autoBlockedSites');
+  const blocked = data.autoBlockedSites || {};
+  blocked[hostname] = { at: Date.now(), source: 'user' };
+  await chrome.storage.local.set({ autoBlockedSites: blocked });
+}
+
+async function clearAutoBlocked(hostname) {
+  if (!hostname) return;
+  hostname = hostname.replace(/^www\./, "");
+  const data = await chrome.storage.local.get('autoBlockedSites');
+  const blocked = data.autoBlockedSites || {};
+  if (blocked[hostname]) {
+    delete blocked[hostname];
+    await chrome.storage.local.set({ autoBlockedSites: blocked });
+  }
+}
+
 // Estatísticas de bloqueio por domínio (persistente)
 async function getBlockStats(hostname) {
   if (!hostname) return { total: 0, events: {} };
@@ -225,7 +263,7 @@ function setVisualState(tabId, isOn, isExtreme = false) {
 function isValidMessage(message) {
   if (!message || typeof message !== 'object') return false;
   if (typeof message.action !== 'string') return false;
-  return ['LOG_ACTIVITY', 'GET_STATE', 'TOGGLE_SITE', 'TOGGLE_EXTREME', 'RESET_STATS', 'TRACK_EVENT'].includes(message.action);
+  return ['LOG_ACTIVITY', 'GET_STATE', 'TOGGLE_SITE', 'TOGGLE_EXTREME', 'RESET_STATS', 'TRACK_EVENT', 'OBSERVER_REPORT', 'AUTO_BLOCK_SITE'].includes(message.action);
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -252,9 +290,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       isDomainEnabled(hostname),
       isExtremeEnabled(hostname),
       getTabLogs(message.tabId),
-      getBlockStats(hostname)
-    ]).then(([enabled, extreme, logs, stats]) => {
-      sendResponse({ enabled, extreme, logs, stats });
+      getBlockStats(hostname),
+      isAutoModeEnabled(),
+      isAutoBlocked(hostname)
+    ]).then(([enabled, extreme, logs, stats, autoMode, autoBlocked]) => {
+      sendResponse({ enabled, extreme, logs, stats, autoMode, autoBlocked });
     });
     return true; // Async
   }
@@ -267,6 +307,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     setDomainState(hostname, enabled).then(async () => {
       if (enabled) {
+        // Ação manual explícita sempre vence o bloqueio de auto-ativação
+        await clearAutoBlocked(hostname);
         const extreme = await isExtremeEnabled(hostname);
         telemetryTrack('extension_activated');
         chrome.tabs.reload(tabId, () => {
@@ -275,6 +317,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       } else {
         // Se desativou, não recarrega (destrutivo). Apenas cancela a flag ativa e altera UI
         setVisualState(tabId, false, false);
+        try { await chrome.action.setBadgeText({ text: '', tabId }); } catch (e) {}
         try {
           chrome.scripting.executeScript({
             target: { tabId: tabId },
@@ -317,6 +360,63 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const hostname = typeof message.hostname === 'string' ? message.hostname : '';
     resetBlockStats(hostname).then(() => sendResponse({ success: true }));
     return true;
+  }
+
+  if (message.action === "OBSERVER_REPORT") {
+    const tab = sender.tab;
+    const tabId = tab && Number.isInteger(tab.id) ? tab.id : null;
+    const url = tab && (tab.url || tab.pendingUrl);
+    if (!tabId || !url || !SUPPORTED_CHECK(url)) { sendResponse({ success: false }); return; }
+    const hostname = hostnameFromUrl(url);
+    if (!hostname) { sendResponse({ success: false }); return; }
+
+    const counts = message.counts && typeof message.counts === 'object' ? message.counts : {};
+    const total = ['contextmenu', 'selectstart', 'copy', 'paste', 'keydown']
+      .reduce((sum, k) => sum + (Number(counts[k]) || 0), 0);
+
+    (async () => {
+      if (!(await isAutoModeEnabled())) { sendResponse({ success: false, reason: 'auto_mode_off' }); return; }
+      if (await isDomainEnabled(hostname)) { sendResponse({ success: false, reason: 'already_enabled' }); return; }
+      if (await isAutoBlocked(hostname)) { sendResponse({ success: false, reason: 'auto_blocked' }); return; }
+
+      await setDomainState(hostname, true);
+      await clearAutoBlocked(hostname);
+      const extreme = await isExtremeEnabled(hostname);
+      setVisualState(tabId, true, extreme);
+      try {
+        await chrome.action.setBadgeText({ text: '!', tabId });
+        await chrome.action.setBadgeBackgroundColor({ color: '#f59e0b', tabId });
+      } catch (e) {}
+      await injectProtection(tabId, extreme);
+      telemetryTrack('auto_activated', { n: Math.min(total, 1000) });
+      sendResponse({ success: true });
+    })();
+    return true; // Async
+  }
+
+  if (message.action === "AUTO_BLOCK_SITE") {
+    const hostname = typeof message.hostname === 'string' ? message.hostname : '';
+    const tabId = Number.isInteger(message.tabId) ? message.tabId : null;
+    if (!hostname || !tabId) { sendResponse({ success: false }); return; }
+
+    (async () => {
+      await addAutoBlocked(hostname);
+      await setDomainState(hostname, false); // also clears extremeSites for the domain
+      setVisualState(tabId, false, false);
+      try {
+        await chrome.action.setBadgeText({ text: '', tabId });
+        chrome.scripting.executeScript({
+          target: { tabId: tabId },
+          world: "MAIN",
+          func: () => {
+            window.__devtools_enabler_active = false;
+            window.__devtools_enabler_extreme = false;
+          }
+        });
+      } catch (e) {}
+      sendResponse({ success: true });
+    })();
+    return true; // Async
   }
 
   if (message.action === "TRACK_EVENT") {

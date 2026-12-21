@@ -39,6 +39,20 @@
       "128": "src/icons/IconeOFF-128.png"
     }
   },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["observer.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["isolated.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ],
   "web_accessible_resources": [
     {
       "resources": ["inject.js"],

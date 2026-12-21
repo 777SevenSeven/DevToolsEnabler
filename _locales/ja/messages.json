@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "キャンセル"
   },
+  "confirmWhatsNewMessage": {
+    "message": "新着情報ページを開きますか？新しいタブで開きます。"
+  },
+  "confirmWhatsNewOpen": {
+    "message": "開く"
+  },
   "extremeModeLabel": {
     "message": "エクストリームモード"
   },

@@ -75,6 +75,12 @@
   "confirmReloadCancel": {
     "message": "Annuler"
   },
+  "confirmWhatsNewMessage": {
+    "message": "Ouvrir la page des nouveautés ? Elle s'ouvrira dans un nouvel onglet."
+  },
+  "confirmWhatsNewOpen": {
+    "message": "Ouvrir"
+  },
   "extremeModeLabel": {
     "message": "Mode extrême"
   },
