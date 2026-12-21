@@ -1,0 +1,342 @@
+{
+  "extensionDescription": {
+    "message": "防止网站阻止 DevTools 和其他开发者工具。"
+  },
+  "defaultTitle": {
+    "message": "启用/禁用 DevTools Enabler"
+  },
+  "titleActive": {
+    "message": "此网站的恢复已激活"
+  },
+  "titleInactive": {
+    "message": "DevTools Enabler"
+  },
+  "appName": {
+    "message": "DevTools Enabler"
+  },
+  "appSubtitle": {
+    "message": "Developer Tools"
+  },
+  "popupToggleOff": {
+    "message": "OFF"
+  },
+  "popupToggleOn": {
+    "message": "ON"
+  },
+  "popupToggleAria": {
+    "message": "Toggle developer tools protection for this site"
+  },
+  "popupDetectedSites": {
+    "message": "$1 site(s) detected that block developer tools"
+  },
+  "popupAutoMode": {
+    "message": "Auto-protect restrictive sites"
+  },
+  "popupAutoModeHint": {
+    "message": "Detects pages that block F12, right-click & more — protection turns on automatically."
+  },
+  "popupSitesTitle": {
+    "message": "Managed sites"
+  },
+  "siteBadgeOn": {
+    "message": "protected"
+  },
+  "siteBadgeDetected": {
+    "message": "detected"
+  },
+  "siteRemove": {
+    "message": "Remove"
+  },
+  "siteEnable": {
+    "message": "Enable"
+  },
+  "popupLogTitle": {
+    "message": "最近尝试:"
+  },
+  "popupEmptyLogDisabled": {
+    "message": "恢复已禁用。<br>在上方启用它以监控并防止此网站上的阻止行为。"
+  },
+  "popupEmptyLogWaiting": {
+    "message": "等待第一次阻止尝试..."
+  },
+  "popupRefreshWarning": {
+    "message": "刷新页面 (F5) 以恢复网站的原始行为。"
+  },
+  "eventContextMenu": {
+    "message": "阻止右键单击的尝试已被拒绝"
+  },
+  "eventKeyDown": {
+    "message": "阻止 F12 的尝试已被拒绝"
+  },
+  "eventCopy": {
+    "message": "阻止复制的尝试已被拒绝"
+  },
+  "eventGeneric": {
+    "message": "阻止尝试已被拒绝 ($EVENT$)",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltipContextMenu": {
+    "message": "事件: contextmenu\n拦截的方法: event.preventDefault()"
+  },
+  "tooltipKeyDown": {
+    "message": "事件: keydown (F12 / Ctrl+Shift+I)\n拦截的方法: event.preventDefault()"
+  },
+  "tooltipGeneric": {
+    "message": "事件: $EVENT$\n已拦截: preventDefault()",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmReloadMessage": {
+    "message": "Turning protection ON reloads this page so it can activate. Continue?"
+  },
+  "confirmReloadConfirm": {
+    "message": "Reload & enable"
+  },
+  "confirmReloadCancel": {
+    "message": "Cancel"
+  },
+  "confirmWhatsNewMessage": {
+    "message": "打开“新功能”页面？将在新标签页中打开。"
+  },
+  "confirmWhatsNewOpen": {
+    "message": "打开"
+  },
+  "extremeModeLabel": {
+    "message": "Extreme mode"
+  },
+  "extremeModeWarning": {
+    "message": "Extreme mode also blocks the site's own handlers (e.g. custom menus). The site won't behave normally. You can turn it off anytime."
+  },
+  "statsBlockedCount": {
+    "message": "$1 attempts blocked"
+  },
+  "statsBlockedEmpty": {
+    "message": "No blocks recorded yet."
+  },
+  "statsReset": {
+    "message": "Reset"
+  },
+  "titleExtreme": {
+    "message": "Extreme mode active on this site"
+  },
+  "eventContextMenuShort": {
+    "message": "right-click"
+  },
+  "eventKeyDownShort": {
+    "message": "F12"
+  },
+  "eventSelectShort": {
+    "message": "text selection"
+  },
+  "eventCopyShort": {
+    "message": "copy"
+  },
+  "eventPasteShort": {
+    "message": "paste"
+  },
+  "obWelcomeTitle": {
+    "message": "欢迎使用 DevTools Enabler"
+  },
+  "obWelcomeSub": {
+    "message": "Restore the <strong>browser tools</strong> that sites try to block."
+  },
+  "obStep1T": {
+    "message": "自动保护"
+  },
+  "obStep1D": {
+    "message": "When a site blocks <kbd>F12</kbd>, <strong>right-click</strong>, <strong>copy</strong> or <strong>text selection</strong>, the extension detects it and <strong>restores access</strong> — <em>no setup needed</em>."
+  },
+  "obStep2T": {
+    "message": "由您掌控"
+  },
+  "obStep2D": {
+    "message": "Click the <strong>extension icon</strong> on any tab to see what was blocked and toggle protection for that site."
+  },
+  "obStep3T": {
+    "message": "并非替代 DevTools"
+  },
+  "obStep3D": {
+    "message": "DevTools Enabler restores access to the <strong>tools sites block</strong> — it works <em>alongside</em> the DevTools you already know."
+  },
+  "obPrivacyNote": {
+    "message": "Protection runs <strong>locally</strong> in your browser. The only data ever sent is <strong>anonymous counters</strong> (install/update, protections delivered, rating) — <strong>no IDs, no URLs, no usage tracking</strong>."
+  },
+  "obGitHub": {
+    "message": "GitHub 上的源代码"
+  },
+  "wnTitle": {
+    "message": "v$1 的新功能"
+  },
+  "wnSubtitleUpdate": {
+    "message": "这是此版本中的更改。"
+  },
+  "wnSubtitleManual": {
+    "message": "发行说明和产品更新。"
+  },
+  "wnEmpty": {
+    "message": "该版本还没有发行说明。"
+  },
+  "statsTitle": {
+    "message": "迄今为止您的影响"
+  },
+  "statsRestored": {
+    "message": "功能恢复"
+  },
+  "statsSites": {
+    "message": "受保护的网站"
+  },
+  "statsWeeklyUsers": {
+    "message": "每周用户数"
+  },
+  "statsValue30d": {
+    "message": "修复体（30天）"
+  },
+  "metricsAsOf": {
+    "message": "截至 1 美元的全球统计数据"
+  },
+  "popupWhatsNew": {
+    "message": "什么是新的"
+  },
+  "popupTelemetryLabel": {
+    "message": "Usage stats"
+  },
+  "popupTelemetryNote": {
+    "message": "off by default - event names only"
+  },
+  "popupTelemetryDismiss": {
+    "message": "Dismiss"
+  },
+  "popupPrivacyLink": {
+    "message": "Privacy policy"
+  },
+  "connectTitle": {
+    "message": "与创作者联系"
+  },
+  "roleProject": {
+    "message": "项目"
+  },
+  "roleDeveloper": {
+    "message": "开发者"
+  },
+  "roleContact": {
+    "message": "联系方式"
+  },
+  "connectEmail": {
+    "message": "邮箱"
+  },
+  "availableOn": {
+    "message": "适用于"
+  },
+  "verifiedPublisher": {
+    "message": "Edge Add-ons 和 Softonic 认证发布者。"
+  },
+  "feedbackTitle": {
+    "message": "发现 Bug 或有建议？"
+  },
+  "feedbackText": {
+    "message": "Found a bug or have a suggestion? Your feedback helps <strong>improve DevTools Enabler</strong>. If you find a bug or have an idea, let the developer know!"
+  },
+  "feedbackReview": {
+    "message": "在商店中留下评价"
+  },
+  "consentTitle": {
+    "message": "帮助改进 DevTools Enabler"
+  },
+  "consentText": {
+    "message": "Allow <strong>anonymous usage stats</strong> — event names and counts only, <strong>never URLs, sites or content</strong> — to help improve the extension. You can <strong>change this anytime</strong>."
+  },
+  "consentYes": {
+    "message": "分享匿名统计"
+  },
+  "consentNo": {
+    "message": "暂不"
+  },
+  "consentDoneYes": {
+    "message": "Thanks! Anonymous stats are on."
+  },
+  "consentDoneNo": {
+    "message": "No problem - no stats will be collected."
+  },
+  "wuReachTitle": {
+    "message": "We're reaching further"
+  },
+  "wuStatInstalls": {
+    "message": "Chrome Web Store downloads"
+  },
+  "wuStatWeekly": {
+    "message": "weekly users across stores"
+  },
+  "wuStatCountries": {
+    "message": "countries"
+  },
+  "wuStatStores": {
+    "message": "stores & directories"
+  },
+  "wuSoftonicTitle": {
+    "message": "Now on Softonic"
+  },
+  "wuSoftonicText": {
+    "message": "DevTools Enabler was reviewed and listed on Softonic, an international software discovery platform — with editorial coverage in multiple languages."
+  },
+  "wuSoftonicCta": {
+    "message": "Read the review"
+  },
+  "wuChangesTitle": {
+    "message": "What's changed"
+  },
+  "wuThanks": {
+    "message": "Thank you for being part of this. Every install, review and suggestion shapes what comes next."
+  },
+  "roleCommunity": {
+    "message": "Community"
+  },
+  "wuMetricNote": {
+    "message": "Weekly active users isn't the whole story: DevTools Enabler is a use-it-and-go tool — people enable it when they need it, then move on. Downloads and coming back when a site blocks them again tell the real story."
+  },
+  "wuCommunityMsg": {
+    "message": "We're growing thanks to developers, security researchers, and designers & students who rely on this tool. Thank you — I'm a solo dev constantly fixing issues and improving DevTools Enabler. Any feedback is welcome."
+  },
+  "wuCommunityCta": {
+    "message": "Join us on Discord"
+  },
+  "wuRateTitle": {
+    "message": "Used the previous version?"
+  },
+  "wuRateText": {
+    "message": "Tap a star — your rating goes <strong>straight to the developer</strong> and shapes the next update."
+  },
+  "skipToContent": {
+    "message": "Skip to content"
+  },
+  "wuRateThanks": {
+    "message": "Thanks! Rating recorded."
+  },
+  "wuRateStore": {
+    "message": "Prefer the store page? Review there →"
+  },
+  "wuCurrentVersion": {
+    "message": "current version"
+  },
+  "feedbackStore": {
+    "message": "Leave a review on the store →"
+  },
+  "rnAdded": {
+    "message": "Added"
+  },
+  "rnFixed": {
+    "message": "Fixed"
+  },
+  "rnChanged": {
+    "message": "Changed"
+  },
+  "rnOther": {
+    "message": "Other"
+  }
+}
