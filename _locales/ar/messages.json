@@ -23,6 +23,9 @@
   "popupToggleOn": {
     "message": "ON"
   },
+  "popupToggleAria": {
+    "message": "تبديل حماية أدوات المطور لهذا الموقع"
+  },
   "popupLogTitle": {
     "message": "المحاولات الأخيرة:"
   },

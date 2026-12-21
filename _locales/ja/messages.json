@@ -23,6 +23,9 @@
   "popupToggleOn": {
     "message": "ON"
   },
+  "popupToggleAria": {
+    "message": "Toggle developer tools protection for this site"
+  },
   "popupLogTitle": {
     "message": "最近の試み:"
   },

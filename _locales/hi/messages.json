@@ -23,6 +23,9 @@
   "popupToggleOn": {
     "message": "ON"
   },
+  "popupToggleAria": {
+    "message": "इस साइट के लिए डेवलपर टूल सुरक्षा चालू या बंद करें"
+  },
   "popupLogTitle": {
     "message": "हाल के प्रयास:"
   },

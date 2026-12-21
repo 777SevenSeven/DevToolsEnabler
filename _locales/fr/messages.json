@@ -23,6 +23,9 @@
   "popupToggleOn": {
     "message": "ON"
   },
+  "popupToggleAria": {
+    "message": "Activer ou désactiver la protection des outils de développement sur ce site"
+  },
   "popupLogTitle": {
     "message": "Tentatives récentes :"
   },
