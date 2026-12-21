@@ -7,7 +7,7 @@
 ```
 https://777sevenseven.github.io/DevToolsEnabler/privacy/
 ```
-⚠️ Requires GitHub Pages enabled (repo Settings → Pages → `docs/` on `main`) — verify it resolves before pasting into dashboards.
+✅ GitHub Pages enabled 2026-12-21 — `/privacy/` and `/uninstall/` verified live (HTTP 200).
 
 ---
 
@@ -81,7 +81,17 @@ analytics batch uses a random ID that is never stored.
 
 ---
 
-## 3. What does NOT change
+## 3b. Store creatives v2 (2026-12-21)
+
+All listing images regenerated **without embedded screenshots** — text/keyword/metric/trust cards only, sourced from the Softonic keyword CSV + `metrics.json`:
+
+- `docs/assets/screenshots/screenshot-1..5.png` — CWS global (EN), 1280×800
+- `docs/assets/screenshots-pt-BR/screenshot-1..5.png` — CWS pt-BR, 1280×800
+- `docs/assets/edge-store/{en,pt-BR}/{small,large}-tile.png` — Edge tiles
+
+Every asset carries: top keywords (developer tools, right-click, anti-debugger, one-click…), real metrics (1,800+ installs, 3+ stores, 11 languages, ~12 KB), top PVs, the **Softonic trust line** ("★ Featured on Softonic"), **country flags** (US·BR·IN·VN·ES·CN·IE·KR·JP·FI) and the **OS row** (Windows·macOS·Linux·ChromeOS). Generator: `Browser-Extension-QA/scripts/gen-store-assets-v2.py`. `mosaic-spec.json` (v1, screenshot-based) is superseded.
+
+## 4. What does NOT change
 
 - Permissions (`scripting`, `activeTab`, `storage`, `<all_urls>`) — already justified
 - Listing name, summary keywords, tags — unchanged (privacy tag stays accurate)
