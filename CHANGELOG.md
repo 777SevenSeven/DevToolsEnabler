@@ -1,5 +1,10 @@
 # Changelog
 
+## [8.9.2] - 2026-12-21
+
+### Fixed
+- Packaging: `observer.js` (passive auto-protect detection content script) was missing from release archives built since 8.9.0 — added to the build manifest so packaged builds match the declared `content_scripts`
+
 ## [8.9.1] - 2026-12-21
 
 ### Added
