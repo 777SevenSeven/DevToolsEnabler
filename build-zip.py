@@ -48,7 +48,7 @@ def check_package(path):
     print('package check: all text files clean (UTF-8, no mojibake)')
 
 INCLUDE = ['manifest.json', 'background.js', 'inject.js', 'isolated.js',
-           'observer.js', 'release-notes.json', 'metrics.json']
+           'observer.js', 'sentinel.js', 'release-notes.json', 'metrics.json']
 DIRS = ['src', '_locales']
 
 def collect():

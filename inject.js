@@ -22,26 +22,27 @@ if (!window.__dte_installed) {
 
     if (type === 'keydown') {
       const e = event;
-      if (e.key === 'F12') return true;
+      if (e.key === 'F12' || e.keyCode === 123) return true;
 
       const isMac = navigator.platform && navigator.platform.toUpperCase().indexOf('MAC') >= 0;
-      const keyI = e.key.toLowerCase() === 'i';
-      const keyC = e.key.toLowerCase() === 'c';
+      const key = (e.key || '').toLowerCase();
+      const code = e.keyCode || e.which || 0;
 
       if (!isMac) {
-        if (e.ctrlKey && e.shiftKey && (keyI || keyC)) return true;
+        if (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c' || code === 73 || code === 74 || code === 67)) return true;
+        if (e.ctrlKey && (key === 'u' || key === 's' || code === 85 || code === 83)) return true;
       } else {
-        if (e.metaKey && e.altKey && (keyI || keyC)) return true;
+        if (e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'c' || key === 'u' || code === 73 || code === 74 || code === 67 || code === 85)) return true;
       }
     }
     return false;
   };
 
   const describeKeyEvent = (event) => {
-    if (event.key === 'F12') return 'F12';
+    if (event.key === 'F12' || event.keyCode === 123) return 'F12';
     const isMac = navigator.platform && navigator.platform.toUpperCase().indexOf('MAC') >= 0;
-    const mod = isMac ? 'Cmd+Opt' : 'Ctrl+Shift';
-    const key = event.key.toLowerCase() === 'i' ? 'I' : 'C';
+    const mod = isMac ? 'Cmd+Opt' : (event.ctrlKey && event.shiftKey ? 'Ctrl+Shift' : 'Ctrl');
+    const key = (event.key || '').toUpperCase() || `Key${event.keyCode || event.which || '?'}`;
     return `${mod}+${key}`;
   };
 

@@ -53,6 +53,17 @@
         "<all_urls>"
       ],
       "js": [
+        "sentinel.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
         "observer.js"
       ],
       "run_at": "document_start",
