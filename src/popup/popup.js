@@ -177,12 +177,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
-  function renderStats(stats, hasLogs = false) {
-    // O box some só quando não há contador NEM logs para exibir
-    if (!currentEnabled || ((!stats || !stats.total) && !hasLogs)) { statsRow.hidden = true; return; }
+  function renderStats(stats, hasLogs = false, logCount = 0) {
+    // O box some só quando não há contador NEM logs para exibir.
+    // Se stats estiver vazio mas houver logs, o número cai para a
+    // contagem dos logs — os números SÃO a contagem deles.
+    const total = (stats && stats.total) || (hasLogs ? logCount : 0) || 0;
+    if (!currentEnabled || !total) { statsRow.hidden = true; return; }
     statsRow.hidden = false;
     if (!stats || !stats.total) {
-      statsText.textContent = chrome.i18n.getMessage("statsBlockedEmpty");
+      statsText.textContent = chrome.i18n.getMessage("statsBlockedCount", [total]);
       return;
     }
     // Mostra total + top 3 tipos de evento bloqueado
@@ -303,7 +306,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     extremeToggle.checked = !!extreme;
 
     const hasLogs = isEnabled && Array.isArray(logs) && logs.length > 0;
-    renderStats(stats, hasLogs);
+    renderStats(stats, hasLogs, hasLogs ? logs.length : 0);
     if (detected !== undefined) renderDetected(detected);
 
     // Logs ficam dentro do box do contador — seção interna só com dados
