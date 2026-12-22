@@ -288,7 +288,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('connect-section').hidden = true;
     $('feedback-section').hidden = true;
     document.querySelector('.layout').classList.add('solo');
+    trackEvent('onboarding_started');
   } else {
+    trackEvent('whatsnew_opened');
     $('page-title').textContent = t('wnTitle', [manifest.version]);
     $('page-subtitle').textContent = hasUpdate ? t('wnSubtitleUpdate') : t('wnSubtitleManual');
     $('whatsnew-section').hidden = false;
@@ -364,9 +366,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Creator links + feedback: the feedback CTA deep-links to the review
   // surface of the store the user actually installed from.
   $('email-link').href = 'mailto:andredev33@gmail.com';
+  const store = await detectStore();
   const storeLink = $('feedback-store');
-  storeLink.href = STORE_REVIEW_URLS[await detectStore()];
+  storeLink.href = STORE_REVIEW_URLS[store];
+  for (const el of [storeLink, $('rate-store')]) {
+    el.addEventListener('click', () => trackEvent('review_cta_clicked', { s: store }));
+  }
 
   // Mark seen
+  if (mode === 'onboarding') trackEvent('onboarding_completed');
   await chrome.storage.local.set({ onboardingCompleted: true, lastSeenVersion: manifest.version });
 });

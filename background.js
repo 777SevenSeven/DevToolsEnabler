@@ -540,8 +540,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message.action === "TRACK_EVENT") {
     const event = typeof message.event === 'string' ? message.event.slice(0, 50) : '';
-    // Anonymous counters only — page-view/clickstream events are rejected here.
-    const allowed = ['prev_version_rating'];
+    // Anonymous aggregate counters only — page-view/clickstream events are rejected here.
+    const allowed = [
+      'prev_version_rating',
+      'popup_opened', 'protection_toggled', 'extreme_toggled', 'automode_toggled',
+      'site_managed', 'onboarding_started', 'onboarding_completed',
+      'whatsnew_opened', 'review_cta_clicked'
+    ];
     if (allowed.includes(event)) {
       // Whitelisted props only: n = numeric (rating), s = short string
       // (store/channel). Anything else is dropped before queuing.
