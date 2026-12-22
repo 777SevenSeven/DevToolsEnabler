@@ -175,10 +175,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
-  function renderStats(stats) {
-    // Sem bloqueios registrados a linha inteira (contador + Reset) fica oculta
-    if (!currentEnabled || !stats || !stats.total) { statsRow.hidden = true; return; }
+  function renderStats(stats, hasLogs = false) {
+    // O box some só quando não há contador NEM logs para exibir
+    if (!currentEnabled || ((!stats || !stats.total) && !hasLogs)) { statsRow.hidden = true; return; }
     statsRow.hidden = false;
+    if (!stats || !stats.total) {
+      statsText.textContent = chrome.i18n.getMessage("statsBlockedEmpty");
+      return;
+    }
     // Mostra total + top 3 tipos de evento bloqueado
     const topEvents = Object.entries(stats.events || {})
       .sort((a, b) => b[1] - a[1])
@@ -296,12 +300,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     extremeSection.hidden = !isEnabled;
     extremeToggle.checked = !!extreme;
 
-    renderStats(stats);
+    const hasLogs = isEnabled && Array.isArray(logs) && logs.length > 0;
+    renderStats(stats, hasLogs);
     if (detected !== undefined) renderDetected(detected);
 
-    // A seção de log só aparece quando existem bloqueios registrados
+    // Logs ficam dentro do box do contador — seção interna só com dados
     const logContainer = document.querySelector('.log-container');
-    if (!isEnabled || !logs || logs.length === 0) {
+    if (!hasLogs) {
       if (logContainer) logContainer.hidden = true;
       return;
     }
