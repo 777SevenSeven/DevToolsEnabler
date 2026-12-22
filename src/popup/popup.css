@@ -181,15 +181,18 @@ body {
 .stats-row[hidden] { display: none; }
 
 .stats-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   margin-bottom: 14px;
   background: rgba(255,255,255,0.04);
   border: 1px solid var(--border);
   border-radius: 8px;
+}
+
+.stats-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .stats-text {
@@ -219,7 +222,9 @@ body {
 }
 
 .log-container {
-  margin-top: 4px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
 }
 
 .sites-box {
@@ -328,7 +333,8 @@ body {
 }
 
 #activity-log {
-  max-height: 96px;
+  /* ~2 itens de log visíveis; o restante fica acessível via scroll interno */
+  max-height: 136px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;

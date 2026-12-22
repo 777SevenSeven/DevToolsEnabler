@@ -311,27 +311,46 @@ async function resetBlockStats(hostname) {
   await chrome.storage.local.set({ blockStats });
 }
 
-// Logs continuam sendo gerenciados por sessão/aba
+// Logs continuam sendo gerenciados por sessão/aba.
+// Uma chave por aba (`tabLog_<id>`): evita a race de read-modify-write
+// que um objeto compartilhado (`tabLogs`) tinha — clearTabLogs de uma aba
+// podia sobrescrever addTabLog de outra com snapshot antigo.
+const tabLogKey = (tabId) => `tabLog_${tabId}`;
+
+// Mutações da mesma aba passam por fila para não perder entradas concorrentes.
+const tabLogLocks = new Map();
+function enqueueTabLog(tabId, fn) {
+  const prev = tabLogLocks.get(tabId) || Promise.resolve();
+  const p = prev.then(fn, fn);
+  tabLogLocks.set(tabId, p.catch(() => {}));
+  return p;
+}
+
 async function getTabLogs(tabId) {
-  const data = await chrome.storage.session.get('tabLogs');
-  const tabLogs = data.tabLogs || {};
-  return tabLogs[tabId] || [];
+  const k = tabLogKey(tabId);
+  const data = await chrome.storage.session.get(k);
+  return data[k] || [];
 }
 
-async function addTabLog(tabId, logEntry) {
-  const data = await chrome.storage.session.get('tabLogs');
-  const tabLogs = data.tabLogs || {};
-  if (!tabLogs[tabId]) tabLogs[tabId] = [];
-  tabLogs[tabId].push(logEntry);
-  if (tabLogs[tabId].length > 50) tabLogs[tabId].shift();
-  await chrome.storage.session.set({ tabLogs });
+function addTabLog(tabId, logEntry) {
+  return enqueueTabLog(tabId, async () => {
+    const k = tabLogKey(tabId);
+    const data = await chrome.storage.session.get(k);
+    const logs = data[k] || [];
+    logs.push(logEntry);
+    if (logs.length > 50) logs.shift();
+    await chrome.storage.session.set({ [k]: logs });
+  });
 }
 
-async function clearTabLogs(tabId) {
-  const data = await chrome.storage.session.get('tabLogs');
-  const tabLogs = data.tabLogs || {};
-  delete tabLogs[tabId];
-  await chrome.storage.session.set({ tabLogs });
+function clearTabLogs(tabId) {
+  return chrome.storage.session.remove(tabLogKey(tabId));
+}
+
+async function clearAllTabLogs() {
+  const all = await chrome.storage.session.get(null);
+  const keys = Object.keys(all).filter((k) => k.startsWith('tabLog_'));
+  if (keys.length) await chrome.storage.session.remove(keys);
 }
 
 function hostnameFromUrl(url) {
@@ -456,7 +475,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message.action === "RESET_STATS") {
     const hostname = typeof message.hostname === 'string' ? message.hostname : '';
-    resetBlockStats(hostname).then(() => sendResponse({ success: true }));
+    const tabId = Number.isInteger(message.tabId) ? message.tabId : null;
+    // Zerar o contador zera também os logs da aba — os números são a
+    // contagem deles, não faz sentido um ficar sem o outro.
+    Promise.all([
+      resetBlockStats(hostname),
+      tabId !== null ? clearTabLogs(tabId) : Promise.resolve()
+    ]).then(() => sendResponse({ success: true }));
     return true;
   }
 
@@ -642,7 +667,7 @@ async function refreshUninstallUrl() {
 
 // Inicializa a limpeza de sessão ao instalar e abre a página de lifecycle
 chrome.runtime.onInstalled.addListener((details) => {
-  chrome.storage.session.set({ tabLogs: {} });
+  clearAllTabLogs();
   // Lifecycle counters: install vs update (browser self-updates are noise)
   if (details.reason === 'install' || details.reason === 'update') {
     telemetryTrack(details.reason === 'install' ? 'extension_installed' : 'extension_updated')

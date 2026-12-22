@@ -13,11 +13,6 @@
   </header>
 
   <div class="main-container">
-    <div class="log-container" hidden>
-      <div class="log-title" data-i18n="popupLogTitle">Recent attempts:</div>
-      <div id="activity-log" aria-live="polite"></div>
-    </div>
-
     <div id="confirm-reload" class="confirm-box" hidden>
       <p class="confirm-text" data-i18n="confirmReloadMessage">Turning protection ON reloads this page. Continue?</p>
       <div class="confirm-actions">
@@ -35,8 +30,14 @@
     </div>
 
     <div id="stats-row" class="stats-row" hidden>
-      <span id="stats-text" class="stats-text"></span>
-      <button id="stats-reset" class="stats-reset" data-i18n="statsReset">Reset</button>
+      <div class="stats-head">
+        <span id="stats-text" class="stats-text"></span>
+        <button id="stats-reset" class="stats-reset" data-i18n="statsReset">Reset</button>
+      </div>
+      <div class="log-container" hidden>
+        <div class="log-title" data-i18n="popupLogTitle">Recent attempts:</div>
+        <div id="activity-log" aria-live="polite"></div>
+      </div>
     </div>
 
     <div id="detected-row" class="stats-row" hidden>

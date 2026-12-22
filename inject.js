@@ -45,15 +45,23 @@ if (!window.__dte_installed) {
     return `${mod}+${key}`;
   };
 
+  // Um único gesto do usuário dispara várias chamadas no mesmo evento
+  // (ex.: trap faz preventDefault()+stopPropagation()) — logar só a
+  // primeira, senão o popup/stats mostram "duplicatas" por ação real.
+  const loggedEvents = new WeakSet();
+
   const handleEventInterception = (eventInstance, methodName, originalMethod, args) => {
     if (!window.__devtools_enabler_active || !isProtectedEvent(eventInstance)) {
       return originalMethod.apply(eventInstance, args);
     }
 
-    const detail = eventInstance.type === 'keydown'
-      ? `${methodName} (${describeKeyEvent(eventInstance)})`
-      : methodName;
-    logRestoration(eventInstance.type, detail);
+    if (!loggedEvents.has(eventInstance)) {
+      loggedEvents.add(eventInstance);
+      const detail = eventInstance.type === 'keydown'
+        ? `${methodName} (${describeKeyEvent(eventInstance)})`
+        : methodName;
+      logRestoration(eventInstance.type, detail);
+    }
     return;
   };
 
