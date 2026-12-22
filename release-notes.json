@@ -1,4 +1,17 @@
 {
+  "8.9.7": {
+    "date": "2026-12-22",
+    "en": "[fixed] Popup: the block counter now always matches the visible log cards — if stats are empty but logs exist, the number falls back to the log count instead of showing 'No blocked attempts yet.' alongside them.",
+    "pt_BR": "[fixed] Popup: o contador de bloqueios agora sempre bate com os cards de log visíveis — se as estatísticas estiverem vazias mas houver logs, o número usa a contagem dos logs em vez de mostrar 'Nenhuma tentativa bloqueada ainda.' junto deles.",
+    "de": "[fixed] Popup: Der Block-Zähler stimmt jetzt immer mit den sichtbaren Log-Karten überein — sind die Statistiken leer, aber Logs vorhanden, fällt die Zahl auf die Log-Anzahl zurück, statt 'Noch keine blockierten Versuche.' daneben anzuzeigen.",
+    "es": "[fixed] Popup: el contador de bloqueos ahora siempre coincide con las tarjetas de registro visibles — si las estadísticas están vacías pero hay registros, el número usa el recuento de registros en lugar de mostrar 'Aún no hay intentos bloqueados.' junto a ellos.",
+    "fr": "[fixed] Popup : le compteur de blocages correspond désormais toujours aux cartes de journal visibles — si les statistiques sont vides mais qu'il y a des journaux, le nombre reprend le compte des journaux au lieu d'afficher 'Aucune tentative bloquée pour le moment.' à côté.",
+    "ar": "[fixed] النافذة المنبثقة: أصبح عدّاد الحظر يطابق دائمًا بطاقات السجل المرئية — إذا كانت الإحصائيات فارغة لكن توجد سجلات، يستخدم الرقم عدد السجلات بدلًا من إظهار 'لا توجد محاولات محظورة بعد.' بجانبها.",
+    "hi": "[fixed] पॉपअप: ब्लॉक काउंटर अब हमेशा दिखाई देने वाले लॉग कार्डों से मेल खाता है — यदि आंकड़े खाली हैं लेकिन लॉग मौजूद हैं, तो संख्या लॉग की गिनती पर वापस आती है, बजाय इसके कि उनके साथ 'अभी तक कोई ब्लॉक प्रयास नहीं' दिखे।",
+    "ja": "[fixed] ポップアップ: ブロックカウンターが表示中のログカードと常に一致するようになりました — 統計が空でもログがある場合、数値はログ件数にフォールバックし、「まだブロックされた試行はありません」を一緒に表示しなくなります。",
+    "ko": "[fixed] 팝업: 차단 카운터가 이제 표시된 로그 카드와 항상 일치합니다 — 통계가 비어 있어도 로그가 있으면 숫자가 로그 개수로 대체되어 '아직 차단된 시도가 없습니다'가 함께 표시되지 않습니다.",
+    "zh": "[fixed] 弹出窗口:拦截计数器现在始终与可见的日志卡片一致——如果统计为空但存在日志,数字将回退为日志数量,而不是在旁边显示'暂无被拦截的尝试'。"
+  },
   "8.9.6": {
     "date": "2026-12-22",
     "en": "[fixed] Popup: activity logs are now stored per site and persist like the block counter — the counter and the red log cards always show the same data (no more 'count but empty log').\n[fixed] What's-new page now opens at most once per day after an update — same-day updates and dev reloads no longer reopen it.",
