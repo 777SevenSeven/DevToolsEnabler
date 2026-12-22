@@ -23,5 +23,10 @@
     "date": "2026-12-21",
     "en": "[fixed] Packaging fix: restored observer.js in release builds â€” auto-protect detection works as documented.",
     "pt_BR": "[fixed] CorreÃ§Ã£o de empacotamento: observer.js restaurado nos builds de release â€” a detecÃ§Ã£o do auto-protect funciona conforme documentado."
+  },
+  "8.9.3": {
+    "date": "2026-12-22",
+    "en": "[fixed] Popup: stats counter, reset button and activity log now stay hidden until there is data to show.\n[fixed] What's-new page: release notes capped at the 2 most recent versions.\n[fixed] Uninstall survey: free-text feedback is now collected (Google Sheets) instead of being dropped.",
+    "pt_BR": "[fixed] Popup: contador de estatísticas, botão zerar e log de atividade agora ficam ocultos até haver dados para exibir.\n[fixed] Página de novidades: notas de versão limitadas às 2 mais recentes.\n[fixed] Pesquisa de desinstalação: feedback em texto livre agora é coletado (Google Sheets) em vez de descartado."
   }
 }
