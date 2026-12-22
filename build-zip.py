@@ -1,7 +1,7 @@
 import zipfile, os, hashlib, json, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VERSION = '8.9.5'
+VERSION = '8.9.6'
 OUT = os.path.join(ROOT, 'dist', f'devtools-enabler-{VERSION}.zip')
 AMO_OUT = os.path.join(ROOT, 'dist', f'devtools-enabler-{VERSION}-amo.zip')
 
