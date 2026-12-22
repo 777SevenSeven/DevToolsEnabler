@@ -220,6 +220,10 @@ body {
 
 .log-container {
   margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .sites-box {
