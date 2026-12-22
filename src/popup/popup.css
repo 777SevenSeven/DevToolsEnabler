@@ -178,6 +178,8 @@ body {
   color: var(--text-muted);
 }
 
+.stats-row[hidden] { display: none; }
+
 .stats-row {
   display: flex;
   align-items: center;
