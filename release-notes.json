@@ -1,32 +1,48 @@
 {
   "8.8.0": {
     "date": "2026-12-13",
-    "en": "[added] Lifecycle page: friendly <strong>onboarding</strong> on first install, <strong>what's-new</strong> on every update.\n[added] Optional <strong>anonymous usage stats</strong> â€” off by default, enabled only if you say yes.\n[added] <strong>Uninstall survey</strong> page so feedback reaches the developer.\n[changed] Popup: <strong>activity log</strong> moved to the top, capped at 8 entries.\n[fixed] <strong>Onboarding layout</strong> and resize behavior on small windows.",
-    "pt_BR": "[added] PÃ¡gina de ciclo de vida: <strong>onboarding</strong> amigÃ¡vel na primeira instalaÃ§Ã£o, <strong>what's-new</strong> a cada atualizaÃ§Ã£o.\n[added] <strong>EstatÃ­sticas de uso anÃ´nimas</strong> opcionais â€” desligadas por padrÃ£o, ativas sÃ³ se vocÃª permitir.\n[added] PÃ¡gina de <strong>pesquisa de desinstalaÃ§Ã£o</strong> para o feedback chegar ao desenvolvedor.\n[changed] Popup: <strong>log de atividade</strong> no topo, limitado a 8 itens.\n[fixed] <strong>Layout e redimensionamento</strong> da pÃ¡gina de onboarding em janelas pequenas."
+    "en": "[added] Lifecycle page: friendly <strong>onboarding</strong> on first install, <strong>what's-new</strong> on every update.\n[added] Optional <strong>anonymous usage stats</strong> — off by default, enabled only if you say yes.\n[added] <strong>Uninstall survey</strong> page so feedback reaches the developer.\n[changed] Popup: <strong>activity log</strong> moved to the top, capped at 8 entries.\n[fixed] <strong>Onboarding layout</strong> and resize behavior on small windows.",
+    "pt_BR": "[added] Página de ciclo de vida: <strong>onboarding</strong> amigável na primeira instalação, <strong>what's-new</strong> a cada atualização.\n[added] <strong>Estatísticas de uso anônimas</strong> opcionais — desligadas por padrão, ativas só se você permitir.\n[added] Página de <strong>pesquisa de desinstalação</strong> para o feedback chegar ao desenvolvedor.\n[changed] Popup: <strong>log de atividade</strong> no topo, limitado a 8 itens.\n[fixed] <strong>Layout e redimensionamento</strong> da página de onboarding em janelas pequenas."
   },
   "8.7.3": {
     "date": "2026-12-13",
     "en": "[fixed] Russian locale: 4 more strings that had silently lost their <strong>Cyrillic</strong> text were re-translated (reload confirm, extreme-mode warning, blocked-count and empty-stats labels).",
-    "pt_BR": "[fixed] Locale <strong>russo</strong>: mais 4 strings que tinham perdido o texto <strong>cirÃ­lico</strong> foram retraduzidas (confirmaÃ§Ã£o de reload, aviso de modo extremo, contador de bloqueios e estatÃ­sticas vazias)."
+    "pt_BR": "[fixed] Locale <strong>russo</strong>: mais 4 strings que tinham perdido o texto <strong>cirílico</strong> foram retraduzidas (confirmação de reload, aviso de modo extremo, contador de bloqueios e estatísticas vazias)."
   },
   "8.9.0": {
     "date": "2026-12-21",
-    "en": "[added] <strong>Auto-protect</strong>: detects sites that block F12/right-click/copy and enables protection by itself â€” now visible as a toggle in the popup.\n[added] <strong>Managed sites</strong>: per-domain control â€” enable or remove protection for any site, plus an Extreme mode for stubborn cases.\n[added] <strong>Detected-sites history</strong>: see how many sites were caught blocking developer tools.\n[changed] Bigger, clearer ON/OFF switch with proper hover, focus and screen-reader labels.\n[changed] Turning protection OFF on a site is now respected â€” auto mode won't silently re-enable it.\n[privacy] Only anonymous counters leave your device (installs, protections, ratings). No accounts, no browsing data.",
-    "pt_BR": "[added] <strong>Auto-protect</strong>: detecta sites que bloqueiam F12/clique direito/cÃ³pia e ativa a proteÃ§Ã£o sozinho â€” agora visÃ­vel como um toggle no popup.\n[added] <strong>Sites gerenciados</strong>: controle por domÃ­nio â€” ative ou remova a proteÃ§Ã£o de qualquer site, com modo Extreme para os casos difÃ­ceis.\n[added] <strong>HistÃ³rico de sites detectados</strong>: veja quantos sites foram flagrados bloqueando ferramentas de desenvolvedor.\n[changed] BotÃ£o ON/OFF maior e mais claro, com hover, foco e nomes acessÃ­veis para leitores de tela.\n[changed] Desligar a proteÃ§Ã£o num site agora Ã© respeitado â€” o auto modo nÃ£o reativa sozinho.\n[privacidade] SÃ³ contadores anÃ´nimos saem do seu dispositivo (instalaÃ§Ãµes, proteÃ§Ãµes, avaliaÃ§Ãµes). Sem contas, sem dados de navegaÃ§Ã£o."
+    "en": "[added] <strong>Auto-protect</strong>: detects sites that block F12/right-click/copy and enables protection by itself — now visible as a toggle in the popup.\n[added] <strong>Managed sites</strong>: per-domain control — enable or remove protection for any site, plus an Extreme mode for stubborn cases.\n[added] <strong>Detected-sites history</strong>: see how many sites were caught blocking developer tools.\n[changed] Bigger, clearer ON/OFF switch with proper hover, focus and screen-reader labels.\n[changed] Turning protection OFF on a site is now respected — auto mode won't silently re-enable it.\n[privacy] Only anonymous counters leave your device (installs, protections, ratings). No accounts, no browsing data.",
+    "pt_BR": "[added] <strong>Auto-protect</strong>: detecta sites que bloqueiam F12/clique direito/cópia e ativa a proteção sozinho — agora visível como um toggle no popup.\n[added] <strong>Sites gerenciados</strong>: controle por domínio — ative ou remova a proteção de qualquer site, com modo Extreme para os casos difíceis.\n[added] <strong>Histórico de sites detectados</strong>: veja quantos sites foram flagrados bloqueando ferramentas de desenvolvedor.\n[changed] Botão ON/OFF maior e mais claro, com hover, foco e nomes acessíveis para leitores de tela.\n[changed] Desligar a proteção num site agora é respeitado — o auto modo não reativa sozinho.\n[privacidade] Só contadores anônimos saem do seu dispositivo (instalações, proteções, avaliações). Sem contas, sem dados de navegação."
   },
   "8.9.1": {
     "date": "2026-12-21",
-    "en": "[added] Chinese (Simplified) store listing + locale pack (zh_CN) â€” Chrome Web Store language parity.",
-    "pt_BR": "[added] Listagem e pacote de idioma ChinÃªs (Simplificado) (zh_CN) â€” paridade de idiomas na Chrome Web Store."
+    "en": "[added] Chinese (Simplified) store listing + locale pack (zh_CN) — Chrome Web Store language parity.",
+    "pt_BR": "[added] Listagem e pacote de idioma Chinês (Simplificado) (zh_CN) — paridade de idiomas na Chrome Web Store."
   },
   "8.9.2": {
     "date": "2026-12-21",
-    "en": "[fixed] Packaging fix: restored observer.js in release builds â€” auto-protect detection works as documented.",
-    "pt_BR": "[fixed] CorreÃ§Ã£o de empacotamento: observer.js restaurado nos builds de release â€” a detecÃ§Ã£o do auto-protect funciona conforme documentado."
+    "en": "[fixed] Packaging fix: restored observer.js in release builds — auto-protect detection works as documented.",
+    "pt_BR": "[fixed] Correção de empacotamento: observer.js restaurado nos builds de release — a detecção do auto-protect funciona conforme documentado.",
+    "de": "[fixed] Paketierungsfehler: observer.js in Release-Builds wiederhergestellt — die Auto-Schutz-Erkennung funktioniert wie dokumentiert.",
+    "es": "[fixed] Corrección de empaquetado: observer.js restaurado en las compilaciones de versión — la detección de autoprotección funciona según lo documentado.",
+    "fr": "[fixed] Correctif de empaquetage : observer.js restauré dans les versions publiées — la détection d'auto-protection fonctionne comme documenté.",
+    "ar": "[fixed] إصلاح التعبئة: تمت استعادة observer.js في إصدارات النشر — يعمل كشف الحماية التلقائية كما هو موثق.",
+    "hi": "[fixed] पैकेजिंग सुधार: रिलीज़ बिल्ड में observer.js पुनर्स्थापित — ऑटो-प्रोटेक्ट डिटेक्शन दस्तावेज़ानुसार काम करता है।",
+    "ja": "[fixed] パッケージング修正: リリースビルドに observer.js を復元 — 自動保護の検出がドキュメント通り動作します。",
+    "ko": "[fixed] 패키징 수정: 릴리스 빌드에 observer.js 복원 — 자동 보호 감지가 문서대로 작동합니다.",
+    "zh": "[fixed] 打包修复：在发布版本中恢复 observer.js——自动保护检测按文档正常工作。"
   },
   "8.9.4": {
     "date": "2026-12-22",
     "en": "[fixed] Popup: stats counter, reset button and activity log now stay hidden until there is data to show.\n[fixed] What's-new page: release notes capped at the 2 most recent versions.\n[fixed] Uninstall survey: free-text feedback is now collected (Google Sheets) instead of being dropped.",
-    "pt_BR": "[fixed] Popup: contador de estatísticas, botão zerar e log de atividade agora ficam ocultos até haver dados para exibir.\n[fixed] Página de novidades: notas de versão limitadas às 2 mais recentes.\n[fixed] Pesquisa de desinstalação: feedback em texto livre agora é coletado (Google Sheets) em vez de descartado."
+    "pt_BR": "[fixed] Popup: contador de estatísticas, botão zerar e log de atividade agora ficam ocultos até haver dados para exibir.\n[fixed] Página de novidades: notas de versão limitadas às 2 mais recentes.\n[fixed] Pesquisa de desinstalação: feedback em texto livre agora é coletado (Google Sheets) em vez de descartado.",
+    "de": "[fixed] Popup: Statistikzähler, Zurücksetzen-Schaltfläche und Aktivitätsprotokoll bleiben verborgen, bis Daten zum Anzeigen vorhanden sind.\n[fixed] Neuigkeiten-Seite: Versionshinweise auf die 2 neuesten Versionen begrenzt.\n[fixed] Deinstallationsumfrage: Freitext-Feedback wird jetzt erfasst (Google Sheets), statt verworfen zu werden.",
+    "es": "[fixed] Popup: el contador de estadísticas, el botón de restablecer y el registro de actividad permanecen ocultos hasta que haya datos que mostrar.\n[fixed] Página de novedades: notas de versión limitadas a las 2 versiones más recientes.\n[fixed] Encuesta de desinstalación: los comentarios de texto libre ahora se recopilan (Google Sheets) en lugar de descartarse.",
+    "fr": "[fixed] Popup : le compteur de statistiques, le bouton de réinitialisation et le journal d'activité restent masqués tant qu'il n'y a pas de données à afficher.\n[fixed] Page des nouveautés : notes de version limitées aux 2 versions les plus récentes.\n[fixed] Sondage de désinstallation : les commentaires en texte libre sont désormais collectés (Google Sheets) au lieu d'être ignorés.",
+    "ar": "[fixed] النافذة المنبثقة: يبقى عدّاد الإحصائيات وزر إعادة التعيين وسجل النشاط مخفية حتى تتوفر بيانات للعرض.\n[fixed] صفحة الجديد: ملاحظات الإصدار مقتصرة على أحدث إصدارين.\n[fixed] استطلاع إلغاء التثبيت: يتم الآن جمع الملاحظات النصية الحرة (Google Sheets) بدلاً من تجاهلها.",
+    "hi": "[fixed] पॉपअप: आँकड़े काउंटर, रीसेट बटन और गतिविधि लॉग तब तक छिपे रहते हैं जब तक दिखाने के लिए डेटा न हो।\n[fixed] What's-new पेज: रिलीज़ नोट्स नवीनतम 2 संस्करणों तक सीमित।\n[fixed] अनइंस्टॉल सर्वे: मुक्त-पाठ फ़ीडबैक अब एकत्र किया जाता है (Google Sheets) बजाय छोड़ दिए जाने के।",
+    "ja": "[fixed] ポップアップ: 統計カウンター、リセットボタン、アクティビティログは表示するデータができるまで非表示のままになります。\n[fixed] 新着情報ページ: リリースノートを最新2バージョンに制限。\n[fixed] アンインストールアンケート: 自由記述フィードバックが破棄されず Google Sheets に収集されるようになりました。",
+    "ko": "[fixed] 팝업: 통계 카운터, 초기화 버튼, 활동 로그가 표시할 데이터가 있을 때까지 숨겨진 상태로 유지됩니다.\n[fixed] 새로운 소식 페이지: 릴리스 노트가 최근 2개 버전으로 제한됩니다.\n[fixed] 제거 설문: 자유 텍스트 피드백이 이제 버려지지 않고 수집됩니다(Google Sheets).",
+    "zh": "[fixed] 弹窗：统计计数、重置按钮和活动日志在有数据可显示之前保持隐藏。\n[fixed] “新功能”页面：版本说明限定为最近 2 个版本。\n[fixed] 卸载调查：现在会收集自由文本反馈（Google Sheets），不再被丢弃。"
   }
 }
