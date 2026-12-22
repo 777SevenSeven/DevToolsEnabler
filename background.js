@@ -683,14 +683,27 @@ chrome.runtime.onInstalled.addListener((details) => {
     });
   }
 
-  if (details.reason === 'install' || details.reason === 'update') {
-    // install -> onboarding; update -> what's-new. A página decide o modo
-    // pelo estado em storage (onboardingCompleted / lastSeenVersion).
-    // Tab creation can be throttled/fail during install — never crash boot.
+  if (details.reason === 'install') {
+    // install -> onboarding sempre (primeira execução do usuário)
     try {
       const p = chrome.tabs.create({ url: chrome.runtime.getURL('src/onboarding/onboarding.html') });
       if (p && typeof p.catch === 'function') p.catch(() => {});
     } catch (e) {}
+  } else if (details.reason === 'update') {
+    // update -> what's-new: NO MÁXIMO 1x por dia. Updates no mesmo dia
+    // (ou reloads da extensão em dev) não reabrem a página.
+    chrome.storage.local.get(['lastSeenVersion', 'whatsNewAutoShownAt'], (d) => {
+      const manifestVersion = chrome.runtime.getManifest().version;
+      const isNewVersion = d.lastSeenVersion !== manifestVersion;
+      const lastShown = d.whatsNewAutoShownAt || 0;
+      const ONE_DAY = 24 * 60 * 60 * 1000;
+      if (!isNewVersion || Date.now() - lastShown < ONE_DAY) return;
+      chrome.storage.local.set({ whatsNewAutoShownAt: Date.now() });
+      try {
+        const p = chrome.tabs.create({ url: chrome.runtime.getURL('src/onboarding/onboarding.html') });
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch (e) {}
+    });
   }
 });
 
