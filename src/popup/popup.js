@@ -169,8 +169,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     statsReset.addEventListener('click', () => {
-      sendMessage({ action: "RESET_STATS", hostname: currentHostname }, () => {
-        statsText.textContent = chrome.i18n.getMessage("statsBlockedEmpty");
+      sendMessage({ action: "RESET_STATS", hostname: currentHostname, tabId: currentTabId }, () => {
+        // Re-renderiza tudo: contador zera E logs somem (o box se oculta
+        // quando não há mais nada para exibir)
+        fetchState();
       });
     });
   });
@@ -308,6 +310,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const logContainer = document.querySelector('.log-container');
     if (!hasLogs) {
       if (logContainer) logContainer.hidden = true;
+      activityLog.innerHTML = '';
       return;
     }
     if (logContainer) logContainer.hidden = false;

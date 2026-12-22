@@ -475,7 +475,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message.action === "RESET_STATS") {
     const hostname = typeof message.hostname === 'string' ? message.hostname : '';
-    resetBlockStats(hostname).then(() => sendResponse({ success: true }));
+    const tabId = Number.isInteger(message.tabId) ? message.tabId : null;
+    // Zerar o contador zera também os logs da aba — os números são a
+    // contagem deles, não faz sentido um ficar sem o outro.
+    Promise.all([
+      resetBlockStats(hostname),
+      tabId !== null ? clearTabLogs(tabId) : Promise.resolve()
+    ]).then(() => sendResponse({ success: true }));
     return true;
   }
 
