@@ -139,12 +139,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   function renderStats(stats) {
-    if (!currentEnabled || !stats) { statsRow.hidden = true; return; }
+    // Sem bloqueios registrados a linha inteira (contador + Reset) fica oculta
+    if (!currentEnabled || !stats || !stats.total) { statsRow.hidden = true; return; }
     statsRow.hidden = false;
-    if (!stats.total || stats.total === 0) {
-      statsText.textContent = chrome.i18n.getMessage("statsBlockedEmpty");
-      return;
-    }
     // Mostra total + top 3 tipos de evento bloqueado
     const topEvents = Object.entries(stats.events || {})
       .sort((a, b) => b[1] - a[1])
