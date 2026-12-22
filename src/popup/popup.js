@@ -14,16 +14,44 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.documentElement.lang = uiLang;
   document.documentElement.dir = uiLang.startsWith('ar') ? 'rtl' : 'ltr';
 
+  const activityLog = document.getElementById('activity-log');
   const toggleBtn = document.getElementById('toggle-site-btn');
   const confirmBox = document.getElementById('confirm-reload');
   const extremeSection = document.getElementById('extreme-section');
   const extremeToggle = document.getElementById('extreme-toggle');
   const statsRow = document.getElementById('stats-row');
   const statsText = document.getElementById('stats-text');
+  const statsReset = document.getElementById('stats-reset');
+
   let currentHostname = "Aba Interna";
   let currentTabId = null;
   let currentEnabled = false;
   let pendingEnable = false;
+
+  // Icones SVG Minimalistas
+  const svgMouse = `<svg viewBox="0 0 24 24"><path d="M13 2v8h8c0-4.42-3.58-8-8-8zm-2 0c-4.42 0-8 3.58-8 8v4h8V2zm0 14H3v4c0 4.42 3.58 8 8 8v-12zm2 0v12c4.42 0 8-3.58 8-8v-4h-8z"/></svg>`;
+  const svgKey = `<svg viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>`;
+  const svgText = `<svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>`;
+
+  function getIcon(eventName) {
+    if (eventName === 'contextmenu') return svgMouse;
+    if (eventName === 'keydown') return svgKey;
+    if (['selectstart', 'copy', 'paste'].includes(eventName)) return svgText;
+    return svgMouse;
+  }
+
+  function getHumanLabel(eventName) {
+    if (eventName === 'contextmenu') return chrome.i18n.getMessage("eventContextMenu");
+    if (eventName === 'keydown') return chrome.i18n.getMessage("eventKeyDown");
+    if (['selectstart', 'copy', 'paste'].includes(eventName)) return chrome.i18n.getMessage("eventCopy");
+    return chrome.i18n.getMessage("eventGeneric", [eventName]);
+  }
+
+  function getTechnicalTooltip(eventName) {
+    if (eventName === 'contextmenu') return chrome.i18n.getMessage("tooltipContextMenu");
+    if (eventName === 'keydown') return chrome.i18n.getMessage("tooltipKeyDown");
+    return chrome.i18n.getMessage("tooltipGeneric", [eventName]);
+  }
 
   function sendMessage(msg, cb) {
     chrome.runtime.sendMessage(msg, (res) => {
@@ -59,7 +87,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Popup fecha porque a aba recarrega — o estado será lido de novo ao reabrir
         window.close();
       } else {
-        updateUI(false, false, null, true);
+        updateUI(false, null, false, null, true);
         toggleBtn.disabled = false;
       }
     });
@@ -103,9 +131,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     });
 
+    statsReset.addEventListener('click', () => {
+      sendMessage({ action: "RESET_STATS", hostname: currentHostname }, () => {
+        statsText.textContent = chrome.i18n.getMessage("statsBlockedEmpty");
+      });
+    });
   });
 
   function renderStats(stats) {
+    // Sem bloqueios registrados a linha inteira (contador + Reset) fica oculta
     if (!currentEnabled || !stats || !stats.total) { statsRow.hidden = true; return; }
     statsRow.hidden = false;
     // Mostra total + top 3 tipos de evento bloqueado
@@ -185,13 +219,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     sendMessage({ action: "GET_STATE", tabId: currentTabId, hostname: currentHostname }, (state) => {
       if (!state) return;
       currentEnabled = !!state.enabled;
-      updateUI(state.enabled, state.extreme, state.stats, false, state.detected);
+      updateUI(state.enabled, state.logs, state.extreme, state.stats, false, state.detected);
       renderSites(state.enabledHosts, state.detected);
       renderAutoMode(state.autoMode);
     });
   }
 
-  function updateUI(isEnabled, extreme, stats, showRefreshWarning = false, detected) {
+  function updateUI(isEnabled, logs, extreme, stats, showRefreshWarning = false, detected) {
     const statusWarn = document.getElementById('status-warn');
     if (statusWarn) statusWarn.remove();
 
@@ -226,6 +260,53 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     renderStats(stats);
     if (detected !== undefined) renderDetected(detected);
+
+    // A seção de log só aparece quando existem bloqueios registrados
+    const logContainer = document.querySelector('.log-container');
+    if (!isEnabled || !logs || logs.length === 0) {
+      if (logContainer) logContainer.hidden = true;
+      return;
+    }
+    if (logContainer) logContainer.hidden = false;
+
+    activityLog.innerHTML = '';
+
+    // O log mais recente no topo
+    const reversedLogs = [...logs].reverse();
+
+    reversedLogs.forEach(log => {
+      const el = document.createElement('div');
+      el.className = 'log-item';
+      el.title = getTechnicalTooltip(log.event);
+
+      const iconDiv = document.createElement('div');
+      iconDiv.className = 'log-icon';
+      iconDiv.innerHTML = getIcon(log.event);
+
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'log-content';
+
+      const textDiv = document.createElement('div');
+      textDiv.className = 'log-text';
+      textDiv.textContent = getHumanLabel(log.event);
+      contentDiv.appendChild(textDiv);
+
+      if (log.detail) {
+        const detailDiv = document.createElement('div');
+        detailDiv.className = 'log-detail';
+        detailDiv.textContent = log.detail;
+        contentDiv.appendChild(detailDiv);
+      }
+
+      const timeDiv = document.createElement('div');
+      timeDiv.className = 'log-time';
+      timeDiv.textContent = log.time || '';
+
+      el.appendChild(iconDiv);
+      el.appendChild(contentDiv);
+      el.appendChild(timeDiv);
+      activityLog.appendChild(el);
+    });
   }
 
   const whatsNewBtn = document.getElementById('whats-new-link');
