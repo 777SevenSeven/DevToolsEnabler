@@ -232,22 +232,27 @@
   // feedback is NEVER sent to GA4 (PII risk) — only structured reason codes.
   var SURVEY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwMSPeWVJ6XezlLtUktHSvvFYYoFlPQB9HybzonI6aVy1Km1dtcsG9UcEZaspP4eKeI/exec';
   var GA4_TID = 'G-7Q5S6HEQ46';
-  var GA4_COLLECT = 'https://www.google-analytics.com/g/collect';
+  var GA4_MP = 'https://www.google-analytics.com/mp/collect?measurement_id=' + GA4_TID + '&api_secret=-aOelbE1TiKV3kVJRdlVsw';
 
   function sendGa4(codes, hasText) {
     try {
-      var cid = 'uninstall-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-      var params = new URLSearchParams({
-        v: '2', tid: GA4_TID, cid: cid,
-        en: 'uninstall_survey',
-        ep_v: ctx.v, ep_age: ctx.age, ep_b: ctx.b, ep_l: ctx.l,
-        ep_r: codes.join(',').slice(0, 100),
-        ep_t: hasText ? '1' : '0'
-      });
-      fetch(GA4_COLLECT, {
+      // Same Measurement Protocol pipeline as the extension background —
+      // g/collect hits without a stream session are dropped silently.
+      var body = {
+        client_id: 'uninstall-' + Math.random().toString(36).slice(2) + Date.now().toString(36),
+        events: [{
+          name: 'uninstall_survey',
+          params: {
+            v: ctx.v, age: ctx.age, b: ctx.b, l: ctx.l,
+            r: codes.join(',').slice(0, 100),
+            t: hasText ? '1' : '0'
+          }
+        }]
+      };
+      fetch(GA4_MP, {
         method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-        body: params.toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
         keepalive: true
       }).catch(function () {});
     } catch (e) {}
