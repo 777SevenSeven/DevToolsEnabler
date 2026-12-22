@@ -48,7 +48,7 @@ async function fetchJson(name) {
 function renderReleaseNotes(notes, lang, version) {
   const container = $('release-notes');
   container.innerHTML = '';
-  const versions = Object.keys(notes || {}).sort().reverse();
+  const versions = Object.keys(notes || {}).sort().reverse().slice(0, 2);
   if (!versions.length) { $('wn-empty').hidden = false; return; }
   for (const target of versions) {
     const entry = notes[target];
