@@ -593,11 +593,15 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
 
 async function injectProtection(tabId, extreme) {
   try {
-    // Define a flag do modo extremo no mundo MAIN antes dos scripts
+    // Define as flags no mundo MAIN antes dos scripts da página — o
+    // sentinel.js (document_start) lê essas flags em tempo de evento.
     await chrome.scripting.executeScript({
       target: { tabId: tabId },
       world: "MAIN",
-      func: (val) => { window.__devtools_enabler_extreme = val; },
+      func: (val) => {
+        window.__devtools_enabler_active = true;
+        window.__devtools_enabler_extreme = val;
+      },
       args: [extreme === true]
     });
 
