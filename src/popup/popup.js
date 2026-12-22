@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', async () => {
+  track('popup_opened');
   // Inicializa i18n e idioma/direção do documento
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = chrome.i18n.getMessage(el.getAttribute('data-i18n'));
@@ -79,6 +80,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     return chrome.i18n.getMessage("tooltipGeneric", [eventName]);
   }
 
+  function track(event, props) {
+    try {
+      const p = chrome.runtime.sendMessage({ action: 'TRACK_EVENT', event, props: props || null });
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) {}
+  }
+
   function sendMessage(msg, cb) {
     chrome.runtime.sendMessage(msg, (res) => {
       if (chrome.runtime.lastError) { cb && cb(null); return; }
@@ -107,6 +115,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   function doToggle(newState) {
+    track('protection_toggled', { s: newState ? 'on' : 'off' });
     toggleBtn.disabled = true;
     sendMessage({ action: "TOGGLE_SITE", tabId: currentTabId, hostname: currentHostname, enabled: newState }, () => {
       if (newState) {
@@ -143,6 +152,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     automodeToggle.addEventListener('change', () => {
+      track('automode_toggled', { s: automodeToggle.checked ? 'on' : 'off' });
       automodeToggle.disabled = true;
       sendMessage({ action: "SET_AUTOMODE", enabled: automodeToggle.checked }, () => {
         automodeToggle.disabled = false;
@@ -150,6 +160,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     extremeToggle.addEventListener('change', () => {
+      track('extreme_toggled', { s: extremeToggle.checked ? 'on' : 'off' });
       extremeToggle.disabled = true;
       sendMessage({ action: "TOGGLE_EXTREME", tabId: currentTabId, hostname: currentHostname, extreme: extremeToggle.checked }, (res) => {
         extremeToggle.disabled = false;
@@ -227,6 +238,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       btn.type = 'button';
       btn.textContent = chrome.i18n.getMessage(isOn ? 'siteRemove' : 'siteEnable');
       btn.addEventListener('click', () => {
+        track('site_managed', { s: isOn ? 'remove' : 'enable' });
         btn.disabled = true;
         sendMessage({ action: isOn ? 'REMOVE_SITE' : 'ENABLE_SITE', hostname: h }, () => {
           fetchState();
