@@ -91,13 +91,46 @@ function renderReleaseNotes(notes, lang, version) {
       const ul = document.createElement('ul');
       for (const item of groups[g]) {
         const li = document.createElement('li');
-        li.innerHTML = item; // release notes may carry <strong>/<em>/<kbd>
+        li.innerHTML = sanitizeReleaseHtml(item); // release notes may carry <strong>/<em>/<kbd>
         ul.appendChild(li);
       }
       box.appendChild(ul);
     }
     container.appendChild(box);
   }
+}
+
+const RELEASE_NOTE_TAGS = new Set(['STRONG', 'EM', 'KBD', 'BR']);
+
+function sanitizeReleaseHtml(html) {
+  const doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html');
+  const root = doc.body.firstElementChild;
+  const clean = (node) => {
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === Node.TEXT_NODE) continue;
+      if (child.nodeType !== Node.ELEMENT_NODE || !RELEASE_NOTE_TAGS.has(child.tagName)) {
+        child.remove();
+        continue;
+      }
+      clean(child);
+    }
+  };
+  clean(root);
+  return root.innerHTML;
+}
+
+function mkStatCard(num, lbl) {
+  const c = document.createElement('div');
+  c.className = 'stat-card';
+  const n = document.createElement('div');
+  n.className = 'num';
+  n.textContent = num;
+  const l = document.createElement('div');
+  l.className = 'lbl';
+  l.textContent = lbl;
+  c.appendChild(n);
+  c.appendChild(l);
+  return c;
 }
 
 function renderYourStats(blockStats) {
@@ -110,12 +143,7 @@ function renderYourStats(blockStats) {
     if (s.total > 0) sites++;
   }
   if (total === 0) { $('stats-section').hidden = true; return; }
-  const mk = (num, lbl) => {
-    const c = document.createElement('div');
-    c.className = 'stat-card';
-    c.innerHTML = `<div class="num">${num}</div><div class="lbl">${lbl}</div>`;
-    grid.appendChild(c);
-  };
+  const mk = (num, lbl) => { grid.appendChild(mkStatCard(num, lbl)); };
   mk(total, t('statsRestored'));
   mk(sites, t('statsSites'));
 }
@@ -125,13 +153,7 @@ function renderGlobalStats(metrics) {
   const grid = $('global-stats');
   grid.innerHTML = '';
   let rendered = 0;
-  const mk = (num, lbl) => {
-    const c = document.createElement('div');
-    c.className = 'stat-card';
-    c.innerHTML = `<div class="num">${num}</div><div class="lbl">${lbl}</div>`;
-    grid.appendChild(c);
-    rendered++;
-  };
+  const mk = (num, lbl) => { grid.appendChild(mkStatCard(num, lbl)); rendered++; };
   if (typeof metrics.weeklyUsers === 'number') mk(metrics.weeklyUsers.toLocaleString(), t('statsWeeklyUsers'));
   if (typeof metrics.valueDelivered30d === 'number') mk(metrics.valueDelivered30d.toLocaleString(), t('statsValue30d'));
   if (rendered > 0) {
@@ -220,13 +242,7 @@ function renderCommunityBand(metrics) {
   const band = $('community-band');
   const stats = $('community-stats');
   let rendered = 0;
-  const mk = (num, lbl) => {
-    const c = document.createElement('div');
-    c.className = 'stat-card';
-    c.innerHTML = `<div class="num">${num}</div><div class="lbl">${lbl}</div>`;
-    stats.appendChild(c);
-    rendered++;
-  };
+  const mk = (num, lbl) => { stats.appendChild(mkStatCard(num, lbl)); rendered++; };
   if (typeof metrics.chromeInstalls === 'number') {
     mk(metrics.chromeInstalls.toLocaleString() + '+', t('wuStatInstalls'));
   }
@@ -248,7 +264,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   // Keys marked data-i18n-html carry safe inline markup (<strong>, <kbd>, <em>)
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
-    el.innerHTML = t(el.getAttribute('data-i18n-html'));
+    el.innerHTML = sanitizeReleaseHtml(t(el.getAttribute('data-i18n-html')));
   });
   const uiLang = (chrome.i18n.getUILanguage() || 'en').toLowerCase();
   document.documentElement.lang = uiLang;
@@ -265,7 +281,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (mode === 'onboarding') {
     $('page-title').textContent = t('obWelcomeTitle');
-    $('page-subtitle').innerHTML = t('obWelcomeSub');
+    $('page-subtitle').innerHTML = sanitizeReleaseHtml(t('obWelcomeSub'));
     $('onboarding-section').hidden = false;
     // First run is about getting to first value — creator links and feedback
     // CTAs only make sense for returning users (what's-new mode).

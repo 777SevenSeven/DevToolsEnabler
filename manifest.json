@@ -23,7 +23,11 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "devtools-enabler@andredev33.com",
-      "strict_min_version": "115.0"
+      "strict_min_version": "115.0",
+      "data_collection_permissions": [
+        "browsingActivity",
+        "technicalAndInteraction"
+      ]
     }
   },
   "background": {

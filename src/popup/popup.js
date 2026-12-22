@@ -3,8 +3,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = chrome.i18n.getMessage(el.getAttribute('data-i18n'));
   });
+  const I18N_HTML_TAGS = new Set(['STRONG', 'EM', 'KBD', 'BR']);
+  function sanitizeI18nHtml(html) {
+    const doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html');
+    const root = doc.body.firstElementChild;
+    const clean = (node) => {
+      for (const child of [...node.childNodes]) {
+        if (child.nodeType === Node.TEXT_NODE) continue;
+        if (child.nodeType !== Node.ELEMENT_NODE || !I18N_HTML_TAGS.has(child.tagName)) {
+          child.remove();
+          continue;
+        }
+        clean(child);
+      }
+    };
+    clean(root);
+    return root.innerHTML;
+  }
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
-    el.innerHTML = chrome.i18n.getMessage(el.getAttribute('data-i18n-html'));
+    el.innerHTML = sanitizeI18nHtml(chrome.i18n.getMessage(el.getAttribute('data-i18n-html')));
   });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => {
     el.setAttribute('aria-label', chrome.i18n.getMessage(el.getAttribute('data-i18n-aria')));
@@ -32,6 +49,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   const svgMouse = `<svg viewBox="0 0 24 24"><path d="M13 2v8h8c0-4.42-3.58-8-8-8zm-2 0c-4.42 0-8 3.58-8 8v4h8V2zm0 14H3v4c0 4.42 3.58 8 8 8v-12zm2 0v12c4.42 0 8-3.58 8-8v-4h-8z"/></svg>`;
   const svgKey = `<svg viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>`;
   const svgText = `<svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>`;
+
+  const svgCache = {};
+  function getIconNode(eventName) {
+    const markup = getIcon(eventName);
+    if (!svgCache[markup]) {
+      svgCache[markup] = new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement;
+    }
+    return svgCache[markup].cloneNode(true);
+  }
 
   function getIcon(eventName) {
     if (eventName === 'contextmenu') return svgMouse;
@@ -281,7 +307,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const iconDiv = document.createElement('div');
       iconDiv.className = 'log-icon';
-      iconDiv.innerHTML = getIcon(log.event);
+      iconDiv.appendChild(getIconNode(log.event));
 
       const contentDiv = document.createElement('div');
       contentDiv.className = 'log-content';
