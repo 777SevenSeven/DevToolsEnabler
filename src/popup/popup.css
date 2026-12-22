@@ -328,7 +328,8 @@ body {
 }
 
 #activity-log {
-  max-height: 96px;
+  /* ~2 itens de log visíveis; o restante fica acessível via scroll interno */
+  max-height: 136px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
