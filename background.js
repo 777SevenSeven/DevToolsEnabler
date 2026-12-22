@@ -312,42 +312,45 @@ async function resetBlockStats(hostname) {
 }
 
 // Logs continuam sendo gerenciados por sessão/aba.
-// Uma chave por aba (`tabLog_<id>`): evita a race de read-modify-write
-// que um objeto compartilhado (`tabLogs`) tinha — clearTabLogs de uma aba
-// podia sobrescrever addTabLog de outra com snapshot antigo.
-const tabLogKey = (tabId) => `tabLog_${tabId}`;
+// Logs de atividade são por HOSTNAME em storage.local — mesmo escopo e
+// ciclo de vida do contador (blockStats): os números SÃO a contagem
+// deles, então não podem viver em chaves diferentes. Antes eram por
+// tabId em storage.session: o contador (persistente, por host) mostrava
+// totais de sessões/abas anteriores enquanto a área de logs ficava vazia.
+const siteLogKey = (hostname) => `siteLog_${hostname}`;
 
-// Mutações da mesma aba passam por fila para não perder entradas concorrentes.
-const tabLogLocks = new Map();
-function enqueueTabLog(tabId, fn) {
-  const prev = tabLogLocks.get(tabId) || Promise.resolve();
+// Mutações do mesmo host passam por fila para não perder entradas concorrentes.
+const siteLogLocks = new Map();
+function enqueueSiteLog(hostname, fn) {
+  const prev = siteLogLocks.get(hostname) || Promise.resolve();
   const p = prev.then(fn, fn);
-  tabLogLocks.set(tabId, p.catch(() => {}));
+  siteLogLocks.set(hostname, p.catch(() => {}));
   return p;
 }
 
-async function getTabLogs(tabId) {
-  const k = tabLogKey(tabId);
-  const data = await chrome.storage.session.get(k);
+async function getSiteLogs(hostname) {
+  const k = siteLogKey(hostname);
+  const data = await chrome.storage.local.get(k);
   return data[k] || [];
 }
 
-function addTabLog(tabId, logEntry) {
-  return enqueueTabLog(tabId, async () => {
-    const k = tabLogKey(tabId);
-    const data = await chrome.storage.session.get(k);
+function addSiteLog(hostname, logEntry) {
+  return enqueueSiteLog(hostname, async () => {
+    const k = siteLogKey(hostname);
+    const data = await chrome.storage.local.get(k);
     const logs = data[k] || [];
     logs.push(logEntry);
     if (logs.length > 50) logs.shift();
-    await chrome.storage.session.set({ [k]: logs });
+    await chrome.storage.local.set({ [k]: logs });
   });
 }
 
-function clearTabLogs(tabId) {
-  return chrome.storage.session.remove(tabLogKey(tabId));
+function clearSiteLogs(hostname) {
+  return chrome.storage.local.remove(siteLogKey(hostname));
 }
 
-async function clearAllTabLogs() {
+// Limpa chaves legadas `tabLog_<id>` (sessão) de versões anteriores.
+async function clearLegacyTabLogs() {
   const all = await chrome.storage.session.get(null);
   const keys = Object.keys(all).filter((k) => k.startsWith('tabLog_'));
   if (keys.length) await chrome.storage.session.remove(keys);
@@ -390,8 +393,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         detail: typeof message.detail === 'string' ? message.detail.slice(0, 100) : '',
         time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
       };
-      addTabLog(sender.tab.id, entry);
       const host = hostnameFromUrl(sender.tab.url || sender.tab.pendingUrl);
+      addSiteLog(host || 'unknown', entry);
       recordBlock(host, entry.event);
       telemetryNoteUnblock();
     }
@@ -403,7 +406,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     Promise.all([
       isDomainEnabled(hostname),
       isExtremeEnabled(hostname),
-      getTabLogs(message.tabId),
+      getSiteLogs(hostname || 'unknown'),
       getBlockStats(hostname),
       isAutoModeEnabled(),
       isAutoBlocked(hostname),
@@ -475,12 +478,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message.action === "RESET_STATS") {
     const hostname = typeof message.hostname === 'string' ? message.hostname : '';
-    const tabId = Number.isInteger(message.tabId) ? message.tabId : null;
-    // Zerar o contador zera também os logs da aba — os números são a
+    // Zerar o contador zera também os logs do site — os números são a
     // contagem deles, não faz sentido um ficar sem o outro.
     Promise.all([
       resetBlockStats(hostname),
-      tabId !== null ? clearTabLogs(tabId) : Promise.resolve()
+      clearSiteLogs(hostname || 'unknown')
     ]).then(() => sendResponse({ success: true }));
     return true;
   }
@@ -587,10 +589,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-chrome.tabs.onRemoved.addListener(async (tabId) => {
-  await clearTabLogs(tabId);
-});
-
 async function injectProtection(tabId, extreme) {
   try {
     // Define as flags no mundo MAIN antes dos scripts da página — o
@@ -671,7 +669,7 @@ async function refreshUninstallUrl() {
 
 // Inicializa a limpeza de sessão ao instalar e abre a página de lifecycle
 chrome.runtime.onInstalled.addListener((details) => {
-  clearAllTabLogs();
+  clearLegacyTabLogs();
   // Lifecycle counters: install vs update (browser self-updates are noise)
   if (details.reason === 'install' || details.reason === 'update') {
     telemetryTrack(details.reason === 'install' ? 'extension_installed' : 'extension_updated')
